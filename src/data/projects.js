@@ -176,11 +176,80 @@ export const projects = [
       { type: 'pair', a: m('PRD excerpt 16:10'), b: m('Face-mesh detail 4:5') },
     ],
   },
+  {
+    slug: 'cairn',
+    status: 'live',
+    title: 'Cairn',
+    line: 'An app that settles your digital life, one question a week.',
+    tags: 'App, brand, motion',
+    year: '2026',
+    role: 'Research, UX, UI, brand, motion',
+    tools: 'Figma, After Effects',
+    live: null,
+    cover: m('Cairn film, product cut', '/media/cairn/cairn_cover_16x10.mp4'),
+    hero: m('Cairn film, product cut', '/media/cairn/cairn_cover_16x10_hero.mp4'),
+    portrait: m('Cairn, assign screen with sea glass stones', '/media/cairn/cairn_portrait.jpg'),
+    intro: 'Most of a life now lives on a phone, and most of it has no plan. Cairn asks one small question a week about something in your archive, like 312 photos from Lisbon, and you decide who it goes to. Each answer becomes a stone. Nothing opens until the people you trust confirm. Built for CD Studio: Digital Product at Parsons, from research to a full hi-fi prototype.',
+    blocks: [
+      { type: 'clip', title: 'Cairn, the film', body: 'Sixty seconds on what Cairn does, built from the prototype.',
+        media: m('Cairn film teaser', '/media/cairn/cairn_film_teaser.mp4'),
+        video: { src: '/media/cairn/cairn_film_1080.mp4', small: '/media/cairn/cairn_film_720.mp4', strip: '/media/cairn/cairn_film_strip.jpg' },
+        side: m('Cairn, assign screen', '/media/cairn/cairn_portrait.jpg') },
+
+      { type: 'section', no: '01', title: 'Problem', body: 'Jordan is 28. She has 60,000 photos in iCloud, twelve years of Instagram, two email accounts and a Notes app full of drafts. She had never thought about any of it until a college friend died suddenly. The tools that exist are either buried in Settings and all-or-nothing, like Apple Legacy Contact, or legal and heavy, like online wills. Neither asks the real question: who should get what?' },
+      { type: 'full', ratio: 'w', media: m('Competitor set: legacy settings, password managers, estate planners and memory keepers', '/media/cairn/cairn_competitors.jpg') },
+
+      { type: 'section', no: '02', title: 'Two sides of one handover', body: 'Every decision Jordan makes lands on someone else. So the research followed two people: Jordan, who avoids the topic because it feels morbid at 28, and her mother Elena, 59, who would be left with a locked phone. Jordan: “I don’t want my mom scrolling my camera roll. I want her to get the album I’d have made for her.” Elena: “I just wanted her photos. I didn’t know I’d need a lawyer for that.”' },
+      { type: 'full', ratio: 'w', media: m('User personas: Jordan Reyes and Elena Reyes', '/media/cairn/cairn_personas.jpg') },
+      { type: 'full', ratio: 'w', media: m('Empathy map: Jordan Reyes', '/media/cairn/cairn_empathy.jpg') },
+      { type: 'full', ratio: 'w', media: m('Service journey: from trigger to receive, across Jordan, keyholders and Elena', '/media/cairn/cairn_journey.jpg') },
+
+      { type: 'section', no: '03', title: 'How might we', body: 'How might we help people decide who gets which parts of their digital life, without making them sit down and plan for their death? The answer was to make it small. One question a week, a few minutes each, about one thing Cairn found in your archive.' },
+      { type: 'full', ratio: 'w', media: m('Value and effort 2x2 for the MVP', '/media/cairn/cairn_value_effort.jpg') },
+      { type: 'full', ratio: 'w', media: m('Information architecture', '/media/cairn/cairn_ia.jpg') },
+
+      { type: 'section', no: '04', title: 'What people told us', body: 'Three moderated sessions and an eight-card feature ranking. Giving something to someone and seeing it from their side ranked highest. Everything tied to death, like keyholders and release rules, landed neutral. Sharing is the hook, death is the friction. The safety net needed plain words, trust had to be visible, and the stones carried more meaning than expected.' },
+      { type: 'full', ratio: 'w', media: m('Feature ranking results', '/media/cairn/cairn_ranking.jpg') },
+      { type: 'full', ratio: 'w', media: m('Key insights', '/media/cairn/cairn_insights.jpg') },
+      { type: 'full', ratio: 'w', media: m('What changes: each change traced to something we heard', '/media/cairn/cairn_changes.jpg') },
+
+      { type: 'section', no: '05', title: 'Onboarding', body: 'Under three minutes, no full inventory. A privacy promise comes before anything is added, because the first question in testing was “will you sell my data?” Then where your life lives, who matters most, and the two keyholders who confirm before anything is released.' },
+      { type: 'full', ratio: 'l', media: m('Onboarding flow, 1.1 to 1.5', '/media/cairn/cairn_flow_onboarding.jpg') },
+
+      { type: 'section', no: '06', title: 'One question a week', body: 'Home opens to your cairn and one dismissible question. 312 photos from Lisbon: give them to someone, keep them private, or delete them after you’re gone. Pick Elena, choose when, add a note. The decision becomes a stone and drops onto the pile.' },
+      { type: 'full', ratio: 'l', media: m('Weekly question flow, 2.1 to 2.4', '/media/cairn/cairn_flow_weekly.jpg') },
+      { type: 'full', ratio: 'l', media: m('Stone drop', '/media/cairn/cairn_stone_drop_16x10.mp4') },
+
+      { type: 'section', no: '07', title: 'See it from their side', body: 'Every person sees exactly what they will receive, before anything is final. Preview as Elena shows Jordan’s note first, then each item, one at a time.' },
+      { type: 'full', ratio: 'l', media: m('People and preview flow, 3.1 to 3.3', '/media/cairn/cairn_flow_people.jpg') },
+
+      { type: 'section', no: '08', title: 'Nothing opens early', body: 'Release rules read as three plain steps. You go quiet for your check-in period. Cairn checks on you first, and replying resets everything. Then both keyholders confirm within 14 days. A broken phone never looks like a goodbye.' },
+      { type: 'full', ratio: 'l', media: m('Release rules and check-ins, 5.2 to 6.1', '/media/cairn/cairn_flow_release.jpg') },
+      { type: 'full', ratio: 'l', media: m('Release steps light up', '/media/cairn/cairn_release_16x10.mp4') },
+
+      { type: 'section', no: '09', title: 'Receiving', body: 'Elena needs no account and no passwords. A text, a code plus a question only she would know, then Jordan’s letter before anything else. One item at a time, nothing expires, and everything saves to her phone in an album called From Jordan.' },
+      { type: 'full', ratio: 'l', media: m('Heir flow, 4.0 to 4.5', '/media/cairn/cairn_flow_heir.jpg') },
+      { type: 'full', ratio: 'l', media: m('Jordan left something for you', '/media/cairn/cairn_heir_16x10.mp4') },
+      { type: 'full', ratio: 'l', media: m('Archive as a stack of stones, and a received album', '/media/cairn/cairn_archive.jpg') },
+
+      { type: 'section', no: '10', title: 'Brand', body: 'Legacy features live inside big-tech brands, and planning brands read legal or dated. The muted, deep corner was empty. Cairn takes it: Forest Night ink, Understory to Frost greens with sea glass as the only bright moment, PP Neue Montreal set light, and rendered sea glass instead of staged family photos. Objects, not faces.' },
+      { type: 'full', ratio: 'l', media: m('Logo build', '/media/cairn/cairn_logo_16x10.mp4') },
+      { type: 'full', ratio: 'w', media: m('Stylescape', '/media/cairn/cairn_stylescape.jpg') },
+      { type: 'full', ratio: 'w', media: m('Where Cairn fits', '/media/cairn/cairn_positioning.jpg') },
+      { type: 'full', ratio: 'w', media: m('Design principles', '/media/cairn/cairn_principles.jpg') },
+
+      { type: 'section', no: '11', title: 'Motion', body: '38 numbered microinteractions on four motion tokens. Quick, 150ms, for press and hover. Standard, 250ms, for select and toggle. Expressive, a gentle spring, for screens and photos. Settle, a bouncy spring, for stones landing and rules sealing.' },
+
+      { type: 'section', no: '12', title: 'Business', body: 'Free for three recipients. Cairn Plus at $4.99 a month or $39 a year, or $249 for life. Heirs and keyholders never pay. Cairn makes money from subscriptions, not data, and grows through word of mouth after a loss and bundles with insurers and estate planners.' },
+      { type: 'full', ratio: 'w', media: m('Business plan', '/media/cairn/cairn_business_plan.jpg') },
+
+      { type: 'section', no: '13', title: 'Takeaways', body: 'The hardest design problem was tone. People leaned in when Cairn was about giving and leaned away when it was about dying, so the product leads with sharing and lets the safety net sit quietly underneath. Plain words did more for trust than any security badge: “check-in period” instead of “silence threshold,” and “Nothing opens until Sam and Marcus confirm.” Next: test with people in their 40s and with heirs and keyholders, not only the people setting it up.' },
+    ],
+  },
 ];
 
 export const inProgress = [
   { title: 'Aeternum', meta: 'Thesis, March 2027', line: 'A pharmaceutical brand selling a pill that tells you your afterlife.', image: m('Book photo 4:5') },
-  { title: 'Cairn', meta: 'App, December 2026', line: 'An app for passing on your digital life.', image: null },
 ];
 
 export const index = [
