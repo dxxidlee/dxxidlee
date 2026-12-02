@@ -1,5 +1,5 @@
 ---
-// Snap-scrolling carousel. The left and right halves are click zones, touch swipes, dots show progress.
+// Snap-scrolling carousel. The left and right halves are click zones, a trackpad or touch swipe scrubs it, dots show progress.
 // Autoplays only while in view and not hovered; the active dot stretches and fills over --d-progress.
 import MediaBlock from './MediaBlock.astro';
 const { items, ar = '16/10' } = Astro.props;
@@ -43,6 +43,16 @@ const { items, ar = '16/10' } = Astro.props;
       const k = Math.round(track.scrollLeft / track.clientWidth);
       if (k !== i) { i = k; sync(); restart(); }
     }, { passive: true });
+    // trackpad: snapping is off while the fingers move, then the nearest slide snaps in, like the deck
+    let wheelTimer = 0;
+    el.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      track.style.scrollSnapType = 'none';
+      track.scrollLeft += e.deltaX;
+      clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => { track.style.scrollSnapType = ''; go(Math.round(track.scrollLeft / track.clientWidth)); }, 120);
+    }, { passive: false });
     el.querySelector('.prev')!.addEventListener('click', () => go(i - 1));
     el.querySelector('.next')!.addEventListener('click', () => go(i + 1));
     dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
@@ -75,4 +85,5 @@ const { items, ar = '16/10' } = Astro.props;
   .car-dot > span::before{content:"";position:absolute;inset:0;width:0;background:var(--on-media);}
   .car.is-playing .car-dot[aria-current] > span::before{width:100%;transition:width var(--d-progress) linear;}
   .car:has(.car-dot:only-child) .car-dots,.car:has(.car-dot:only-child) .car-zone{display:none;}
+  @media (hover:none){ .car-zone{display:none;} } /* fingers swipe the track itself */
 </style>

@@ -2,7 +2,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { visible } from '../data/projects.js';
-import { site } from '../data/site.js';
 import { cairn } from '../data/cairn.js';
 
 export const isVideo = (src) => /\.(mp4|webm|mov)$/i.test(src || '');
@@ -37,7 +36,8 @@ export const nextOf = (p) => pages[(pages.findIndex((x) => x.slug === p.slug) + 
 // v1 numbering: every live project counts, in data order, whether or not it has a page or a cover.
 export const pad = (n) => String(n).padStart(3, '0');
 export const num = (p) => pad(visible.indexOf(p) + 1);
-export const spec = (p) => [['Year', p.year], ['Role', p.role], ['Deliverables', p.tags], ['Tools', p.tools]].filter(([, v]) => v);
+// The Details table: Client only for client work, every empty value drops its row.
+export const spec = (p) => { const d = p.details || {}; return [['Timeline', d.timeline], ['Scope', (p.disciplines || []).join(', ')], ['Deliverables', d.deliverables], ['Client', d.client], ['Team', d.team]].filter(([, v]) => v); };
 const has = (m) => m && m.src;
 
 // A case study's module list, takeaways and section anchors. Product pieces are authored; brand pieces convert their
@@ -63,4 +63,3 @@ function legacy(p) {
   return out;
 }
 
-export const credits = (p) => p.credits || [{ role: p.role, names: [site.fullName] }];

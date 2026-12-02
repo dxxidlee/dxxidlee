@@ -1,6 +1,6 @@
 ---
 // Text modal on a native <dialog>: Esc closes, focus is trapped, the page behind is inert.
-// Desktop: centered 24em card. Under 768: a bottom sheet. Any element with data-modal="<id>" opens it.
+// Desktop: centered 24em card with the close button beside it. Under 768: a bottom sheet with no button. Any element with data-modal="<id>" opens it.
 import RoundButton from './RoundButton.astro';
 const { id, label, headline } = Astro.props;
 ---
@@ -41,13 +41,13 @@ const { id, label, headline } = Astro.props;
   .modal-card{background:var(--surface);border-radius:var(--r-panel);padding:var(--panel-pad);height:fit-content;display:flex;flex-direction:column;gap:var(--gutter-half);}
   .modal-label{font-size:var(--fs-sm);color:var(--text-3);}
   .modal-h{font-size:var(--fs-body-lg);line-height:var(--lh-one);text-wrap:pretty;margin-bottom:var(--gutter-half);}
-  .modal-body{display:flex;flex-direction:column;gap:var(--gutter-half);line-height:var(--lh-read);text-wrap:pretty;}
-  .modal-close{position:absolute;top:0;right:0;transform:translate(50%,-50%);}
+  .modal-body{display:flex;flex-direction:column;gap:var(--gutter-half);font-size:var(--fs-sm);line-height:var(--lh-read);color:var(--text-2);text-wrap:pretty;}
+  .modal-close{position:absolute;top:0;left:100%;margin-left:var(--gutter);}
   @media (max-width:767px){
     .modal{padding:0;}
     .modal::backdrop{background:var(--scrim-mobile);-webkit-backdrop-filter:none;backdrop-filter:none;}
     .modal-wrap{width:100%;margin:auto 0 0;}
     .modal-card{max-height:var(--sheet-h);overflow:auto;border-radius:var(--r-panel) var(--r-panel) 0 0;}
-    .modal-close{top:var(--gutter-half);right:var(--gutter-half);transform:none;}
+    .modal-close{display:none;} /* the sheet closes on a tap outside or Esc */
   }
 </style>

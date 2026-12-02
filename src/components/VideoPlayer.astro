@@ -4,7 +4,6 @@
 // autoplay alone shows just the mute toggle; autoplay with controls keeps the full bar, so the film can be unmuted and scrubbed.
 // Sources pick by viewport and pixel density: xl from 1180px on 2x screens, large from 1180px, src from 768px, small below.
 import MediaBlock from './MediaBlock.astro';
-import RoundButton from './RoundButton.astro';
 import { poster } from '../lib/site.js';
 const { video, cover, title, autoplay = false, controls = false } = Astro.props;
 ---
@@ -28,10 +27,10 @@ const { video, cover, title, autoplay = false, controls = false } = Astro.props;
         <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5h2L6 1v8L3 6.5H1z" /><path class="i-wave" d="M7.5 3.5a2 2 0 010 3" fill="none" stroke="currentColor" stroke-width="1" /></svg>
       </button>
       <button type="button" class="vp-btn vp-full" aria-label="Full screen">
-        <svg viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 4V1h3M6 1h3v3M9 6v3H6M4 9H1V6" /></svg>
+        <svg class="i-expand" viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 4V1h3M6 1h3v3M9 6v3H6M4 9H1V6" /></svg>
+        <svg class="i-shrink" viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 1v3H1M6 1v3h3M9 6H6v3M1 6h3v3" /></svg>
       </button>
     </div>
-    <RoundButton class="vp-close x" aria-label="Close full screen" />
   </div>
 </div>
 
@@ -40,14 +39,14 @@ const { video, cover, title, autoplay = false, controls = false } = Astro.props;
   document.querySelectorAll<HTMLElement>('.vp').forEach((el) => {
     const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
     const vid = q<HTMLVideoElement>('.vp-video'), seek = q<HTMLInputElement>('.vp-prog input');
-    const toggle = q('.vp-toggle'), mute = q('.vp-mute'), full = q('.vp-full'), close = q('.vp-close');
+    const toggle = q('.vp-toggle'), mute = q('.vp-mute'), full = q('.vp-full');
     const idle = parseFloat(getComputedStyle(el).getPropertyValue('--d-idle')) * 1000;
     let idleTimer = 0;
 
     const start = () => { if (!el.classList.contains('is-on')) { el.classList.add('is-on'); vid.muted = false; mute.setAttribute('aria-pressed', 'false'); mute.setAttribute('aria-label', 'Mute'); } };
     const play = () => { start(); if (vid.paused) { delete vid.dataset.held; vid.play(); } else { vid.dataset.held = ''; vid.pause(); } };
     const wake = () => { el.classList.remove('is-idle'); clearTimeout(idleTimer); idleTimer = window.setTimeout(() => el.classList.add('is-idle'), idle); };
-    const setFull = (on: boolean) => { el.classList.toggle('is-full', on); document.body.classList.toggle('has-full', on); };
+    const setFull = (on: boolean) => { el.classList.toggle('is-full', on); document.body.classList.toggle('has-full', on); full.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); };
 
     vid.addEventListener('play', () => { el.classList.remove('is-paused'); toggle.setAttribute('aria-label', 'Pause'); wake(); });
     vid.addEventListener('pause', () => { el.classList.add('is-paused'); toggle.setAttribute('aria-label', 'Play'); });
@@ -68,8 +67,7 @@ const { video, cover, title, autoplay = false, controls = false } = Astro.props;
       mute.setAttribute('aria-pressed', String(vid.muted));
       mute.setAttribute('aria-label', vid.muted ? 'Unmute' : 'Mute');
     });
-    full.addEventListener('click', () => setFull(true));
-    close.addEventListener('click', () => setFull(false));
+    full.addEventListener('click', () => setFull(!el.classList.contains('is-full')));
     el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.classList.contains('is-full')) setFull(false); });
     if (canHover) { el.addEventListener('mousemove', wake); el.addEventListener('mouseleave', () => el.classList.add('is-idle')); }
     else el.addEventListener('touchstart', wake, { passive: true });
@@ -77,8 +75,8 @@ const { video, cover, title, autoplay = false, controls = false } = Astro.props;
 </script>
 
 <style>
-  .vp{max-width:var(--player-max);margin:0 auto;width:100%;}
-  .vp-stage{position:relative;aspect-ratio:16/9;border-radius:var(--r-media);overflow:hidden;background:var(--black);}
+  .vp{width:100%;}
+  .vp-stage{position:relative;aspect-ratio:16/9;border-radius:var(--r-media);overflow:hidden;background:var(--fill);}
   .vp-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;}
   .vp-cover{position:absolute;inset:0;transition:opacity var(--d-1);cursor:pointer;}
   .vp-cover :global(.mb){height:100%;border-radius:0;}
@@ -99,15 +97,14 @@ const { video, cover, title, autoplay = false, controls = false } = Astro.props;
   .vp-prog{position:relative;flex:1;height:var(--ctrl-size);border-radius:var(--r-pill);background:var(--ctrl);-webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md));}
   .vp-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--ctrl-size) + var(--f,0) * (100% - var(--ctrl-size)));min-width:var(--ctrl-size);background:var(--on-media);border-radius:var(--r-pill);transition:width var(--d-1) linear;}
   .vp-prog input{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:var(--ctrl-size);margin:0;opacity:0;cursor:pointer;}
-  .vp-close{display:none;position:fixed;top:var(--pwy);right:var(--pwx);z-index:1;}
+  .vp-full .i-shrink,.vp.is-full .vp-full .i-expand{display:none;}
+  .vp.is-full .vp-full .i-shrink{display:block;}
   /* loops: no seek bar, just the mute toggle bottom right */
   .vp.is-loop .vp-toggle,.vp.is-loop .vp-prog,.vp.is-loop .vp-full{display:none;}
   .vp.is-loop .vp-ctrls{justify-content:flex-end;opacity:1;}
-  /* full screen: a white scrim, the film rounded and inset */
+  /* full screen: a white scrim, the film as large as the screen allows, the same button shrinks it back */
   .vp.is-full{position:fixed;inset:0;z-index:100;max-width:none;display:grid;place-items:center;padding:var(--full-margin);background:var(--scrim-video);-webkit-backdrop-filter:blur(var(--blur-sm));backdrop-filter:blur(var(--blur-sm));}
   .vp.is-full .vp-stage{width:min(100%,calc((100dvh - 2 * var(--full-margin)) * 16 / 9));border-radius:var(--r-video);}
-  .vp.is-full .vp-full{display:none;}
-  .vp.is-full .vp-close{display:inline-flex;}
   :global(body.has-full){overflow:hidden;}
   :global(body.has-full .hdr){display:none;}
   @media (max-width:767px){

@@ -40,7 +40,7 @@
   --tag-gap: 2px; --tag-top: .375em;
   --panel-pad: 2em;
   --tag-pad: .6em;                  /* 7.2px at 12px */
-  --rb-pad: .75em 1em;
+  --rb-pad: .5em .85em;     /* the "+" pill: a little taller than its text */
   --label-slide: .5em;
   --bar-py: 5px; --bar-px: 7px; --bar-pad: var(--bar-py) var(--bar-px); --bar-gap: 12px; --no-w: 36px; --logo-h: 18px; /* strips */
 
@@ -60,7 +60,7 @@
   --modal-w: 24em; --modal-pad: 50px; --sheet-h: 70vh;
   --ctrl-size: 24px; --ctrl-pad: .275; --ctrl-gap: 10px;
   --dot: 8px; --dot-stretch: 2.75; --dots-pad: 8px;
-  --player-max: 1400px; --full-margin: 7.5vw;
+  --full-margin: var(--pwy);
   --section-dot: 6px;
   --hit: 24px;             /* minimum pointer target */
   --hairline: 1px;

@@ -3,8 +3,9 @@
 // status: 'live'  -> shown. Anything else is hidden.
 // [Bracketed text] is a placeholder and is stripped (with the space before it) from every build.
 // A project is in the grid only when it has a real `still` and `cover`; media without a file never renders.
-// Card and case-study fields: still (0.88 card image), disciplines (card tags and filter), contextType (Client | Studio | School),
-// context (meta row), type (product | brand).
+// Card and case-study fields: still (0.88 card image), disciplines (tags, from src/data/taxonomy.js, same order everywhere),
+// details { timeline, deliverables, client?, team } (the Details table; Scope is the disciplines), head (headline sentence after
+// the name, when it should not be the line), contextType (Client | Studio | School), context, type (product | brand).
 //
 // Media: { src: '/media/<slug>/file.mp4', label: 'what goes here' }
 //   no src  -> renders a labeled placeholder of the right ratio
@@ -27,6 +28,8 @@
 //   { type: 'embed', url }  (YouTube or Vimeo iframe, for full-length video)
 //   { type: 'text',  body: '...' }
 
+import { checkDisciplines } from './taxonomy.js';
+
 const m = (label, src) => ({ label, src });
 
 export const projects = [
@@ -34,13 +37,10 @@ export const projects = [
     slug: 'i-dentity',
     status: 'live',
     still: m('I+DENTITY, a synthetic persona record', '/media/i-dentity/cover_still.jpg'),
-    disciplines: ['Brand', 'Web'], contextType: 'School', context: 'Parsons School of Design', type: 'brand',
+    disciplines: ['Visual Identity', 'Editorial Design', 'Digital Design'], contextType: 'School', context: 'Parsons School of Design', type: 'brand',
     title: 'I+DENTITY',
     line: 'A 260-page archive, website, and campaign that treat identity as tradeable data.',
-    tags: 'Book, website, campaign',
-    year: '2026',
-    role: 'Design, code, art direction',
-    tools: '[Tools]',
+    details: { timeline: '[Months] 2026', deliverables: 'Book, Website, Campaign', team: 'Independent' },
     live: 'https://alter-net-idsq.vercel.app/',
     cover: m('AlterNet site film', '/media/i-dentity/AlterNet_site_film_16x10.mp4'),
     hero: m('AlterNet site film', '/media/i-dentity/AlterNet_site_film_16x10_hero.mp4'),
@@ -57,13 +57,10 @@ export const projects = [
     slug: 'greenwash',
     status: 'live',
     still: m('Greenwash film still', '/media/greenwash/cover_still.jpg'),
-    disciplines: ['Brand', 'Web', 'Motion'], contextType: 'School', context: 'Parsons School of Design', type: 'brand',
+    disciplines: ['Visual Identity', 'Digital Design', 'Motion Design'], contextType: 'School', context: 'Parsons School of Design', type: 'brand',
     title: 'Greenwash',
     line: 'A publication, responsive site, and animated poster set in a New York where collapse is sold as progress.',
-    tags: 'Book, website, motion',
-    year: '2025',
-    role: 'Design, code',
-    tools: '[Tools]',
+    details: { timeline: '[Months] 2025', deliverables: 'Publication, Website, Animated posters', team: 'Independent' },
     live: 'https://gw-37.vercel.app/',
     cover: m('Greenwash film', '/media/greenwash/Greenwash_film_16x10.mp4'),
     hero: m('Greenwash film', '/media/greenwash/Greenwash_film_16x10_hero.mp4'),
@@ -79,12 +76,11 @@ export const projects = [
     slug: 'mccann',
     status: 'live',
     still: m('McCANN, Truth Well Told', '/media/mccann/cover_still.jpg'),
-    disciplines: ['Brand', 'Motion'], contextType: 'Studio', context: 'McCann New York', type: 'brand',
+    disciplines: ['Motion Design', 'Visual Identity', 'Art Direction'], contextType: 'Studio', context: 'McCann New York', type: 'brand',
     page: false,
     title: 'McCANN New York',
     line: 'Campaigns, motion, and internal tools for Design at McCANN New York.',
-    year: '2026',
-    role: 'Design Intern, then Freelance Designer',
+    details: { timeline: 'June 2026 – present', deliverables: 'Campaigns, Motion, Internal tools', client: 'McCann New York', team: 'McCANN New York design team' },
     cover: m('McCANN Truth Well Told', '/media/mccann/McCANN_TruthWellTold_16x10_1920x1200-hq.mp4'),
     cover2: m('McCANN New York design team work', '/media/mccann/McCANN_design_team_16x10.mp4'),
     intro: 'Design Intern from June to August 2026, Freelance Designer since, on client design and motion with the McCANN New York design team. Client work is under NDA; this is a selection, and more is available on request.',
@@ -93,15 +89,12 @@ export const projects = [
     slug: 'titles-gfx',
     status: 'live',
     still: m('Yin and Yang title card', '/media/title_gfx/cover_still.jpg'),
-    disciplines: ['Motion', 'Type'], contextType: 'Client', context: 'Khalid, MegaETH, Thomas Maggart', type: 'brand',
-    title: 'Titles and GFX',
+    disciplines: ['Title Design', 'Motion Design', 'Type Design'], contextType: 'Client', context: 'Khalid, MegaETH, Thomas Maggart', type: 'brand',
+    title: 'Title Sequences',
     line: 'Title cards, credits, and graphics for music videos for Khalid, MegaETH[, and Can\u2019t FW Us artist].',
-    tags: 'Motion, typography',
-    year: '2025 to 2026',
-    role: 'GFX artist',
-    tools: '[After Effects, etc.]',
+    details: { timeline: '2025 – 2026', deliverables: 'Title cards, Credits, Lyric video, GFX', client: 'Khalid, MegaETH, Thomas Maggart', team: 'Independent' },
     live: null,
-    cover: m('Titles and GFX motion reel', '/media/title_gfx/motion-reel-hero-v3-hq.mp4'),
+    cover: m('Title Sequences motion reel', '/media/title_gfx/motion-reel-hero-v3-hq.mp4'),
     coverRatio: 'w',
     portrait: m('4:5, credit frame'),
     intro: 'Title and graphics work for music videos, from single title cards to full credit sequences.',
@@ -132,13 +125,10 @@ export const projects = [
     slug: 'protocol',
     status: 'live',
     still: m('PROTOCOL / XR glyph', '/media/protocol/cover_still.jpg'),
-    disciplines: ['Type'], contextType: 'School', context: 'Parsons School of Design', type: 'brand',
+    disciplines: ['Type Design'], contextType: 'School', context: 'Parsons School of Design', type: 'brand',
     title: 'PROTOCOL / XR',
     line: 'A display typeface written as a rulebook: 26 rules, A to Z.',
-    tags: 'Typeface, specimen',
-    year: '[Year]',
-    role: 'Type design',
-    tools: 'Glyphs',
+    details: { timeline: '[Months and year]', deliverables: 'Display typeface, Specimen', team: 'Independent' },
     live: null,
     cover: m('PROTOCOL / XR reel', '/media/protocol/protocol-reel-16x9.mp4'),
     portrait: m('PROTOCOL / XR mockup', '/media/protocol/protocol_mockup.jpg'),
@@ -152,12 +142,10 @@ export const projects = [
   {
     slug: 'naked',
     status: 'live',
+    disciplines: ['Digital Design'], // proposed, not confirmed
     title: 'Naked',
     line: 'A typing questionnaire that turns your pauses into letter spacing.',
-    tags: 'Website, interaction',
-    year: '[Year]',
-    role: 'Design, code',
-    tools: '[MediaPipe, MiDaS, JavaScript]',
+    details: { timeline: '[Months and year]', deliverables: 'Website', team: 'Independent' },
     live: null,
     cover: m('16:10 loop: typing, spacing stretches'),
     portrait: m('4:5, face-mesh frame'),
@@ -170,12 +158,10 @@ export const projects = [
   {
     slug: 'tnnt-alive',
     status: 'live',
+    disciplines: ['Editorial Design'], // proposed, not confirmed
     title: 'TNNT Alive',
     line: '[One line: what TNNT Alive is and what it does.]',
-    tags: '[Deliverables]',
-    year: '[Year]',
-    role: '[Role]',
-    tools: '[Tools]',
+    details: { timeline: '[Months and year]', deliverables: '[Deliverables]', team: 'Independent' },
     live: null,
     cover: m('16:10 loop'),
     portrait: m('4:5'),
@@ -189,14 +175,12 @@ export const projects = [
     slug: 'cairn',
     status: 'live',
     still: m('Cairn, the weekly question', '/media/cairn/cover_still.jpg'),
-    disciplines: ['Product', 'Brand', 'Motion'], contextType: 'School', context: 'Parsons, CD Studio: Digital Product', type: 'product',
+    disciplines: ['Product Design', 'Visual Identity', 'Motion Design'], contextType: 'School', context: 'Parsons, CD Studio: Digital Product', type: 'product',
     gradient: 'cairn', // statements take the brand ramp from tokens.css
     title: 'Cairn',
-    line: 'An app that settles your digital life, one question a week.',
-    tags: 'App, brand, motion',
-    year: '2026',
-    role: 'Research, UX, UI, brand, motion',
-    tools: 'Figma, After Effects',
+    line: 'A succession app that helps people decide who inherits their digital life, one question a week.',
+    head: 'is a succession app that helps people decide who inherits their digital life, one question a week.', // the sentence after the name in the case study headline
+    details: { timeline: 'September – December 2026', deliverables: 'iOS app, Brand system, Launch film', team: 'Independent' },
     live: null,
     cover: m('Cairn film, product cut', '/media/cairn/cairn_cover_16x10.mp4'),
     hero: m('Cairn film, product cut', '/media/cairn/cairn_cover_16x10_hero.mp4'),
@@ -270,4 +254,5 @@ const scrub = (v) => typeof v === 'string' ? v.replace(/\s*\[[^\]]*\]/g, '').tri
   : Array.isArray(v) ? v.map(scrub)
   : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, scrub(x)]))
   : v;
+checkDisciplines(projects);
 export const visible = projects.filter((p) => p.status === 'live').map(scrub);

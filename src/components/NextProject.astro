@@ -1,21 +1,15 @@
 ---
-// The exit: the next project's title and one line, no image.
+// The exit, set like Overview: the label left, the next project's title and one line right.
+import Overview from './Overview.astro';
 const { p } = Astro.props;
 ---
-<a class="np" href={`/work/${p.slug}`}>
-  <div class="np-text">
-    <span class="np-label">Next project</span>
-    <span class="np-title">{p.title}</span>
-    <span class="np-line">{p.line}</span>
-  </div>
-</a>
+<Overview label="Next project" id="next">
+  <a class="np" href={`/work/${p.slug}`}><span class="np-title">{p.title}</span><span class="np-line">{p.line}</span></a>
+</Overview>
 
 <style>
-  .np{display:block;margin-top:var(--m-xl);}
-  .np-text{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);font-size:var(--fs-body);line-height:var(--lh-one);}
-  .np-label{grid-column:1 / -1;font-size:var(--fs-sm);color:var(--text-3);}
-  .np-title{font-size:var(--fs-md);letter-spacing:var(--ls-title);transition:color var(--d-1);}
-  .np-line{color:var(--text-2);text-wrap:pretty;max-width:var(--measure-intro);}
+  .np{display:flex;flex-direction:column;gap:var(--gutter-half);}
+  .np-title{transition:color var(--d-1);}
+  .np-line{color:var(--text-2);}
   @media (hover:hover){ .np:hover .np-title{color:var(--text-2);} }
-  @media (max-width:767px){ .np-text{grid-template-columns:1fr;} }
 </style>

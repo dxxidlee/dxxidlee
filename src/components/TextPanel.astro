@@ -20,7 +20,7 @@ const paras = body ? [].concat(body) : [];
   .panel{width:100%;background:var(--surface);border-radius:var(--r-panel);padding:var(--panel-pad);font-size:var(--fs-body);
     display:flex;flex-direction:column;justify-content:space-between;gap:var(--gutter);transition:opacity var(--d-1),transform var(--d-1);}
   .panel-h{font-size:var(--fs-body-lg);line-height:var(--lh-one);text-wrap:pretty;}
-  .panel-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--gutter-half);}
+  .panel-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--gutter-half);}
   .panel-label{font-size:var(--fs-sm);color:var(--text-3);}
   :global(.hov.is-lifted){opacity:var(--hover-dim);transform:scale(var(--lift));}
   @media (min-width:1180px){ .panel{aspect-ratio:1;} }

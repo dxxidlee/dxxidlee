@@ -6,11 +6,10 @@ import MediaBlock from '../../components/MediaBlock.astro';
 import Modules from '../../components/Modules.astro';
 import Overview from '../../components/Overview.astro';
 import Takeaways from '../../components/Takeaways.astro';
-import Credits from '../../components/Credits.astro';
 import NextProject from '../../components/NextProject.astro';
 import SectionDots from '../../components/SectionDots.astro';
 import { site } from '../../data/site.js';
-import { pages, study, nextOf, credits } from '../../lib/site.js';
+import { pages, study, nextOf } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return pages.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -28,7 +27,6 @@ const heroFirst = list[0]?.type !== 'player';
   </div>
   <Overview label="Overview" id="overview"><p>{p.intro}</p></Overview>
   {takeaways && <Takeaways items={takeaways} />}
-  <Credits credits={credits(p)} />
   {next.slug !== p.slug && <NextProject p={next} />}
   {sections && <SectionDots sections={sections} />}
 </Base>
