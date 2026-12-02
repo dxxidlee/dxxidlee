@@ -1,0 +1,39 @@
+---
+// Research: the two sides of one handover. Replaces the persona PNG and the two quote panels.
+import Gfx from './Gfx.astro';
+const people = [
+  { name: 'Jordan Reyes', age: 28, role: 'UX writer at a fintech startup, Brooklyn', quote: 'I don’t want my mom scrolling my camera roll. I want her to get the album I’d have made for her.',
+    ctx: '60,000 photos in iCloud, 12 years of Instagram, a Substack, two email accounts, a Notes app full of drafts. No will. First thought about any of it after a college friend died suddenly.', tag: 'Sets it up' },
+  { name: 'Elena Reyes', age: 59, role: 'Jordan’s mother, school administrator, Phoenix', quote: 'I just wanted her photos. I didn’t know I’d need a lawyer for that.',
+    ctx: 'iPhone and Facebook user who relies on Jordan for tech help. She would be the one left handling Jordan’s accounts, while grieving.', tag: 'Receives it', dark: true },
+];
+---
+<Gfx ar="12/5" bg="white" label="Personas: Jordan Reyes, 28, and her mother Elena Reyes, 59">
+  <div class="two">
+    {people.map((p) => (
+      <section class:list={['p', { dark: p.dark }]}>
+        <div class="top">
+          <i class="stone" aria-hidden="true"></i>
+          <div><b>{p.name}, {p.age}</b><span class="k">{p.role}</span></div>
+          <span class="role k">{p.tag}</span>
+        </div>
+        <p class="q">“{p.quote}”</p>
+        <p class="ctx">{p.ctx}</p>
+      </section>
+    ))}
+  </div>
+</Gfx>
+
+<style>
+  .two{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;}
+  .p{padding:calc(var(--u) * 56);display:flex;flex-direction:column;background:var(--frost);}
+  .p.dark{background:linear-gradient(180deg,#16271D,#274435 60%,#3F6451);color:var(--frost);--c-2:rgba(243,246,241,.55);}
+  .top{display:flex;align-items:center;gap:calc(var(--u) * 22);}
+  .top div{display:flex;flex-direction:column;gap:calc(var(--u) * 6);}
+  .top b{font-weight:var(--w-regular);font-size:calc(var(--u) * 32);}
+  .stone{width:calc(var(--u) * 84);height:calc(var(--u) * 68);flex:none;}
+  .dark .stone{filter:saturate(.7) brightness(.95);}
+  .role{margin-left:auto;border:1px solid currentColor;border-radius:999px;padding:calc(var(--u) * 6) calc(var(--u) * 14);white-space:nowrap;}
+  .q{margin:auto 0 0;font-size:calc(var(--u) * 50);font-weight:var(--w-light);letter-spacing:-0.03em;line-height:1.08;text-wrap:balance;}
+  .ctx{margin:calc(var(--u) * 36) 0 0;font-size:calc(var(--u) * 23);line-height:1.4;color:var(--c-2);max-width:30em;}
+</style>

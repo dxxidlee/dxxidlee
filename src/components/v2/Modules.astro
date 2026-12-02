@@ -7,11 +7,15 @@ import Carousel from './Carousel.astro';
 import VideoPlayer from './VideoPlayer.astro';
 import TextTwoCol from './TextTwoCol.astro';
 import TypeTester from '../TypeTester.astro';
+import Slot from './cairn/Slot.astro';
+import { GFX } from './cairn/index.js';
 const { list } = Astro.props;
 ---
 <div class="mods">
   {list.map((m) =>
-    m.type === 'statement' ? <Statement text={m.text} id={m.id} modal={m.modal} button={m.button} />
+    m.type === 'statement' ? <Statement text={m.text} id={m.id} modal={m.modal} button={m.button} tight={m.tight} />
+    : m.type === 'gfx' ? (() => { const C = GFX[m.name]; return <div id={m.id} class="gfx-mod"><C /></div>; })()
+    : m.type === 'slot' ? <Slot {...m} />
     : m.type === 'media' ? <MediaBlock media={m.media} ar={m.ar} pad={m.pad} />
     : m.type === 'group' ? <Group items={m.items} id={m.id} />
     : m.type === 'carousel' ? <Carousel items={m.items} ar={m.ar} />
@@ -23,6 +27,7 @@ const { list } = Astro.props;
 
 <style>
   .mods{display:flex;flex-direction:column;gap:var(--gutter-half);}
+  .gfx-mod{scroll-margin-top:var(--page-top);}
   .tester{aspect-ratio:3/1;border-radius:var(--r-hair);overflow:hidden;}
   @media (max-width:767px){ .tester{aspect-ratio:2/1;} }
 </style>

@@ -1,0 +1,41 @@
+---
+// Problem: Jordan's archive as a pile, the same language as the film's pile-up. Live type, no PNGs.
+import Gfx from './Gfx.astro';
+const cards = [
+  { x: 70, y: 70, w: 430, h: 300, n: '60,214', k: 'photos in iCloud' },
+  { x: 560, y: 170, w: 480, h: 320, n: '12 years', k: 'of Instagram', op: .92 },
+  { x: 1100, y: 60, w: 400, h: 270, n: '2', k: 'email accounts', op: .7 },
+  { x: 1080, y: 520, w: 450, h: 300, n: '418', k: 'notes, most of them drafts' },
+  { x: 110, y: 560, w: 380, h: 250, n: '1', k: 'Substack', op: .55 },
+];
+const photos = [
+  { x: 300, y: 330, w: 330, h: 250, op: .8 },
+  { x: 900, y: 420, w: 260, h: 330, op: .55 },
+  { x: 1330, y: 300, w: 220, h: 220, op: .45 },
+];
+const px = (v) => `calc(var(--u) * ${v})`;
+---
+<Gfx ar="16/9" bg="frost" label="Jordan's archive: 60,214 photos, 12 years of Instagram, two inboxes, 418 notes">
+  {photos.map((p) => <div class="ph" style={`left:${px(p.x)};top:${px(p.y)};width:${px(p.w)};height:${px(p.h)};opacity:${p.op}`} />)}
+  {cards.map((c) => (
+    <div class="card" style={`left:${px(c.x)};top:${px(c.y)};width:${px(c.w)};height:${px(c.h)};opacity:${c.op ?? 1}`}>
+      <span class="num">{c.n}</span><span class="k">{c.k}</span>
+    </div>
+  ))}
+  <div class="note" style={`left:${px(600)};top:${px(560)};width:${px(400)}`}>
+    <span class="k">Notes</span><b>Things to tell Mom</b>
+    <span>The tram that went the wrong way<br />Arroz recipe, ask again<br />Call Marcus back</span>
+  </div>
+  <p class="cap k">Jordan, 28. No plan for any of it.</p>
+</Gfx>
+
+<style>
+  .card,.ph,.note{position:absolute;background:#fff;border:1px solid rgba(22,39,29,.1);}
+  .card{display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--u) * 30);}
+  .card .num{font-size:calc(var(--u) * 110);}
+  .ph{background:var(--mist);border:0;padding:calc(var(--u) * 16);}
+  .note{padding:calc(var(--u) * 28);display:flex;flex-direction:column;gap:calc(var(--u) * 12);font-size:calc(var(--u) * 23);line-height:1.4;}
+  .note b{font-weight:var(--w-regular);font-size:calc(var(--u) * 28);letter-spacing:-0.02em;line-height:1.1;}
+  .note span:last-child{color:var(--c-2);}
+  .cap{position:absolute;left:calc(var(--u) * 70);bottom:calc(var(--u) * 40);margin:0;}
+</style>

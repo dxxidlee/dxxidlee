@@ -1,0 +1,45 @@
+---
+// Feature ranking: three participants, eight cards, Love to Hate. Each participant is a dot. Replaces cairn_ranking.jpg.
+import Gfx from './Gfx.astro';
+const P = { B: 'Bella', T: 'Thomas', M: 'Mariska' };
+const rows = [
+  ['Give it to someone', ['BT', 'M', '', ''], 'Strongest'],
+  ['See it from their side', ['BM', 'T', '', ''], 'Strongest'],
+  ['Weekly question', ['M', 'B', 'T', ''], 'Useful nudge, easy to ignore'],
+  ['A note for each person', ['B', 'T', 'M', ''], 'Personal, optional'],
+  ['Keep private or delete', ['M', '', 'BT', ''], 'Niche but valued'],
+  ['Release rules', ['', 'BT', 'M', ''], 'Accepted, not exciting'],
+  ['Keyholders', ['', 'B', 'MT', ''], 'Necessary, not loved'],
+  ['Guided handover', ['', '', '', 'T'], 'Split'],
+];
+const cols = ['Love', 'Like', 'Neutral', 'Hate'];
+---
+<Gfx ar="16/10" bg="frost" label="Feature ranking: giving and previewing ranked highest; keyholders and release rules landed neutral">
+  <div class="tbl">
+    <span></span>{cols.map((c) => <span class="k c">{c}</span>)}<span class="k">Takeaway</span>
+    {rows.map(([f, cells, t], i) => (
+      <>
+        <span class:list={['f', { top: i < 2 }]}>{f}</span>
+        {cells.map((s) => <span class="c">{[...s].map((x) => <i class:list={['dot', x]} title={P[x]}>{x}</i>)}</span>)}
+        <span class="t">{t}</span>
+      </>
+    ))}
+  </div>
+  <p class="legend k"><i class="dot B">B</i> Bella <i class="dot T">T</i> Thomas <i class="dot M">M</i> Mariska</p>
+</Gfx>
+
+<style>
+  .tbl{position:absolute;left:calc(var(--u) * 60);right:calc(var(--u) * 60);top:calc(var(--u) * 60);display:grid;
+    grid-template-columns:1.6fr repeat(4,.55fr) 1.3fr;align-items:center;font-size:calc(var(--u) * 30);}
+  .tbl > *{padding:calc(var(--u) * 20) 0;border-bottom:1px solid var(--c-line);min-height:calc(var(--u) * 44);display:flex;align-items:center;gap:calc(var(--u) * 6);}
+  .tbl > .k{padding-top:0;}
+  .c{justify-content:center;}
+  .f{letter-spacing:-0.02em;color:var(--c-2);}
+  .f.top{color:var(--ink);}
+  .t{font-size:calc(var(--u) * 22);color:var(--c-2);}
+  .dot{font-style:normal;width:calc(var(--u) * 46);height:calc(var(--u) * 46);border-radius:50%;display:inline-grid;place-items:center;
+    font-size:calc(var(--u) * 18);font-weight:var(--w-medium);letter-spacing:0;color:var(--ink);}
+  .dot.B{background:var(--glass);} .dot.T{background:var(--moss);} .dot.M{background:var(--mist);}
+  .legend{position:absolute;left:calc(var(--u) * 60);bottom:calc(var(--u) * 44);margin:0;display:flex;align-items:center;gap:calc(var(--u) * 10);}
+  .legend .dot{width:calc(var(--u) * 32);height:calc(var(--u) * 32);font-size:calc(var(--u) * 14);margin-left:calc(var(--u) * 10);}
+</style>

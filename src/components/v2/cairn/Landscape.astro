@@ -1,0 +1,36 @@
+---
+// Competitors: twelve products in four groups, and the gap Cairn sits in. Replaces cairn_competitors.jpg.
+import Gfx from './Gfx.astro';
+const groups = [
+  { t: 'Built into platforms', d: 'All-or-nothing, buried in Settings', items: [['Apple Legacy Contact', 'Built-in legacy access'], ['Google Inactive Account Manager', 'Account handover'], ['Meta Legacy Contact', 'Memorialized profiles']] },
+  { t: 'Password managers', d: 'Access, not intent', items: [['1Password', 'Password manager'], ['Bitwarden', 'Emergency access']] },
+  { t: 'Legal and planning', d: 'Thorough, heavy, dated', items: [['Everplans', 'Digital estate planning'], ['Trust & Will', 'Online wills and trusts'], ['GoodTrust', 'Digital legacy and wills'], ['Cake', 'End-of-life planning'], ['Lantern', 'End-of-life planning']] },
+  { t: 'Loss and memory', d: 'After the fact', items: [['Empathy', 'Support after a loss'], ['StoryWorth', 'Family stories']] },
+];
+---
+<Gfx ar="2/1" bg="frost" label="Twelve products near this space, in four groups, and where Cairn sits">
+  <div class="cols">
+    {groups.map((g) => (
+      <div class="col">
+        <div class="hd"><b>{g.t}</b><span class="k">{g.d}</span></div>
+        {g.items.map(([n, d]) => <div class="it"><span>{n}</span><span class="k">{d}</span></div>)}
+      </div>
+    ))}
+    <div class="col cairn">
+      <div class="hd"><b>Cairn</b><span class="k">Who should get what</span></div>
+      <i class="stone" aria-hidden="true"></i>
+      <p>Personal, decided a little at a time, and nothing opens early.</p>
+    </div>
+  </div>
+</Gfx>
+
+<style>
+  .cols{position:absolute;inset:calc(var(--u) * 56);display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u) * 14);}
+  .col{display:flex;flex-direction:column;gap:calc(var(--u) * 8);}
+  .hd{display:flex;flex-direction:column;gap:calc(var(--u) * 6);padding-bottom:calc(var(--u) * 16);border-bottom:1px solid var(--c-line);margin-bottom:calc(var(--u) * 8);}
+  .hd b{font-weight:var(--w-regular);font-size:calc(var(--u) * 30);}
+  .it{background:#fff;padding:calc(var(--u) * 16) calc(var(--u) * 20);display:flex;flex-direction:column;gap:calc(var(--u) * 4);font-size:calc(var(--u) * 23);}
+  .cairn{background:var(--ink);color:var(--frost);padding:calc(var(--u) * 24);--c-2:rgba(243,246,241,.55);--c-line:rgba(243,246,241,.18);}
+  .cairn .stone{width:calc(var(--u) * 120);height:calc(var(--u) * 96);margin:auto 0 calc(var(--u) * 20);}
+  .cairn p{margin:0;font-size:calc(var(--u) * 30);line-height:1.2;}
+</style>

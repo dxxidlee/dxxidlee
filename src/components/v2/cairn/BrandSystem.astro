@@ -1,0 +1,42 @@
+---
+// Brand: palette from Forest Night to Frost with sea glass as the one bright moment, and the type. Replaces the stylescape PNG.
+import Gfx from './Gfx.astro';
+const sw = [
+  ['Forest Night', '#16271D', 'Ink, type, night screens', true],
+  ['Understory', '#3F6451', 'Depth in gradients', true],
+  ['Moss', '#8FBFA6', 'Mid ramp', false],
+  ['Lichen', '#C0DBCC', 'Soft surfaces', false],
+  ['Frost', '#F3F6F1', 'Paper, light screens', false],
+];
+---
+<Gfx ar="16/10" bg="white" label="Cairn palette and type: Forest Night to Frost, sea glass, PP Neue Montreal">
+  <div class="pal">
+    {sw.map(([n, h, u, dark]) => (
+      <div class:list={['sw', { dark }]} style={`background:${h}`}><b>{n}</b><span class="k">{h}</span><span class="k u">{u}</span></div>
+    ))}
+  </div>
+  <div class="glass">
+    <i class="stone" aria-hidden="true"></i>
+    <div><b>Sea glass</b><span class="k">#9FE3CF · the only bright moment: a chosen person, a landed stone</span></div>
+  </div>
+  <div class="type">
+    <span class="k">PP Neue Montreal, set light</span>
+    <p class="spec">Every decision becomes a stone.</p>
+    <p class="spec2">Aa Bb Cc 0123456789 · Book 400 · Medium 500</p>
+  </div>
+</Gfx>
+
+<style>
+  .pal{position:absolute;left:0;right:0;top:0;height:46%;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;}
+  .sw{padding:calc(var(--u) * 30);display:flex;flex-direction:column;gap:calc(var(--u) * 6);color:var(--ink);--c-2:rgba(22,39,29,.55);}
+  .sw.dark{color:var(--frost);--c-2:rgba(243,246,241,.6);}
+  .sw b{font-weight:var(--w-regular);font-size:calc(var(--u) * 34);}
+  .sw .u{margin-top:auto;}
+  .glass{position:absolute;left:calc(var(--u) * 60);top:52%;display:flex;align-items:center;gap:calc(var(--u) * 28);}
+  .glass .stone{width:calc(var(--u) * 130);height:calc(var(--u) * 104);}
+  .glass div{display:flex;flex-direction:column;gap:calc(var(--u) * 8);}
+  .glass b{font-weight:var(--w-regular);font-size:calc(var(--u) * 34);}
+  .type{position:absolute;left:calc(var(--u) * 60);right:calc(var(--u) * 60);bottom:calc(var(--u) * 50);border-top:1px solid var(--c-line);padding-top:calc(var(--u) * 24);}
+  .spec{margin:calc(var(--u) * 14) 0 0;font-family:"PP Neue Montreal",var(--font);font-weight:var(--w-light);font-size:calc(var(--u) * 96);letter-spacing:-0.035em;line-height:1;}
+  .spec2{margin:calc(var(--u) * 16) 0 0;font-family:"PP Neue Montreal",var(--font);font-size:calc(var(--u) * 26);color:var(--c-2);}
+</style>
