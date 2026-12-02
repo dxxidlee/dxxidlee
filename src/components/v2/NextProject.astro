@@ -1,10 +1,8 @@
 ---
-// The exit: the next project's still, wide, with its title and one line.
-import MediaBlock from './MediaBlock.astro';
+// The exit: the next project's title and one line, no image.
 const { p } = Astro.props;
 ---
 <a class="np" href={`/work/${p.slug}`}>
-  <MediaBlock media={p.still} ar="16/9" class="np-media" />
   <div class="np-text">
     <span class="np-label">Next project</span>
     <span class="np-title">{p.title}</span>
@@ -14,8 +12,7 @@ const { p } = Astro.props;
 
 <style>
   .np{display:block;margin-top:var(--m-xl);}
-  .np :global(.np-media){border-radius:var(--r-media);}
-  .np-text{margin-top:var(--gutter);display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);font-size:var(--fs-body);line-height:var(--lh-one);}
+  .np-text{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);font-size:var(--fs-body);line-height:var(--lh-one);}
   .np-label{grid-column:1 / -1;font-size:var(--fs-sm);color:var(--text-3);}
   .np-title{font-size:var(--fs-md);letter-spacing:var(--ls-title);transition:color var(--d-1);}
   .np-line{color:var(--text-2);text-wrap:pretty;max-width:var(--measure-intro);}
