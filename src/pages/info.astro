@@ -2,7 +2,6 @@
 // Info: one image, the bio, then experience, education, recognition, skills and other work as label/value lists.
 import Base from '../layouts/Base.astro';
 import MediaBlock from '../components/v2/MediaBlock.astro';
-import CopyEmail from '../components/v2/CopyEmail.astro';
 import { site } from '../data/site.js';
 import { index } from '../data/projects.js';
 
@@ -20,7 +19,7 @@ const lists = [
     <div class="info-text">
       <h1 class="info-bio">{site.bio}</h1>
       <div class="info-actions">
-        <CopyEmail />
+        <a class="bar" href={`mailto:${site.email}`}><span>Contact</span><span>+</span></a>
         <a class="bar" href={site.resume} target="_blank" rel="noopener"><span>Resume</span><span>+</span></a>
       </div>
       {lists.map(([title, rows]) => (

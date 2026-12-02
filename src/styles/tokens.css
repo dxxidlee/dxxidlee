@@ -35,34 +35,31 @@
   --pwx: 60px; --pwy: 20px; --gutter: 20px; --gutter-half: 10px; /* --pwx is the one outer margin: bars, grid and modules share it */
   --m-md: 50px; --m-lg: 90px; --m-xl: 120px; --m-xl2: 160px; --m-xxl: 240px;
   --page-top: 110px; --container: 2000px;
-  --rule-pad: 15px;        /* under the 1px rule on the project meta row */
   --rule-pad-lg: 28px;     /* under the 1px rule on Overview and Credits */
   --statement-gap: 40px;   /* statement to its round button */
-  --tag-gap: 2px; --tag-top: .375em; --pill-gap: 4px;
+  --tag-gap: 2px; --tag-top: .375em;
   --panel-pad: 2em;
-  --pill-pad: .5625em .675em .45em; /* 9px 10.8px 7.2px at 16px: asymmetric for the cap-height trim */
   --tag-pad: .6em;                  /* 7.2px at 12px */
   --rb-pad: .75em 1em;
   --label-slide: .5em;
-  --bar-py: 5px; --bar-px: 7px; --bar-pad: var(--bar-py) var(--bar-px); --bar-gap: 12px; --no-w: 36px; --logo-h: 18px; /* v1 strips */
+  --bar-py: 5px; --bar-px: 7px; --bar-pad: var(--bar-py) var(--bar-px); --bar-gap: 12px; --no-w: 36px; --logo-h: 18px; /* strips */
 
   /* radius */
   --r-hair: 2px; --r-media: 4px; --r-video: 10px; --r-panel: 1.2em; --r-pill: 100px; --r-dots: 6px;
 
   /* motion */
-  --d-1: .25s; --d-2: .35s; --d-3: .666s; --d-progress: 5s; --delay-1: .1s; --d-copied: 1.5s; --d-idle: 2s;
+  --d-1: .25s; --d-2: .35s; --d-3: .666s; --d-progress: 5s; --delay-1: .1s; --d-idle: 2s;
   --ease-out: cubic-bezier(.23,1,.32,1);
   --ease-press: cubic-bezier(.25,.46,.31,1.28);
   --ease-io: cubic-bezier(.57,0,0,1);
-  --press-btn: .95; --press-pill: .985; --lift: .9875;
+  --press-btn: .95; --lift: .9875;
   --hover-dim: .5;
 
   /* component sizes */
   --card-ratio: 0.88 / 1;
-  --thumb-w: 100px; --thumb-ratio: 0.8;
   --modal-w: 24em; --modal-pad: 50px; --sheet-h: 70vh;
   --ctrl-size: 24px; --ctrl-pad: .275; --ctrl-gap: 10px;
-  --dot: 8px; --dot-stretch: 2.75; --dots-pad: 8px;
+  --dot: 8px; --dot-stretch: 2.75;
   --player-max: 1400px; --full-margin: 7.5vw;
   --section-dot: 6px;
   --hit: 24px;             /* minimum pointer target */
