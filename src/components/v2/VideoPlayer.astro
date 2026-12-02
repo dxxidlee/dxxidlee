@@ -1,13 +1,14 @@
 ---
 // 16:9 film with our own glass controls. The cover (a loop or still) shows until the first play; the film loads only then.
-// video: { src, small?, large?, xl? }  cover: media  autoplay: a muted loop with a mute button, no cover.
+// video: { src, small?, large?, xl? }  cover: media  autoplay: starts muted and loops, no cover.
+// autoplay alone shows just the mute toggle; autoplay with controls keeps the full bar, so the film can be unmuted and scrubbed.
 // Sources pick by viewport and pixel density: xl from 1180px on 2x screens, large from 1180px, src from 768px, small below.
 import MediaBlock from './MediaBlock.astro';
 import RoundButton from './RoundButton.astro';
 import { poster } from '../../lib/v2.js';
-const { video, cover, title, autoplay = false } = Astro.props;
+const { video, cover, title, autoplay = false, controls = false } = Astro.props;
 ---
-<div class:list={['vp', { 'is-on': autoplay, 'is-loop': autoplay }]}>
+<div class:list={['vp', { 'is-on': autoplay, 'is-loop': autoplay && !controls }]}>
   <div class="vp-stage">
     <video class="vp-video" preload={autoplay ? 'metadata' : 'none'} playsinline poster={poster(video.src) || (cover && poster(cover.src))} muted={autoplay} loop={autoplay} data-autoplay={autoplay ? '' : undefined} aria-label={title}>
       {video.small && <source src={video.small} media="(max-width: 767px)" type="video/mp4" />}
@@ -45,7 +46,7 @@ const { video, cover, title, autoplay = false } = Astro.props;
     let idleTimer = 0;
 
     const start = () => { if (!el.classList.contains('is-on')) { el.classList.add('is-on'); vid.muted = false; mute.setAttribute('aria-pressed', 'false'); mute.setAttribute('aria-label', 'Mute'); } };
-    const play = () => { start(); vid.paused ? vid.play() : vid.pause(); };
+    const play = () => { start(); if (vid.paused) { delete vid.dataset.held; vid.play(); } else { vid.dataset.held = ''; vid.pause(); } };
     const wake = () => { el.classList.remove('is-idle'); clearTimeout(idleTimer); idleTimer = window.setTimeout(() => el.classList.add('is-idle'), idle); };
     const setFull = (on: boolean) => { el.classList.toggle('is-full', on); document.body.classList.toggle('has-full', on); };
 

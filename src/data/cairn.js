@@ -11,7 +11,7 @@ export function cairn(p) {
   const hmw = body('03').split('? ')[0] + '?';
 
   const list = [
-    { type: 'player', video: film.video, cover: film.media, title: film.title },
+    { type: 'player', video: film.video, title: film.title, autoplay: true, controls: true },
 
     { type: 'statement', id: 'problem', text: 'Sharing is the hook. Death is the friction.',
       modal: { label: sec('01').title, headline: 'Neither asks the real question: who should get what?', body: body('01') } },

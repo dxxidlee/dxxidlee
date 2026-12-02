@@ -15,7 +15,7 @@ const { list } = Astro.props;
     : m.type === 'media' ? <MediaBlock media={m.media} ar={m.ar} pad={m.pad} />
     : m.type === 'group' ? <Group items={m.items} id={m.id} />
     : m.type === 'carousel' ? <Carousel items={m.items} ar={m.ar} />
-    : m.type === 'player' ? <VideoPlayer video={m.video} cover={m.cover} title={m.title} autoplay={m.autoplay} />
+    : m.type === 'player' ? <VideoPlayer video={m.video} cover={m.cover} title={m.title} autoplay={m.autoplay} controls={m.controls} />
     : m.type === 'text2c' ? <TextTwoCol title={m.title} body={m.body} id={m.id} />
     : m.type === 'tester' ? <div class="tester"><TypeTester text={m.text} /></div>
     : null)}
