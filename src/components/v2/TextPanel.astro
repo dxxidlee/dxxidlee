@@ -1,6 +1,6 @@
 ---
 // White text panel: headline, then a grey label and a "+" pinned to the bottom that opens the full text.
-// Square on desktop when it sets its own height; stretches to its row when a neighbour is taller.
+// Always a square at its column width from 1180 up. It never stretches to a taller neighbour: the gap under it is the point.
 import RoundButton from './RoundButton.astro';
 import Modal from './Modal.astro';
 const { label, headline, body, id } = Astro.props;
@@ -17,7 +17,7 @@ const paras = body ? [].concat(body) : [];
 </div>
 
 <style>
-  .panel{width:100%;min-height:100%;background:var(--surface);border-radius:var(--r-panel);padding:var(--panel-pad);font-size:var(--fs-body);
+  .panel{width:100%;background:var(--surface);border-radius:var(--r-panel);padding:var(--panel-pad);font-size:var(--fs-body);
     display:flex;flex-direction:column;justify-content:space-between;gap:var(--gutter);transition:opacity var(--d-1),transform var(--d-1);}
   .panel-h{font-size:var(--fs-body-lg);line-height:var(--lh-one);text-wrap:pretty;}
   .panel-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--gutter-half);}

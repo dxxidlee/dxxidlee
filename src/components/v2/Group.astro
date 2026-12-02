@@ -13,7 +13,7 @@ const G = (n) => GFX[n];
 ---
 <div class="grp" id={id}>
   {items.map((it) => (
-    <div class:list={['grp-item', `w-${it.w || 100}`, { stretch: it.panel }]}>
+    <div class:list={['grp-item', `w-${it.w || 100}`]}>
       {it.panel && <TextPanel {...it.panel} />}
       {it.media && <MediaBlock media={it.media} ar={it.ar} pad={it.pad} />}
       {it.carousel && <Carousel items={it.carousel} ar={it.ar} />}
@@ -29,7 +29,6 @@ const G = (n) => GFX[n];
 <style>
   .grp{display:flex;flex-wrap:wrap;gap:var(--gutter-half);align-items:flex-start;scroll-margin-top:var(--page-top);}
   .grp-item{display:flex;flex-direction:column;gap:var(--gutter-half);min-width:0;}
-  .grp-item.stretch{align-self:stretch;}
   .w-100{width:100%;}
   .w-66{width:calc((100% - 2 * var(--gutter-half)) * 2 / 3 + var(--gutter-half));}
   .w-50{width:calc((100% - var(--gutter-half)) / 2);}
