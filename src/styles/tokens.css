@@ -28,7 +28,7 @@
   --fs-md: 34px;  --fs-lg: 62px;  --fs-xl: 72px;    --fs-xxl: 96px;
   --lh-tight: .88; --lh-display: .85; --lh-statement: .9; --lh-one: 1; --lh-read: 1.25;
   --ls-body: -0.03em; --ls-display: -0.035em; --ls-statement: -0.01em; --ls-title: -0.04em;
-  --w-light: 300; --w-regular: 400;
+  --w-regular: 400; --w-medium: 500; /* trial: regular everywhere, medium for the black half of two-tone headlines */
   --measure-intro: 18em; --measure-statement: 13.5em; --measure-note: 36em;
 
   /* space */
