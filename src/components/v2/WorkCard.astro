@@ -16,7 +16,7 @@ const dim = await size(p.still.src);
     </div>
     <div class="wc-content">
       <h2 class="wc-title">{p.title}</h2>
-      <ul class="wc-roles">{(p.disciplines || []).map((d) => <li class="wc-role">{d}</li>)}</ul>
+      <ul class="wc-roles">{(p.disciplines || []).map((d) => <li class="tag">{d}</li>)}</ul>
     </div>
   </Tag>
 </article>
@@ -38,7 +38,6 @@ const dim = await size(p.still.src);
   .wc-hover{opacity:0;transition:opacity var(--d-1);}
   .wc-content{margin-top:1em;font-size:var(--fs-sm);color:var(--text-2);display:flex;flex-direction:column;gap:var(--tag-gap);text-wrap:pretty;}
   .wc-title{font-size:inherit;color:var(--text);}
-  .wc-roles{margin-top:.75em;display:flex;flex-wrap:wrap;gap:var(--tag-gap);}
-  .wc-role{font-size:var(--fs-xs);padding:var(--tag-pad);background:var(--fill);border-radius:var(--r-hair);color:var(--text-2);line-height:var(--lh-one);text-box:cap alphabetic;}
+  .wc-roles{margin-top:var(--tag-top);display:flex;flex-wrap:wrap;gap:var(--tag-gap);}
   @media (hover:hover){ .wc-link:hover .wc-hover{opacity:1;} }
 </style>

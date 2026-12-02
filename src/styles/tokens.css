@@ -28,24 +28,23 @@
   --fs-md: 34px;  --fs-lg: 62px;  --fs-xl: 72px;    --fs-xxl: 96px;
   --lh-tight: .88; --lh-display: .85; --lh-statement: .9; --lh-one: 1; --lh-read: 1.25;
   --ls-body: -0.03em; --ls-display: -0.035em; --ls-statement: -0.01em; --ls-title: -0.04em;
-  --w-medium: 500; /* trial: one weight everywhere; hierarchy is size and grey */
+  --w-regular: 400; --w-medium: 500; /* regular for display-size type only, medium for everything else */
   --measure-intro: 18em; --measure-statement: 13.5em; --measure-note: 36em;
 
   /* space */
   --pwx: 60px; --pwy: 20px; --gutter: 20px; --gutter-half: 10px; /* --pwx is the one outer margin: bars, grid and modules share it */
-  --page-bottom: 96px;     /* clears the fixed bottom bar */
   --m-md: 50px; --m-lg: 90px; --m-xl: 120px; --m-xl2: 160px; --m-xxl: 240px;
   --page-top: 110px; --container: 2000px;
   --rule-pad: 15px;        /* under the 1px rule on the project meta row */
   --rule-pad-lg: 28px;     /* under the 1px rule on Overview and Credits */
   --statement-gap: 40px;   /* statement to its round button */
-  --tag-gap: 2px; --pill-gap: 4px;
+  --tag-gap: 2px; --tag-top: .375em; --pill-gap: 4px;
   --panel-pad: 2em;
   --pill-pad: .5625em .675em .45em; /* 9px 10.8px 7.2px at 16px: asymmetric for the cap-height trim */
   --tag-pad: .6em;                  /* 7.2px at 12px */
   --rb-pad: .75em 1em;
   --label-slide: .5em;
-  --strip-gap: 5px; --bar-py: 5px; --bar-px: 7px; --bar-pad: var(--bar-py) var(--bar-px); --bar-gap: 12px; --no-w: 36px; --logo-h: 18px; /* v1 strips */
+  --bar-py: 5px; --bar-px: 7px; --bar-pad: var(--bar-py) var(--bar-px); --bar-gap: 12px; --no-w: 36px; --logo-h: 18px; /* v1 strips */
 
   /* radius */
   --r-hair: 2px; --r-media: 4px; --r-video: 10px; --r-panel: 1.2em; --r-pill: 100px; --r-dots: 6px;
@@ -77,7 +76,7 @@
   --pwx: 25px; --fs-body: 18px; --fs-md: 22px; --fs-lg: 40px;
   --fs-xl: 50px; --fs-xxl: 72px; --m-xxl: 200px; } }
 @media (max-width: 767px) { :root {
-  --pwx: 20px; --page-bottom: 64px; --fs-body: 16px; --fs-lg: 30px; --fs-xl: 34px;
+  --pwx: 20px; --fs-body: 16px; --fs-lg: 30px; --fs-xl: 34px;
   --fs-xxl: 42px; --m-xl2: 100px; --m-xxl: 150px;
   --lh-display: .9; --ls-display: -0.025em; } }
 

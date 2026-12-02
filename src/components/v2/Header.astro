@@ -1,5 +1,5 @@
 ---
-// v1's top bar on v2 tokens: globe left, Info / Resume strips and the Email chip right.
+// Top bar: globe left, Info / Resume / Email tags right.
 // The bar ignores pointer events; only its controls take them.
 import CopyEmail from './CopyEmail.astro';
 import { site } from '../../data/site.js';
@@ -19,12 +19,9 @@ const { nav } = Astro.props;
 <style is:global>
   .hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:var(--pwy) calc(var(--pwx) + var(--sbw)) var(--pwy) var(--pwx);pointer-events:none;font-size:var(--fs-xs);line-height:var(--lh-read);}
   .hdr a,.hdr button{pointer-events:auto;}
-  .hdr-logo{display:block;padding:var(--bar-pad);margin-left:calc(-1 * var(--bar-px));}
+  .hdr-logo{display:block;padding:var(--tag-pad);margin-left:calc(-1 * var(--tag-pad));}
   .hdr-logo img{height:var(--logo-h);width:auto;}
-  .hdr-right{display:flex;gap:var(--strip-gap);}
-  .seg{display:flex;gap:var(--hairline);background:var(--bg);}
-  .seg a{display:flex;gap:var(--bar-gap);background:var(--fill);padding:var(--bar-pad);line-height:inherit;transition:background-color var(--d-1);}
-  .seg a[aria-current]{background:var(--black);color:var(--surface);}
-  @media (hover:hover){ .seg a:not([aria-current]):hover{background:var(--btn-hover);} }
-  @media (max-width:767px){ .hdr .chip{display:none;} }
+  .hdr-right{display:flex;gap:var(--tag-gap);}
+  .seg{display:flex;gap:var(--tag-gap);}
+    .seg a[aria-current]{color:var(--text);}
 </style>
