@@ -52,6 +52,7 @@ export function cairn(p) {
     { type: 'group', items: [
       { w: 50, deck: '1/1' },   // all 22 screens, live: drag, swipe, click, arrows, autoplay
       { w: 50, media: m('Botanical sea glass, portrait', 'cairn_photo_5.jpg'), ar: '2930/4096' } ] },
+    { type: 'media', media: m('Field and mountain', 'cairn_photo_6.jpg'), ar: '11514/7005' },
 
     // 04 Brand
     { type: 'group', id: 'brand', items: [
