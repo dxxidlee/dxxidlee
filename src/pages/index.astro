@@ -1,9 +1,9 @@
 ---
-// Home: v1's intro strips and two-tone headline, then the work in one of three views: Expanded, Grid or Index.
+// Home: v1's intro strips and two-tone headline, then the grid.
 import Base from '../layouts/Base.astro';
 import WorkGrid from '../components/v2/WorkGrid.astro';
 import { site } from '../data/site.js';
-import { grid, rows } from '../lib/v2.js';
+import { grid } from '../lib/v2.js';
 // 'Role, Place' -> two sides of a strip
 const pair = (s) => { const k = s.indexOf(', '); return k < 0 ? [s, ''] : [s.slice(0, k), s.slice(k + 2)]; };
 ---
@@ -18,47 +18,13 @@ const pair = (s) => { const k = s.indexOf(', '); return k < 0 ? [s, ''] : [s.sli
     </div>
   </section>
   <WorkGrid projects={grid} />
-  <ol class="idx" id="index">
-    {rows.map((r) => {
-      const Tag = r.href ? 'a' : 'div';
-      return <li><Tag class="bar" href={r.href} target={r.href?.startsWith('http') ? '_blank' : undefined} rel={r.href?.startsWith('http') ? 'noopener' : undefined}>
-        <span class="no">{r.no}</span><span class="idx-t">{r.title}</span><span class="dim">{r.type}</span><span class="dim idx-y">{r.year}</span>
-      </Tag></li>;
-    })}
-  </ol>
 </Base>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLElement>('[data-v]');
-  const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === document.body.dataset.view)));
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    document.body.dataset.view = b.dataset.v!;
-    localStorage.setItem('dx-view-v3', b.dataset.v!);
-    sync();
-    window.scrollTo({ top: 0 });
-  }));
-  sync();
-</script>
 
 <style>
   .intro{display:grid;grid-template-columns:2fr 1fr;gap:var(--gutter);align-items:start;margin-bottom:var(--m-md);}
   .i-text{display:flex;flex-direction:column;gap:var(--gutter);}
   .i-h{font-size:var(--fs-lg);line-height:var(--lh-one);letter-spacing:var(--ls-display);font-weight:var(--w-light);color:var(--text-2);padding:0 var(--bar-px);text-wrap:balance;}
   .i-nm{color:var(--text);font-weight:var(--w-regular);}
-  .i-side{display:flex;flex-direction:column;gap:var(--pwx);}
-  /* index view: one strip per row */
-  .idx{display:flex;flex-direction:column;gap:var(--pwx);}
-  .idx .bar{display:grid;grid-template-columns:var(--no-w) 2fr 2fr 1fr;gap:var(--bar-gap);}
-  .idx .no{min-width:0;}
-  .idx-y{text-align:right;}
-  /* views */
-  :global(body[data-view="index"] .wg){display:none;}
-  :global(body:not([data-view="index"])) .idx{display:none;}
-  :global(body[data-view="expanded"] .wg){grid-template-columns:1fr;}
-  :global(body[data-view="expanded"] .wc-media){aspect-ratio:16/10;}
+  .i-side{display:flex;flex-direction:column;gap:var(--strip-gap);}
   @media (max-width:1179.98px){ .intro{grid-template-columns:1fr;} }
-  @media (max-width:767px){
-    .idx .bar{grid-template-columns:var(--no-w) 1fr auto;}
-    .idx .bar :global(.dim):not(.idx-y){display:none;}
-  }
 </style>

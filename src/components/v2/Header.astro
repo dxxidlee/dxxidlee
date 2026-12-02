@@ -1,30 +1,18 @@
 ---
-// v1's top bar on v2 tokens: globe left, strips right. Home gets the view toggles, other pages Work / Info.
+// v1's top bar on v2 tokens: globe left, Info / Resume strips and the Email chip right.
 // The bar ignores pointer events; only its controls take them.
+import CopyEmail from './CopyEmail.astro';
 import { site } from '../../data/site.js';
-import { rows, pad } from '../../lib/v2.js';
 const { nav } = Astro.props;
-const home = Astro.url.pathname === '/';
-const count = pad(rows.length);
 ---
 <header class="hdr">
   <a class="hdr-logo" href="/"><img src="/favicon-extended.svg" alt={site.name} width="45" height="18" /></a>
   <div class="hdr-right">
-    {home ? (
-      <div class="seg" role="group" aria-label="View">
-        <button type="button" data-v="expanded">Expanded</button>
-        <button type="button" data-v="grid">Grid</button>
-        <button type="button" data-v="index" class="hdr-idx"><span>Index</span><span>{count}</span></button>
-      </div>
-    ) : (
-      <>
-        <nav class="seg" aria-label="Site">
-          <a href="/" aria-current={nav === 'work' ? 'true' : undefined}>Work</a>
-          <a href="/info" aria-current={nav === 'info' ? 'page' : undefined}>Info</a>
-        </nav>
-        <a class="chip hdr-idx" href="/#index"><span>Index</span><span>{count}</span></a>
-      </>
-    )}
+    <nav class="seg" aria-label="Site">
+      <a href="/info" aria-current={nav === 'info' ? 'page' : undefined}>Info</a>
+      <a href={site.resume} target="_blank" rel="noopener">Resume</a>
+    </nav>
+    <CopyEmail />
   </div>
 </header>
 
@@ -33,11 +21,10 @@ const count = pad(rows.length);
   .hdr a,.hdr button{pointer-events:auto;}
   .hdr-logo{display:block;padding:var(--bar-pad);margin-left:calc(-1 * var(--bar-px));}
   .hdr-logo img{height:var(--logo-h);width:auto;}
-  .hdr-right{display:flex;gap:var(--pwx);}
-  .hdr-idx{min-width:var(--chip-w);justify-content:space-between;}
+  .hdr-right{display:flex;gap:var(--strip-gap);}
   .seg{display:flex;gap:var(--hairline);background:var(--bg);}
-  .seg button,.seg a{display:flex;gap:var(--bar-gap);background:var(--fill);padding:var(--bar-pad);line-height:inherit;transition:background-color var(--d-1);}
-  .seg button[aria-pressed="true"],.seg a[aria-current]{background:var(--black);color:var(--surface);}
-  @media (hover:hover){ .seg button:not([aria-pressed="true"]):hover,.seg a:not([aria-current]):hover{background:var(--btn-hover);} }
+  .seg a{display:flex;gap:var(--bar-gap);background:var(--fill);padding:var(--bar-pad);line-height:inherit;transition:background-color var(--d-1);}
+  .seg a[aria-current]{background:var(--black);color:var(--surface);}
+  @media (hover:hover){ .seg a:not([aria-current]):hover{background:var(--btn-hover);} }
   @media (max-width:767px){ .hdr .chip{display:none;} }
 </style>

@@ -10,7 +10,7 @@ import { site } from '../../data/site.js';
 
 <style>
   /* starts at column 7 of v1's 24, so it never covers the left of the page */
-  .ftr{position:fixed;z-index:50;left:calc(var(--pwx) + (100% - var(--pwx)) / 24 * 6);right:calc(var(--pwx) + var(--sbw));bottom:var(--pwx);display:grid;grid-template-columns:1fr 1fr;gap:var(--pwx);}
+  .ftr{position:fixed;z-index:50;left:calc(var(--pwx) + (100% - var(--pwx)) / 24 * 6);right:calc(var(--pwx) + var(--sbw));bottom:var(--pwy);display:grid;grid-template-columns:1fr 1fr;gap:var(--strip-gap);}
   .ftr a{transition:color var(--d-1);}
   @media (hover:hover){ .ftr .bar a:hover{color:var(--text-2);} }
   @media (max-width:767px){ .ftr{left:var(--pwx);} }

@@ -45,7 +45,7 @@
   --tag-pad: .6em;                  /* 7.2px at 12px */
   --rb-pad: .75em 1em;
   --label-slide: .5em;
-  --bar-py: 5px; --bar-px: 7px; --bar-pad: var(--bar-py) var(--bar-px); --bar-gap: 12px; --no-w: 36px; --chip-w: 96px; --logo-h: 18px; /* v1 strips */
+  --strip-gap: 5px; --bar-py: 5px; --bar-px: 7px; --bar-pad: var(--bar-py) var(--bar-px); --bar-gap: 12px; --no-w: 36px; --logo-h: 18px; /* v1 strips */
 
   /* radius */
   --r-hair: 2px; --r-media: 4px; --r-video: 10px; --r-panel: 1.2em; --r-pill: 100px; --r-dots: 6px;
