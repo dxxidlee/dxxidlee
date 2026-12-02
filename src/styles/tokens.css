@@ -32,7 +32,7 @@
   --measure-intro: 18em; --measure-statement: 13.5em; --measure-note: 36em;
 
   /* space */
-  --pwx: 60px; --pwy: 8px; --gutter: 20px; --gutter-half: 10px; /* --pwx is the one outer margin: bars, grid and modules share it */
+  --pwx: 60px; --pwy: 20px; --gutter: 20px; --gutter-half: 10px; /* --pwx is the one outer margin: bars, grid and modules share it */
   --page-bottom: 96px;     /* clears the fixed bottom bar */
   --m-md: 50px; --m-lg: 90px; --m-xl: 120px; --m-xl2: 160px; --m-xxl: 240px;
   --page-top: 110px; --container: 2000px;
