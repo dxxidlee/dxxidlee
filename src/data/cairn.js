@@ -47,8 +47,11 @@ export function cairn(p) {
       { w: 50, media: med('cairn_flow_people.jpg'), ar: '16/10' },
       { w: 50, media: m('Release rules: you go quiet, Cairn checks on you, Sam and Marcus confirm', 'cairn_release_loop.mp4'), ar: '16/10' },
       { w: 50, media: m('Jordan left something for you', 'cairn_heir_loop.mp4'), ar: '16/10' } ] },
-    { type: 'deck', ar: '16/9' },   // all 22 screens, live: drag, click, arrows, autoplay
     { type: 'media', media: m('Cairn, construction', 'cairn_construction.mp4'), ar: '16/9' }, // muted loop, no controls
+    // the screen deck small and square on the left, a tall portrait on the right
+    { type: 'group', items: [
+      { w: 50, deck: '1/1' },   // all 22 screens, live: drag, swipe, click, arrows, autoplay
+      { w: 50, media: m('Botanical sea glass, portrait', 'cairn_photo_5.jpg'), ar: '2930/4096' } ] },
 
     // 04 Brand
     { type: 'group', id: 'brand', items: [

@@ -1,6 +1,6 @@
 ---
 // A row of modules: flex wrap, 10px gap, children at w-33 / w-50 / w-66 / w-100. Everything stacks under 768.
-// item: { w, panel | media | carousel | player | gfx | slot | col, ar?, pad?, note?, title?, line? }  (note: a SideNote under the item)
+// item: { w, panel | media | carousel | player | gfx | slot | deck | col, ar?, pad?, note?, title?, line? }  (note: a SideNote under the item)
 // col: a list of items stacked in that slot, so a short graphic and a panel can share one column beside a tall neighbour.
 import TextPanel from './TextPanel.astro';
 import MediaBlock from './MediaBlock.astro';
@@ -8,6 +8,7 @@ import Carousel from './Carousel.astro';
 import VideoPlayer from './VideoPlayer.astro';
 import SideNote from './SideNote.astro';
 import Slot from './cairn/Slot.astro';
+import Deck from './cairn/Deck.astro';
 import { GFX } from './cairn/index.js';
 const { items, id, column = false } = Astro.props;
 const G = (n) => GFX[n];
@@ -21,6 +22,7 @@ const G = (n) => GFX[n];
       {it.player && <VideoPlayer {...it.player} />}
       {it.gfx && (() => { const C = G(it.gfx); return <C />; })()}
       {it.slot && <Slot {...it.slot} />}
+      {it.deck && <Deck ar={it.deck} />}
       {it.col && <Astro.self items={it.col} column />}
       {it.title && <p class="cap"><b>{it.title}</b> {it.line}</p>}
       {it.note && <SideNote text={it.note} />}
