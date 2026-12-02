@@ -52,7 +52,7 @@ export function cairn(p) {
     { type: 'group', items: [
       { w: 50, deck: '1/1' },   // all 22 screens, live: drag, swipe, click, arrows, autoplay
       { w: 50, media: m('Botanical sea glass with the Cairn mark', 'cairn_photo_5.jpg'), ar: '2930/4096' } ] },
-    { type: 'media', media: m('Field and mountain', 'cairn_photo_6.jpg'), ar: '11514/7005' },
+    { type: 'media', media: m('Cairn, in the field', 'cairn_photo_6.jpg'), ar: '7676/4670' },
 
     // 04 Brand
     { type: 'group', id: 'brand', items: [
