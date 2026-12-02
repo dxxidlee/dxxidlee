@@ -23,7 +23,7 @@ img, video { display: block; max-width: 100%; }
 .c-2 { color: var(--text-2); } .c-3 { color: var(--text-3); }
 /* page frame */
 .page { max-width: var(--container); margin: 0 auto; padding: var(--page-top) var(--pwx) var(--m-lg); }
-/* strips and buttons share the card tag's style: small grey text on a grey fill, 2px corners. Numbering lives here only. */
+/* strips and buttons share the card tag's style: small grey text on a grey fill, 2px corners. Only links and buttons hover. */
 .tag, .bar, .chip, .seg a { font-size: var(--fs-xs); padding: var(--tag-pad); background: var(--fill); border-radius: var(--r-hair); color: var(--text-2); line-height: var(--lh-one); letter-spacing: var(--ls-body); text-box: cap alphabetic; transition: color var(--d-1); }
 .bar, .chip { display: flex; justify-content: space-between; gap: var(--bar-gap); min-width: 0; }
 .bar > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
