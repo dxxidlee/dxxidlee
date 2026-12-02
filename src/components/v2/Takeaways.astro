@@ -1,5 +1,5 @@
 ---
-// Three or four takeaways: a lead line at body-lg (size, not weight), then the reflection.
+// Three or four takeaways: a lead line in black, then the reflection in grey.
 import Overview from './Overview.astro';
 const { items } = Astro.props; // [{ lead, body }]
 ---
@@ -12,5 +12,5 @@ const { items } = Astro.props; // [{ lead, body }]
 <style>
   .tk{display:flex;flex-direction:column;gap:var(--m-md);}
   .tk li{display:flex;flex-direction:column;gap:var(--gutter-half);}
-  .tk-lead{font-size:var(--fs-body-lg);line-height:var(--lh-one);}
+  .tk li p + p{color:var(--text-2);}
 </style>

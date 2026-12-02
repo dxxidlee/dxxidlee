@@ -17,9 +17,9 @@ const cols = [col('Studio credits', credits), ...(contributors?.length ? [col('C
 </Overview>
 
 <style>
-  .cr{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);font-size:var(--fs-sm);line-height:var(--lh-read);}
-  .cr-h{font-size:inherit;color:var(--text-3);margin-bottom:var(--gutter-half);}
+  .cr{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);}
+  .cr-h{font-size:inherit;color:var(--text-2);margin-bottom:var(--gutter-half);}
   .cr li{display:flex;flex-direction:column;}
-  .cr-names{color:var(--text-40);}
+  .cr-names{color:var(--text-2);}
   @media (max-width:767px){ .cr{grid-template-columns:1fr;} }
 </style>

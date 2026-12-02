@@ -1,5 +1,5 @@
 ---
-// Two columns under a 1px rule: a label at large on the left, content on the right. Overview, Takeaways and Credits share it.
+// Two columns: a label on the left, content on the right, all at one size. Overview, Takeaways and Credits share it.
 const { label, id } = Astro.props;
 ---
 <section class="ov" id={id}>
@@ -8,8 +8,8 @@ const { label, id } = Astro.props;
 </section>
 
 <style>
-  .ov{border-top:var(--hairline) solid var(--text);padding-top:var(--rule-pad-lg);margin-top:var(--m-lg);display:grid;grid-template-columns:1fr;gap:var(--gutter);scroll-margin-top:var(--page-top);}
-  .ov-h{font-size:var(--fs-lg);line-height:var(--lh-display);letter-spacing:var(--ls-display);font-weight:var(--w-light);}
-  .ov-body{font-size:var(--fs-body);line-height:var(--lh-read);text-wrap:pretty;}
+  .ov{margin-top:var(--m-lg);font-size:var(--fs-sm);line-height:var(--lh-read);display:grid;grid-template-columns:1fr;gap:var(--gutter);scroll-margin-top:var(--page-top);}
+  .ov-h{font-size:inherit;}
+  .ov-body{text-wrap:pretty;}
   @media (min-width:1180px){ .ov{grid-template-columns:1fr 1fr;} }
 </style>

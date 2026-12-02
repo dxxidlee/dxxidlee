@@ -35,7 +35,6 @@
   --pwx: 60px; --pwy: 20px; --gutter: 20px; --gutter-half: 10px; /* --pwx is the one outer margin: bars, grid and modules share it */
   --m-md: 50px; --m-lg: 90px; --m-xl: 120px; --m-xl2: 160px; --m-xxl: 240px;
   --page-top: 110px; --container: 2000px;
-  --rule-pad-lg: 28px;     /* under the 1px rule on Overview and Credits */
   --statement-gap: 40px;   /* statement to its round button */
   --tag-gap: 2px; --tag-top: .375em;
   --panel-pad: 2em;

@@ -3,11 +3,12 @@
 import { num, spec, pad } from '../../lib/v2.js';
 import { visible } from '../../data/projects.js';
 const { p, label = 'Case study' } = Astro.props;
+const line = p.line.charAt(0).toLowerCase() + p.line.slice(1); // reads as one sentence after the name
 ---
 <section class="ph">
   <div class="ph-text">
     <p class="bar"><span><span class="no">{num(p)}</span>{label}</span><span>{p.tags}</span></p>
-    <h1 class="ph-h"><span class="ph-nm">{p.title}</span> {p.line}</h1>
+    <h1 class="ph-h"><span class="ph-nm">{p.title}</span> {line}</h1>
   </div>
   <aside class="ph-side">
     <p class="bar"><span>Details</span><span>{num(p)} / {pad(visible.length)}</span></p>
@@ -22,7 +23,7 @@ const { p, label = 'Case study' } = Astro.props;
   .ph-h{font-size:var(--fs-md);line-height:var(--lh-one);letter-spacing:var(--ls-display);font-weight:var(--w-light);color:var(--text-2);padding:0 var(--bar-px);text-wrap:balance;}
   .ph-nm{color:var(--text);font-weight:var(--w-regular);}
   .ph-side{display:flex;flex-direction:column;gap:var(--tag-gap);font-size:var(--fs-xs);line-height:var(--lh-read);}
-  .kv > div{display:grid;grid-template-columns:minmax(var(--no-w),38%) 1fr;column-gap:var(--gutter-half);padding:var(--bar-pad);border-bottom:var(--hairline) solid var(--text-4);}
-  .kv dt{color:var(--text-2);}
+  .kv{color:var(--text-2);}
+  .kv > div{display:grid;grid-template-columns:minmax(var(--no-w),38%) 1fr;column-gap:var(--gutter-half);padding:var(--bar-pad);border-bottom:var(--hairline) solid var(--text-2);}
   @media (max-width:1179.98px){ .ph{grid-template-columns:1fr;} .ph-text{grid-column:auto;} }
 </style>
