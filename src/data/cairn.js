@@ -62,7 +62,7 @@ export function cairn(p) {
       { w: 33, carousel: [m('Cairn app icon', 'cairn_brand_icon.jpg'), m('Your cairn, 39 stones', 'cairn_brand_phone.jpg'), m('Three sea glass stones', 'cairn_brand_stones.jpg')], ar: '5127/6330' },
       { w: 33, media: m('Cairn palette, Lagoon to Mist', 'cairn_brand_palette.jpg'), ar: '5127/6330' },
       { w: 33, panel: { label: sec('10').title, headline: 'Forest Night to Frost, sea glass as the only bright moment, PP Neue Montreal set light.', body: body('10') } } ] },
-    { type: 'media', media: m('Cairn on the phone, stones in the grass', 'cairn_brand_grass.jpg'), ar: '7676/4670' },
+    { type: 'media', media: m('Cairn in the meadow', 'cairn_brand_grass.jpg'), ar: '16/9' },
   ];
 
   const takeaways = [
