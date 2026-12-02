@@ -174,7 +174,7 @@ export const projects = [
   {
     slug: 'cairn',
     status: 'live',
-    still: m('Cairn, the weekly question', '/media/cairn/cover_still.jpg'),
+    still: m('Cairn, your cairn on the phone', '/media/cairn/cover_still.jpg'), // placeholder card for now
     disciplines: ['Product Design', 'Visual Identity', 'Motion Design'], contextType: 'School', context: 'Parsons, CD Studio: Digital Product', type: 'product',
     gradient: 'cairn', // statements take the brand ramp from tokens.css
     title: 'Cairn',
