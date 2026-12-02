@@ -24,8 +24,8 @@ const { sections } = Astro.props; // [{ id, label }]
 </script>
 
 <style>
-  .sd{position:fixed;left:var(--gutter);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:var(--gutter-half);font-size:var(--fs-xs);}
-  .sd a{display:flex;align-items:center;gap:var(--gutter-half);color:var(--text-3);}
+  .sd{position:fixed;left:var(--gutter);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;font-size:var(--fs-xs);}
+  .sd a{display:flex;align-items:center;gap:var(--gutter-half);color:var(--text-3);min-height:var(--hit);}
   .sd-dot{width:var(--section-dot);height:var(--section-dot);border-radius:50%;background:var(--text-4);transition:background-color var(--d-1);}
   .sd a[aria-current] .sd-dot{background:var(--text);}
   .sd-label{opacity:0;transition:opacity var(--d-1);}

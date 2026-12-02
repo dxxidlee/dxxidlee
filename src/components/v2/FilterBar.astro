@@ -49,10 +49,10 @@ const cols = [['Discipline', 'discipline', disciplines], ['Context', 'context', 
 <style>
   .fb{display:flex;gap:var(--m-xl);font-size:var(--fs-sm);line-height:var(--lh-one);}
   .fb-col{position:relative;}
-  .fb-title{position:absolute;right:100%;top:0;margin-right:var(--gutter);white-space:nowrap;color:var(--text-3);}
+  .fb-title{position:absolute;right:100%;top:0;margin-right:var(--gutter);line-height:var(--hit);white-space:nowrap;color:var(--text-3);}
   .fb-thumb{position:absolute;right:100%;top:0;margin-right:var(--gutter-half);width:var(--thumb-w);aspect-ratio:var(--thumb-ratio);object-fit:cover;border-radius:var(--r-media);}
-  .fb ul{display:flex;flex-direction:column;gap:var(--pill-gap);}
-  .fb button{color:var(--text-3);text-align:left;transition:color var(--d-1);}
+  .fb ul{display:flex;flex-direction:column;}
+  .fb button{color:var(--text-3);text-align:left;transition:color var(--d-1);min-height:var(--hit);}
   .fb button[aria-pressed="true"]{color:var(--text);}
   @media (hover:hover){ .fb button:hover{color:var(--text);} }
   @media (max-width:767px){

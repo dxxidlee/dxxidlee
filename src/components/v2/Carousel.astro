@@ -10,7 +10,7 @@ const { items, ar = '16/10' } = Astro.props;
   </div>
   <button type="button" class="car-zone prev" aria-label="Previous"></button>
   <button type="button" class="car-zone next" aria-label="Next"></button>
-  <div class="car-dots">{items.map((_, i) => <button type="button" class="car-dot" aria-label={`Go to ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
+  <div class="car-dots">{items.map((_, i) => <button type="button" class="car-dot" aria-label={`Go to ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}><span></span></button>)}</div>
 </div>
 
 <script>
@@ -67,10 +67,12 @@ const { items, ar = '16/10' } = Astro.props;
   .car-zone{position:absolute;top:0;bottom:0;width:50%;cursor:w-resize;}
   .car-zone.next{right:0;cursor:e-resize;}
   .car-zone:focus-visible{outline-offset:calc(-1 * var(--hairline) * 2);}
-  .car-dots{position:absolute;left:50%;bottom:var(--gutter-half);transform:translateX(-50%);display:flex;gap:var(--gutter-half);padding:var(--dots-pad);border-radius:var(--r-dots);background:var(--scrim);-webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md));}
-  .car-dot{position:relative;width:var(--dot);height:var(--dot);border-radius:var(--r-pill);background:var(--on-media);overflow:hidden;transition:width var(--d-3) var(--ease-io),background-color var(--d-3);}
-  .car-dot[aria-current]{width:calc(var(--dot) * var(--dot-stretch));background:var(--on-media-dim);}
-  .car-dot::before{content:"";position:absolute;inset:0;width:0;background:var(--on-media);}
-  .car.is-playing .car-dot[aria-current]::before{width:100%;transition:width var(--d-progress) linear;}
+  /* the capsule: each dot is a 24px target with the 8px dot drawn inside, so the capsule stays 24px tall */
+  .car-dots{position:absolute;left:50%;bottom:var(--gutter-half);transform:translateX(-50%);display:flex;border-radius:var(--r-dots);background:var(--scrim);-webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md));}
+  .car-dot{width:var(--hit);height:var(--hit);display:grid;place-items:center;}
+  .car-dot > span{position:relative;width:var(--dot);height:var(--dot);border-radius:var(--r-pill);background:var(--on-media);overflow:hidden;transition:width var(--d-3) var(--ease-io),background-color var(--d-3);}
+  .car-dot[aria-current] > span{width:calc(var(--dot) * var(--dot-stretch));background:var(--on-media-dim);}
+  .car-dot > span::before{content:"";position:absolute;inset:0;width:0;background:var(--on-media);}
+  .car.is-playing .car-dot[aria-current] > span::before{width:100%;transition:width var(--d-progress) linear;}
   .car:has(.car-dot:only-child) .car-dots,.car:has(.car-dot:only-child) .car-zone{display:none;}
 </style>

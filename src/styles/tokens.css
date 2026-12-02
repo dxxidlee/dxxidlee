@@ -64,6 +64,7 @@
   --dot: 8px; --dot-stretch: 2.75; --dots-pad: 8px;
   --player-max: 1400px; --full-margin: 7.5vw;
   --section-dot: 6px;
+  --hit: 24px;             /* minimum pointer target */
   --hairline: 1px;
   --sbw: 0px; /* scrollbar width, set by script while a modal locks scroll */
   interpolate-size: allow-keywords;

@@ -8,7 +8,7 @@ const mid = body && `modal-${id || Math.random().toString(36).slice(2, 8)}`;
 const paras = body ? [].concat(body) : [];
 ---
 <div class="panel hov">
-  <h3 class="panel-h">{headline}</h3>
+  <h2 class="panel-h">{headline}</h2>
   <div class="panel-foot">
     {label ? <span class="panel-label">{label}</span> : <span />}
     {body && <RoundButton label="Read more" data-modal={mid} aria-haspopup="dialog" />}
