@@ -63,9 +63,6 @@ export function cairn(p) {
     { type: 'group', items: [
       { w: 33, panel: { label: sec('11').title, headline: '38 numbered microinteractions on four motion tokens.', body: body('11') } },
       { w: 66, gfx: 'motion' } ] },
-    { type: 'group', items: [
-      { w: 66, gfx: 'pricing' },
-      { w: 33, panel: { label: sec('12').title, headline: 'Free for three recipients. Heirs and keyholders never pay.', body: body('12') } } ] },
   ];
 
   const takeaways = [
