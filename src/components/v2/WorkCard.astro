@@ -1,5 +1,5 @@
 ---
-// A still at 0.88, a loop that fades in on hover, title in black and one line in grey. Numbers live in the bars.
+// A still at 0.88, a loop that fades in on hover, title in black and the discipline tags. Numbers live in the bars.
 import { blur, size } from '../../lib/v2.js';
 const { p } = Astro.props;
 const href = p.page === false ? undefined : `/work/${p.slug}`;
@@ -16,7 +16,7 @@ const dim = await size(p.still.src);
     </div>
     <div class="wc-content">
       <h2 class="wc-title">{p.title}</h2>
-      <p class="wc-line">{p.line}</p>
+      <ul class="wc-roles">{(p.disciplines || []).map((d) => <li class="wc-role">{d}</li>)}</ul>
     </div>
   </Tag>
 </article>
@@ -38,5 +38,7 @@ const dim = await size(p.still.src);
   .wc-hover{opacity:0;transition:opacity var(--d-1);}
   .wc-content{margin-top:1em;font-size:var(--fs-sm);color:var(--text-2);display:flex;flex-direction:column;gap:var(--tag-gap);text-wrap:pretty;}
   .wc-title{font-size:inherit;color:var(--text);}
+  .wc-roles{margin-top:.75em;display:flex;flex-wrap:wrap;gap:var(--tag-gap);}
+  .wc-role{font-size:var(--fs-xs);padding:var(--tag-pad);background:var(--fill);border-radius:var(--r-hair);color:var(--text-2);line-height:var(--lh-one);text-box:cap alphabetic;}
   @media (hover:hover){ .wc-link:hover .wc-hover{opacity:1;} }
 </style>
