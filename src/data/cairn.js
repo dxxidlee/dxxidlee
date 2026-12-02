@@ -56,12 +56,12 @@ export function cairn(p) {
 
     // 04 Brand
     { type: 'group', id: 'brand', items: [
-      { w: 66, gfx: 'brand' },
+      { w: 66, carousel: [m('Cairn billboard, settle your digital life, one question a week', 'cairn_brand_billboard.jpg'), m('Cairn on the phone, stones in the grass', 'cairn_brand_grass.jpg')], ar: '7676/4670' },
       { w: 33, panel: { label: sec('10').title, headline: 'Forest Night to Frost, sea glass as the only bright moment, PP Neue Montreal set light.', body: body('10') } } ] },
     { type: 'group', items: [
-      { w: 33, slot: { ar: '4/5', title: 'Campaign 01 · poster', brief: '“One question a week.” in PP Neue Montreal Light on the Forest Night ramp, one sea glass stone low in frame.' } },
-      { w: 33, slot: { ar: '4/5', title: 'Campaign 02 · still life', brief: 'A small cairn of sea glass stones on a stone ledge, soft top light, Frost background.' } },
-      { w: 33, slot: { ar: '4/5', title: 'Campaign 03 · out of home', brief: 'Subway poster in situ: “Most of your life lives on your phone.” Shot straight on, people out of focus or absent.' } } ] },
+      { w: 33, carousel: [m('Cairn app icon', 'cairn_brand_icon.jpg'), m('Your cairn, 39 stones', 'cairn_brand_phone.jpg'), m('Three sea glass stones', 'cairn_brand_stones.jpg')], ar: '5127/6330' },
+      { w: 33, media: m('Cairn palette, Lagoon to Mist', 'cairn_brand_palette.jpg'), ar: '5127/6330' },
+      { w: 33, media: m('Settle your digital life, one question a week', 'cairn_brand_poster.jpg'), ar: '5127/6330' } ] },
   ];
 
   const takeaways = [
