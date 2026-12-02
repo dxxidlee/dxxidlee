@@ -1,6 +1,7 @@
 ---
 // A row of modules: flex wrap, 10px gap, children at w-33 / w-50 / w-66 / w-100. Everything stacks under 768.
-// item: { w, panel | media | carousel | player | gfx | slot, ar?, pad?, note?, title?, line? }  (note: a SideNote under the item)
+// item: { w, panel | media | carousel | player | gfx | slot | col, ar?, pad?, note?, title?, line? }  (note: a SideNote under the item)
+// col: a list of items stacked in that slot, so a short graphic and a panel can share one column beside a tall neighbour.
 import TextPanel from './TextPanel.astro';
 import MediaBlock from './MediaBlock.astro';
 import Carousel from './Carousel.astro';
@@ -8,10 +9,10 @@ import VideoPlayer from './VideoPlayer.astro';
 import SideNote from './SideNote.astro';
 import Slot from './cairn/Slot.astro';
 import { GFX } from './cairn/index.js';
-const { items, id } = Astro.props;
+const { items, id, column = false } = Astro.props;
 const G = (n) => GFX[n];
 ---
-<div class="grp" id={id}>
+<div class:list={['grp', { column }]} id={id}>
   {items.map((it) => (
     <div class:list={['grp-item', `w-${it.w || 100}`]}>
       {it.panel && <TextPanel {...it.panel} />}
@@ -20,6 +21,7 @@ const G = (n) => GFX[n];
       {it.player && <VideoPlayer {...it.player} />}
       {it.gfx && (() => { const C = G(it.gfx); return <C />; })()}
       {it.slot && <Slot {...it.slot} />}
+      {it.col && <Astro.self items={it.col} column />}
       {it.title && <p class="cap"><b>{it.title}</b> {it.line}</p>}
       {it.note && <SideNote text={it.note} />}
     </div>
@@ -28,6 +30,7 @@ const G = (n) => GFX[n];
 
 <style>
   .grp{display:flex;flex-wrap:wrap;gap:var(--gutter-half);align-items:flex-start;scroll-margin-top:var(--page-top);}
+  .grp.column{flex-direction:column;}
   .grp-item{display:flex;flex-direction:column;gap:var(--gutter-half);min-width:0;}
   .w-100{width:100%;}
   .w-66{width:calc((100% - 2 * var(--gutter-half)) * 2 / 3 + var(--gutter-half));}
