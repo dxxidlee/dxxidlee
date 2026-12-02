@@ -1,15 +1,22 @@
 ---
-// The exit, set like Overview: the label left, the next project's title and one line right.
+// The exit, set like Overview: the label left; the next project's card still, title and one line right.
 import Overview from './Overview.astro';
+import MediaBlock from './MediaBlock.astro';
 const { p } = Astro.props;
 ---
 <Overview label="Next project" id="next">
-  <a class="np" href={`/work/${p.slug}`}><span class="np-title">{p.title}</span><span class="np-line">{p.line}</span></a>
+  <a class="np" href={`/work/${p.slug}`}>
+    {p.still?.src && <MediaBlock class="np-media" media={p.still} ar="var(--card-ratio)" />}
+    <span class="np-title">{p.title}</span><span class="np-line">{p.line}</span>
+  </a>
 </Overview>
 
 <style>
   .np{display:flex;flex-direction:column;gap:var(--gutter-half);}
+  /* the still is the homepage card's width: two thirds of this half column lands on the grid's third */
+  .np :global(.np-media){width:calc(100% * 2 / 3);border-radius:var(--r-media);margin-bottom:var(--gutter-half);}
   .np-title{transition:color var(--d-1);}
   .np-line{color:var(--text-2);}
   @media (hover:hover){ .np:hover .np-title{color:var(--text-2);} }
+  @media (max-width:767px){ .np :global(.np-media){width:100%;} }
 </style>
