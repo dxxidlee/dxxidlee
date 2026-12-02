@@ -35,7 +35,7 @@ export function cairn(p) {
         { panel: { label: 'Defining users', headline: 'Every decision Jordan makes lands on someone else.', body: body('02') } } ] } ] },
     { type: 'media', media: m('Service journey in eight stages, from trigger to receive', 'cairn_graph_2.svg'), ar: '2/1' },
     { type: 'group', items: [
-      { w: 66, media: m('Feature ranking: three participants, eight cards, Love to Hate', 'cairn_graph_3.svg'), ar: '2040/1119' },
+      { w: 66, media: m('Feature ranking: three participants, eight cards, Love to Hate', 'cairn_graph_3.png'), ar: '2040/1119' },
       { w: 33, panel: { label: 'Research', headline: 'Three sessions, eight cards. Giving ranked highest. Everything tied to death landed neutral.', body: insights } } ] },
 
     // 03 Product
