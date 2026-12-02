@@ -39,12 +39,14 @@ export function cairn(p) {
       { w: 33, panel: { label: 'Research', headline: 'Three sessions, eight cards. Giving ranked highest. Everything tied to death landed neutral.', body: insights } } ] },
 
     // 03 Product
-    { type: 'statement', id: 'product', tight: true, text: hmw },
+    { type: 'statement', id: 'product', tight: true, text: hmw, button: 'Read more',
+      modal: { label: 'Four features', headline: 'One question a week, and three things that make it safe to answer.',
+        body: ['06', '07', '08', '09'].map((n) => `${sec(n).title}. ${body(n)}`) } },
     { type: 'group', items: [
-      { w: 50, media: m('312 photos from Lisbon: give, hold or release, and the stone lands', 'cairn_week_loop.mp4'), ar: '16/10', title: 'One question a week.', line: '312 photos from Lisbon. Give, keep private or delete after. Each answer becomes a stone.' },
-      { w: 50, media: med('cairn_flow_people.jpg'), ar: '16/10', title: 'See it from their side.', line: 'Preview exactly what Elena will receive, Jordan’s note first.' },
-      { w: 50, media: m('Release rules: you go quiet, Cairn checks on you, Sam and Marcus confirm', 'cairn_release_loop.mp4'), ar: '16/10', title: 'Nothing opens early.', line: 'A check-in period, then both keyholders confirm within 14 days.' },
-      { w: 50, media: m('Jordan left something for you', 'cairn_heir_loop.mp4'), ar: '16/10', title: 'No account to receive.', line: 'A text, a code and a question only Elena would know.' } ] },
+      { w: 50, media: m('312 photos from Lisbon: give, hold or release, and the stone lands', 'cairn_week_loop.mp4'), ar: '16/10' },
+      { w: 50, media: med('cairn_flow_people.jpg'), ar: '16/10' },
+      { w: 50, media: m('Release rules: you go quiet, Cairn checks on you, Sam and Marcus confirm', 'cairn_release_loop.mp4'), ar: '16/10' },
+      { w: 50, media: m('Jordan left something for you', 'cairn_heir_loop.mp4'), ar: '16/10' } ] },
     { type: 'deck', ar: '16/9' },   // all 22 screens, live: drag, click, arrows, autoplay
     { type: 'media', media: m('Cairn, construction', 'cairn_construction.mp4'), ar: '16/9' }, // muted loop, no controls
 
