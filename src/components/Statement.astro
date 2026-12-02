@@ -10,7 +10,7 @@ const paras = modal ? [].concat(modal.body) : [];
 <section class:list={['stmt hov', { tight }]} id={id}>
   <p class="stmt-text">{text}</p>
   {modal && <RoundButton label={button} data-modal={mid} aria-haspopup="dialog" />}
-  {modal && <Modal id={mid} label={modal.label} headline={modal.headline}>{paras.map((t) => <p>{t}</p>)}</Modal>}
+  {modal && <Modal id={mid} label={modal.label} headline={modal.headline} paras={paras} />}
 </section>
 
 <style>

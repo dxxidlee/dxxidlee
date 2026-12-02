@@ -3,7 +3,7 @@
 // Always a square at its column width from 1180 up. It never stretches to a taller neighbour: the gap under it is the point.
 import RoundButton from './RoundButton.astro';
 import Modal from './Modal.astro';
-const { label, headline, body, id } = Astro.props;
+const { label, headline, body, sources, id } = Astro.props;
 const mid = body && `modal-${id || Math.random().toString(36).slice(2, 8)}`;
 const paras = body ? [].concat(body) : [];
 ---
@@ -13,7 +13,7 @@ const paras = body ? [].concat(body) : [];
     {label ? <span class="panel-label">{label}</span> : <span />}
     {body && <RoundButton label="Read more" data-modal={mid} aria-haspopup="dialog" />}
   </div>
-  {body && <Modal id={mid} label={label} headline={headline}>{paras.map((t) => <p>{t}</p>)}</Modal>}
+  {body && <Modal id={mid} label={label} headline={headline} paras={paras} sources={sources} />}
 </div>
 
 <style>

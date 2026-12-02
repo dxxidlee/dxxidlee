@@ -2,14 +2,16 @@
 // Text modal on a native <dialog>: Esc closes, focus is trapped, the page behind is inert.
 // Desktop: centered 24em card with the close button beside it. Under 768: a bottom sheet with no button. Any element with data-modal="<id>" opens it.
 import RoundButton from './RoundButton.astro';
-const { id, label, headline } = Astro.props;
+// paras: strings, or { lead, text } for a finding with a lead-in. sources: a credit line under the body, caption-small.
+const { id, label, headline, paras = [], sources } = Astro.props;
 ---
 <dialog class="modal" id={id} aria-labelledby={headline ? `${id}-h` : undefined} aria-label={headline ? undefined : label}>
   <div class="modal-wrap">
     <div class="modal-card">
       {label && <p class="modal-label">{label}</p>}
       {headline && <h2 class="modal-h" id={`${id}-h`}>{headline}</h2>}
-      <div class="modal-body"><slot /></div>
+      <div class="modal-body">{paras.map((t) => typeof t === 'string' ? <p>{t}</p> : <p><span class="modal-lead">{t.lead}</span> {t.text}</p>)}</div>
+      {sources && <p class="modal-sources">{sources}</p>}
     </div>
     <form method="dialog"><RoundButton class="modal-close x" aria-label="Close" /></form>
   </div>
@@ -42,6 +44,8 @@ const { id, label, headline } = Astro.props;
   .modal-label{font-size:var(--fs-sm);color:var(--text-3);}
   .modal-h{font-size:var(--fs-body-lg);line-height:var(--lh-one);text-wrap:pretty;margin-bottom:var(--gutter-half);}
   .modal-body{display:flex;flex-direction:column;gap:var(--gutter-half);font-size:var(--fs-sm);line-height:var(--lh-read);color:var(--text-2);text-wrap:pretty;}
+  .modal-lead{color:var(--text);}
+  .modal-sources{font-size:var(--fs-xs);line-height:var(--lh-read);color:var(--text-3);text-wrap:pretty;}
   .modal-close{position:absolute;top:0;left:100%;margin-left:var(--gutter);}
   @media (max-width:767px){
     .modal{padding:0;}

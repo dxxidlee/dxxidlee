@@ -185,7 +185,7 @@ export const projects = [
     cover: m('Cairn film, product cut', '/media/cairn/cairn_cover_16x10.mp4'),
     hero: m('Cairn film, product cut', '/media/cairn/cairn_cover_16x10_hero.mp4'),
     portrait: m('Cairn, assign screen with sea glass stones', '/media/cairn/cairn_portrait.jpg'),
-    intro: 'Most of a life now lives on a phone, and most of it has no plan. Cairn asks one small question a week about something in your archive, like 312 photos from Lisbon, and you decide who it goes to. Each answer becomes a stone. Nothing opens until the people you trust confirm. Built for CD Studio: Digital Product at Parsons, from research to a full hi-fi prototype.',
+    intro: 'Cairn asks one small question a week about something in your archive, like 312 photos from Lisbon, and you decide who it goes to. Each answer becomes a stone. Nothing opens until the people you trust confirm. Built for CD Studio: Digital Product at Parsons, from research to a high-fidelity prototype.',
     blocks: [
       { type: 'clip', title: 'Cairn, the film', body: 'Sixty seconds on what Cairn does, built from the prototype.',
         media: m('Cairn film teaser', '/media/cairn/cairn_film_teaser.mp4'),
