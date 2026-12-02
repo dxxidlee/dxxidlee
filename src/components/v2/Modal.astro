@@ -34,7 +34,7 @@ const { id, label, headline } = Astro.props;
 </script>
 
 <style>
-  .modal{position:fixed;inset:0;z-index:101;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:var(--modal-pad);border:0;background:transparent;color:var(--text);overscroll-behavior:none;overflow:auto;}
+  .modal{position:fixed;inset:0;z-index:101;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:var(--modal-pad);border:0;background:transparent;color:var(--text);text-align:start;overscroll-behavior:none;overflow:auto;}
   .modal[open]{display:flex;}
   .modal::backdrop{background:var(--scrim);-webkit-backdrop-filter:blur(var(--blur-sm));backdrop-filter:blur(var(--blur-sm));}
   .modal-wrap{position:relative;margin:auto;width:var(--modal-w);max-width:100%;font-size:var(--fs-body);}
