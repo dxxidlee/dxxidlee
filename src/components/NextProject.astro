@@ -13,10 +13,10 @@ const { p } = Astro.props;
 
 <style>
   .np{display:flex;flex-direction:column;gap:var(--gutter-half);}
-  /* the still is the homepage card's width: two thirds of this half column lands on the grid's third */
-  .np :global(.np-media){width:calc(100% * 2 / 3);border-radius:var(--r-media);margin-bottom:var(--gutter-half);}
+  /* the still at three quarters of a homepage card: half of this half column */
+  .np :global(.np-media){width:50%;border-radius:var(--r-media);margin-bottom:var(--gutter-half);}
   .np-title{transition:color var(--d-1);}
   .np-line{color:var(--text-2);}
   @media (hover:hover){ .np:hover .np-title{color:var(--text-2);} }
-  @media (max-width:767px){ .np :global(.np-media){width:100%;} }
+  @media (max-width:767px){ .np :global(.np-media){width:75%;} }
 </style>
