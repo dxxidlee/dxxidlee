@@ -33,7 +33,6 @@ const { video, cover, title, autoplay = false, controls = false } = Astro.props;
     </div>
     <RoundButton class="vp-close x" aria-label="Close full screen" />
   </div>
-  {title && <p class="vp-title">{title}</p>}
 </div>
 
 <script>
@@ -100,7 +99,6 @@ const { video, cover, title, autoplay = false, controls = false } = Astro.props;
   .vp-prog{position:relative;flex:1;height:var(--ctrl-size);border-radius:var(--r-pill);background:var(--ctrl);-webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md));}
   .vp-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--ctrl-size) + var(--f,0) * (100% - var(--ctrl-size)));min-width:var(--ctrl-size);background:var(--on-media);border-radius:var(--r-pill);transition:width var(--d-1) linear;}
   .vp-prog input{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:var(--ctrl-size);margin:0;opacity:0;cursor:pointer;}
-  .vp-title{margin-top:var(--gutter-half);font-size:var(--fs-sm);color:var(--text-3);}
   .vp-close{display:none;position:fixed;top:var(--pwy);right:var(--pwx);z-index:1;}
   /* loops: no seek bar, just the mute toggle bottom right */
   .vp.is-loop .vp-toggle,.vp.is-loop .vp-prog,.vp.is-loop .vp-full{display:none;}
@@ -108,7 +106,7 @@ const { video, cover, title, autoplay = false, controls = false } = Astro.props;
   /* full screen: a white scrim, the film rounded and inset */
   .vp.is-full{position:fixed;inset:0;z-index:100;max-width:none;display:grid;place-items:center;padding:var(--full-margin);background:var(--scrim-video);-webkit-backdrop-filter:blur(var(--blur-sm));backdrop-filter:blur(var(--blur-sm));}
   .vp.is-full .vp-stage{width:min(100%,calc((100dvh - 2 * var(--full-margin)) * 16 / 9));border-radius:var(--r-video);}
-  .vp.is-full .vp-title,.vp.is-full .vp-full{display:none;}
+  .vp.is-full .vp-full{display:none;}
   .vp.is-full .vp-close{display:inline-flex;}
   :global(body.has-full){overflow:hidden;}
   :global(body.has-full .hdr){display:none;}

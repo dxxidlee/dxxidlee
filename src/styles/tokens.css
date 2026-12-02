@@ -19,6 +19,7 @@
   --ctrl: rgba(0,0,0,.15);
   --on-media: #fff; --on-media-dim: rgba(255,255,255,.5);
   --black: #000;
+  --gradient-cairn: linear-gradient(90deg, #16271d 0%, #2f5240 15%, #8fbfa6 45%, #dcebe2 85%, #f5f7f3 100%); /* Cairn brand ramp */
   --blur-sm: 10px; --blur-md: 20px; --blur-lg: 50px;
 
   /* type */
@@ -26,7 +27,7 @@
   --font-serif: "Newsreader", Georgia, serif;
   --fs-xs: 12px;  --fs-sm: 16px;  --fs-body: 20px;  --fs-body-lg: 24px;
   --fs-md: 34px;  --fs-lg: 62px;  --fs-xl: 72px;    --fs-xxl: 96px;
-  --lh-tight: .88; --lh-display: .85; --lh-statement: .9; --lh-one: 1; --lh-read: 1.25;
+  --lh-tight: .88; --lh-display: .85; --lh-statement: 1.05; --lh-one: 1; --lh-read: 1.25;
   --ls-body: -0.03em; --ls-display: -0.035em; --ls-statement: -0.01em; --ls-title: -0.04em;
   --w-light: 300; --w-regular: 400; --w-medium: 500; /* light for display-size type, regular for the name in two-tone lines, medium for the rest */
   --measure-intro: 18em; --measure-statement: 13.5em; --measure-note: 36em;

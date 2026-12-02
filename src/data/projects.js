@@ -190,6 +190,7 @@ export const projects = [
     status: 'live',
     still: m('Cairn, the weekly question', '/media/cairn/cover_still.jpg'),
     disciplines: ['Product', 'Brand', 'Motion'], contextType: 'School', context: 'Parsons, CD Studio: Digital Product', type: 'product',
+    gradient: 'cairn', // statements take the brand ramp from tokens.css
     title: 'Cairn',
     line: 'An app that settles your digital life, one question a week.',
     tags: 'App, brand, motion',
