@@ -1,4 +1,4 @@
-// Shared helpers for the v2 system: media utilities, the grid list, and the module list for a case study.
+// Shared helpers: media utilities, the grid list, and the module list for a case study.
 import { existsSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { visible } from '../data/projects.js';

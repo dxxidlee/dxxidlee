@@ -1,4 +1,4 @@
-/* v2 design tokens. Every size, color, radius, duration and easing in the site comes from here. */
+/* Design tokens. Every size, color, radius, duration and easing in the site comes from here. */
 :root {
   /* color */
   --bg: #f7f7f7;

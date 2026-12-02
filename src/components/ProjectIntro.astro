@@ -1,7 +1,7 @@
 ---
-// v1's case study head on v2 tokens: the numbered strip and two-tone title left, the Details table right.
-import { num, spec, pad } from '../../lib/v2.js';
-import { visible } from '../../data/projects.js';
+// The case study head: the numbered strip and two-tone title left, the Details table right.
+import { num, spec, pad } from '../lib/site.js';
+import { visible } from '../data/projects.js';
 const { p, label = 'Case study' } = Astro.props;
 const line = p.line.charAt(0).toLowerCase() + p.line.slice(1); // reads as one sentence after the name
 ---

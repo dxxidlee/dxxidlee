@@ -1,9 +1,9 @@
 ---
 // Home: v1's intro strips and two-tone headline, then the grid.
 import Base from '../layouts/Base.astro';
-import WorkGrid from '../components/v2/WorkGrid.astro';
+import WorkGrid from '../components/WorkGrid.astro';
 import { site } from '../data/site.js';
-import { grid } from '../lib/v2.js';
+import { grid } from '../lib/site.js';
 // 'Role, Place' -> two sides of a strip
 const pair = (s) => { const k = s.indexOf(', '); return k < 0 ? [s, ''] : [s.slice(0, k), s.slice(k + 2)]; };
 ---

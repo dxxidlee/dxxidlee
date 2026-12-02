@@ -3,7 +3,7 @@
 // status: 'live'  -> shown. Anything else is hidden.
 // [Bracketed text] is a placeholder and is stripped (with the space before it) from every build.
 // A project is in the grid only when it has a real `still` and `cover`; media without a file never renders.
-// v2 fields: still (0.88 card image), disciplines (card tags and filter), contextType (Client | Studio | School),
+// Card and case-study fields: still (0.88 card image), disciplines (card tags and filter), contextType (Client | Studio | School),
 // context (meta row), type (product | brand).
 //
 // Media: { src: '/media/<slug>/file.mp4', label: 'what goes here' }

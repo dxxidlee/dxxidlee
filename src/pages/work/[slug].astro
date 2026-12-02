@@ -1,16 +1,16 @@
 ---
 // One template for every case study. Product pieces get an authored module list; brand pieces convert their blocks.
 import Base from '../../layouts/Base.astro';
-import ProjectIntro from '../../components/v2/ProjectIntro.astro';
-import MediaBlock from '../../components/v2/MediaBlock.astro';
-import Modules from '../../components/v2/Modules.astro';
-import Overview from '../../components/v2/Overview.astro';
-import Takeaways from '../../components/v2/Takeaways.astro';
-import Credits from '../../components/v2/Credits.astro';
-import NextProject from '../../components/v2/NextProject.astro';
-import SectionDots from '../../components/v2/SectionDots.astro';
+import ProjectIntro from '../../components/ProjectIntro.astro';
+import MediaBlock from '../../components/MediaBlock.astro';
+import Modules from '../../components/Modules.astro';
+import Overview from '../../components/Overview.astro';
+import Takeaways from '../../components/Takeaways.astro';
+import Credits from '../../components/Credits.astro';
+import NextProject from '../../components/NextProject.astro';
+import SectionDots from '../../components/SectionDots.astro';
 import { site } from '../../data/site.js';
-import { pages, study, nextOf, credits } from '../../lib/v2.js';
+import { pages, study, nextOf, credits } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return pages.map((p) => ({ params: { slug: p.slug }, props: { p } }));

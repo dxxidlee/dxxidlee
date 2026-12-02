@@ -10,7 +10,7 @@ export function cairn(p) {
   const [jordan, elena] = [...body('02').matchAll(/“([^”]+)”/g)].map((x) => x[1]);
   const hmw = body('03').split('? ')[0] + '?';
 
-  // Compact order, Outsider-style: one idea per row, graphics built in the page (src/components/v2/cairn), and reserved
+  // Compact order, Outsider-style: one idea per row, graphics built in the page (src/components/cairn), and reserved
   // slots for designed and campaign photography. Statements run tight (120px) so the page reads as one piece.
   const insights = [
     'Sharing is the hook. Death is the friction. The sharing features ranked highest; everything tied to death landed neutral. So Cairn leads with sharing and preview, and the after-life layer sits quietly underneath.',

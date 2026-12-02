@@ -9,6 +9,9 @@ Astro static site, deployed on Vercel. One data file drives every page.
 ## Where to edit
 - `src/data/site.js`      name, positioning, status lines, links, resume, wordmark
 - `src/data/projects.js`  every project, its copy, media, and page blocks
+- `src/data/cairn.js`     the Cairn case study, module by module (player, groups, statements, deck)
+- `src/styles/tokens.css` every size, colour, radius, weight and duration; `global.css` the reset and shared strip/tag rule
+- `src/components/`       the page modules; `components/cairn/` the Cairn-only deck and brand board
 - `public/media/<slug>/`  your loops and images (keep each MP4 under 4 MB)
 - `public/resume.pdf`     resume
 - `public/og.png`         1200x630 share image (then add `<meta property="og:image">` back in `src/layouts/Base.astro`)

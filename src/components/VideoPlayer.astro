@@ -5,7 +5,7 @@
 // Sources pick by viewport and pixel density: xl from 1180px on 2x screens, large from 1180px, src from 768px, small below.
 import MediaBlock from './MediaBlock.astro';
 import RoundButton from './RoundButton.astro';
-import { poster } from '../../lib/v2.js';
+import { poster } from '../lib/site.js';
 const { video, cover, title, autoplay = false, controls = false } = Astro.props;
 ---
 <div class:list={['vp', { 'is-on': autoplay, 'is-loop': autoplay && !controls }]}>

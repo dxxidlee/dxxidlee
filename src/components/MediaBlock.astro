@@ -1,6 +1,6 @@
 ---
 // One image or muted loop in a grey field. ar: CSS aspect ratio. pad: none | small | medium | large lets artwork float inside the field.
-import { isVideo, poster, blur, size } from '../../lib/v2.js';
+import { isVideo, poster, blur, size } from '../lib/site.js';
 const { media, ar = '16/10', pad = 'none', class: cls = '', eager = false } = Astro.props;
 const src = media.src;
 const video = isVideo(src);

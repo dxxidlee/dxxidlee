@@ -1,6 +1,6 @@
 ---
 // A still at 0.88, a loop that fades in on hover, title in black and the discipline tags. Numbers live in the bars.
-import { blur, size } from '../../lib/v2.js';
+import { blur, size } from '../lib/site.js';
 const { p } = Astro.props;
 const href = p.page === false ? undefined : `/work/${p.slug}`;
 const Tag = href ? 'a' : 'div';
