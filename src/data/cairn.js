@@ -21,11 +21,11 @@ export function cairn(p) {
   const list = [
     { type: 'player', video: film.video, title: film.title, autoplay: true, controls: true },
 
-    // 01 Problem
-    { type: 'statement', id: 'problem', tight: true, text: 'Sharing is the hook. Death is the friction.' },
-    { type: 'group', items: [
-      { w: 33, panel: { label: sec('01').title, headline: 'Most of a life now lives on a phone, and almost none of it has a plan.', body: body('01') } },
-      { w: 66, gfx: 'archive' } ] },
+    // 01 Problem: the photo and the panel sit right under the film
+    { type: 'group', id: 'problem', items: [
+      { w: 66, media: m('Cairn, product in context', 'cairn_photo_1.jpg'), ar: '27/26' },
+      { w: 33, panel: { label: sec('01').title, headline: 'Most of a life now lives on a phone, and almost none of it has a plan.', body: body('01') } } ] },
+    { type: 'gfx', name: 'archive' },
     { type: 'gfx', name: 'landscape' },
 
     // 02 Research
