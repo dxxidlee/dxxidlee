@@ -1,0 +1,14 @@
+---
+// 3 columns from 1180, 2 from 768, 1 below. Column gap 10, row gap 120 (50 on phones).
+import WorkCard from './WorkCard.astro';
+const { projects } = Astro.props;
+---
+<ul class="wg" id="work">
+  {projects.map((p) => <li><WorkCard p={p} /></li>)}
+</ul>
+
+<style>
+  .wg{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gutter-half);row-gap:var(--m-xl);}
+  @media (max-width:1179.98px){ .wg{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:767px){ .wg{grid-template-columns:1fr;gap:var(--m-md);} }
+</style>

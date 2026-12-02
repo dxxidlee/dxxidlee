@@ -1,0 +1,76 @@
+---
+// Snap-scrolling carousel. The left and right halves are click zones, touch swipes, dots show progress.
+// Autoplays only while in view and not hovered; the active dot stretches and fills over --d-progress.
+import MediaBlock from './MediaBlock.astro';
+const { items, ar = '16/10' } = Astro.props;
+---
+<div class="car" style={`--ar:${ar}`}>
+  <div class="car-track" tabindex="0" aria-roledescription="carousel" aria-label="Gallery">
+    {items.map((m, i) => <div class="car-slide" role="group" aria-label={`${i + 1} of ${items.length}`}><MediaBlock media={m} ar={ar} /></div>)}
+  </div>
+  <button type="button" class="car-zone prev" aria-label="Previous"></button>
+  <button type="button" class="car-zone next" aria-label="Next"></button>
+  <div class="car-dots">{items.map((_, i) => <button type="button" class="car-dot" aria-label={`Go to ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
+</div>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover)').matches;
+  document.querySelectorAll<HTMLElement>('.car').forEach((el) => {
+    const track = el.querySelector<HTMLElement>('.car-track')!;
+    const dots = [...el.querySelectorAll<HTMLElement>('.car-dot')];
+    const n = dots.length;
+    const hold = parseFloat(getComputedStyle(el).getPropertyValue('--d-progress')) * 1000;
+    let i = 0, timer = 0, inView = false, hover = false;
+
+    const sync = () => dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    const restart = () => {
+      clearTimeout(timer);
+      el.classList.remove('is-playing');
+      if (!inView || hover || reduce || n < 2) return;
+      void el.offsetWidth; // restart the fill transition from zero
+      el.classList.add('is-playing');
+      timer = window.setTimeout(() => go(i + 1), hold);
+    };
+    const go = (k: number) => {
+      i = (k + n) % n;
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      sync();
+      restart();
+    };
+
+    track.addEventListener('scroll', () => {
+      const k = Math.round(track.scrollLeft / track.clientWidth);
+      if (k !== i) { i = k; sync(); restart(); }
+    }, { passive: true });
+    el.querySelector('.prev')!.addEventListener('click', () => go(i - 1));
+    el.querySelector('.next')!.addEventListener('click', () => go(i + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') go(i + 1);
+      if (e.key === 'ArrowLeft') go(i - 1);
+    });
+    if (canHover) {
+      el.addEventListener('mouseenter', () => { hover = true; restart(); });
+      el.addEventListener('mouseleave', () => { hover = false; restart(); });
+    }
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; el.classList.toggle('is-seen', inView); restart(); }, { threshold: 0.5 }).observe(el);
+  });
+</script>
+
+<style>
+  .car{position:relative;width:100%;aspect-ratio:var(--ar);border-radius:var(--r-hair);overflow:hidden;background:var(--fill);}
+  .car-track{display:flex;height:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .car-track::-webkit-scrollbar{display:none;}
+  .car-slide{flex:0 0 100%;height:100%;scroll-snap-align:start;}
+  .car-slide :global(.mb){height:100%;aspect-ratio:auto;border-radius:0;}
+  .car-zone{position:absolute;top:0;bottom:0;width:50%;cursor:w-resize;}
+  .car-zone.next{right:0;cursor:e-resize;}
+  .car-zone:focus-visible{outline-offset:calc(-1 * var(--hairline) * 2);}
+  .car-dots{position:absolute;left:50%;bottom:var(--gutter-half);transform:translateX(-50%);display:flex;gap:var(--gutter-half);padding:var(--dots-pad);border-radius:var(--r-dots);background:var(--scrim);-webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md));}
+  .car-dot{position:relative;width:var(--dot);height:var(--dot);border-radius:var(--r-pill);background:var(--on-media);overflow:hidden;transition:width var(--d-3) var(--ease-io),background-color var(--d-3);}
+  .car-dot[aria-current]{width:calc(var(--dot) * var(--dot-stretch));background:var(--on-media-dim);}
+  .car-dot::before{content:"";position:absolute;inset:0;width:0;background:var(--on-media);}
+  .car.is-playing .car-dot[aria-current]::before{width:100%;transition:width var(--d-progress) linear;}
+  .car:has(.car-dot:only-child) .car-dots,.car:has(.car-dot:only-child) .car-zone{display:none;}
+</style>

@@ -1,0 +1,113 @@
+---
+// 16:9 film with our own glass controls. The cover (a loop or still) shows until the first play; the film loads only then.
+// video: { src, small? }  cover: media  autoplay: a muted loop with a mute button, no cover.
+import MediaBlock from './MediaBlock.astro';
+import RoundButton from './RoundButton.astro';
+import { poster } from '../../lib/v2.js';
+const { video, cover, title, autoplay = false } = Astro.props;
+---
+<div class:list={['vp', { 'is-on': autoplay, 'is-loop': autoplay }]}>
+  <div class="vp-stage">
+    <video class="vp-video" preload={autoplay ? 'metadata' : 'none'} playsinline poster={poster(video.src) || (cover && poster(cover.src))} muted={autoplay} loop={autoplay} data-autoplay={autoplay ? '' : undefined} aria-label={title}>
+      {video.small && <source src={video.small} media="(max-width: 767px)" type="video/mp4" />}
+      <source src={video.src} type="video/mp4" />
+    </video>
+    {cover && !autoplay && <div class="vp-cover"><MediaBlock media={cover} ar="16/9" /></div>}
+    {!autoplay && <button type="button" class="vp-big" aria-label={`Play ${title}`}>Play</button>}
+    <div class="vp-ctrls">
+      <button type="button" class="vp-btn vp-toggle" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" /></svg>
+        <svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2v8H2zM6 1h2v8H6z" /></svg>
+      </button>
+      <div class="vp-prog"><span class="vp-fill"></span><input type="range" min="0" max="1000" value="0" step="1" aria-label={`Seek ${title}`} /></div>
+      <button type="button" class="vp-btn vp-mute" aria-label={autoplay ? 'Unmute' : 'Mute'} aria-pressed={autoplay ? 'true' : 'false'}>
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5h2L6 1v8L3 6.5H1z" /><path class="i-wave" d="M7.5 3.5a2 2 0 010 3" fill="none" stroke="currentColor" stroke-width="1" /></svg>
+      </button>
+      <button type="button" class="vp-btn vp-full" aria-label="Full screen">
+        <svg viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 4V1h3M6 1h3v3M9 6v3H6M4 9H1V6" /></svg>
+      </button>
+    </div>
+    <RoundButton class="vp-close x" aria-label="Close full screen" />
+  </div>
+  {title && <p class="vp-title">{title}</p>}
+</div>
+
+<script>
+  const canHover = matchMedia('(hover: hover)').matches;
+  document.querySelectorAll<HTMLElement>('.vp').forEach((el) => {
+    const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
+    const vid = q<HTMLVideoElement>('.vp-video'), seek = q<HTMLInputElement>('.vp-prog input');
+    const toggle = q('.vp-toggle'), mute = q('.vp-mute'), full = q('.vp-full'), close = q('.vp-close');
+    const idle = parseFloat(getComputedStyle(el).getPropertyValue('--d-idle')) * 1000;
+    let idleTimer = 0;
+
+    const start = () => { if (!el.classList.contains('is-on')) { el.classList.add('is-on'); vid.muted = false; mute.setAttribute('aria-pressed', 'false'); mute.setAttribute('aria-label', 'Mute'); } };
+    const play = () => { start(); vid.paused ? vid.play() : vid.pause(); };
+    const wake = () => { el.classList.remove('is-idle'); clearTimeout(idleTimer); idleTimer = window.setTimeout(() => el.classList.add('is-idle'), idle); };
+    const setFull = (on: boolean) => { el.classList.toggle('is-full', on); document.body.classList.toggle('has-full', on); };
+
+    vid.addEventListener('play', () => { el.classList.remove('is-paused'); toggle.setAttribute('aria-label', 'Pause'); wake(); });
+    vid.addEventListener('pause', () => { el.classList.add('is-paused'); toggle.setAttribute('aria-label', 'Play'); });
+    vid.addEventListener('timeupdate', () => {
+      const f = vid.duration ? vid.currentTime / vid.duration : 0;
+      el.style.setProperty('--f', String(f));
+      seek.value = String(Math.round(f * 1000));
+    });
+    seek.addEventListener('input', () => {
+      const f = Number(seek.value) / 1000;
+      el.style.setProperty('--f', String(f));
+      if (vid.duration) vid.currentTime = f * vid.duration;
+      else { vid.addEventListener('loadedmetadata', () => (vid.currentTime = f * vid.duration), { once: true }); play(); }
+    });
+    [toggle, ...el.querySelectorAll<HTMLElement>('.vp-big, .vp-cover, .vp-video')].forEach((b) => b.addEventListener('click', play));
+    mute.addEventListener('click', () => {
+      vid.muted = !vid.muted;
+      mute.setAttribute('aria-pressed', String(vid.muted));
+      mute.setAttribute('aria-label', vid.muted ? 'Unmute' : 'Mute');
+    });
+    full.addEventListener('click', () => setFull(true));
+    close.addEventListener('click', () => setFull(false));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.classList.contains('is-full')) setFull(false); });
+    if (canHover) { el.addEventListener('mousemove', wake); el.addEventListener('mouseleave', () => el.classList.add('is-idle')); }
+    else el.addEventListener('touchstart', wake, { passive: true });
+  });
+</script>
+
+<style>
+  .vp{max-width:var(--player-max);margin:0 auto;width:100%;}
+  .vp-stage{position:relative;aspect-ratio:16/9;border-radius:var(--r-media);overflow:hidden;background:var(--black);}
+  .vp-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;}
+  .vp-cover{position:absolute;inset:0;transition:opacity var(--d-1);cursor:pointer;}
+  .vp-cover :global(.mb){height:100%;border-radius:0;}
+  .vp.is-on .vp-cover{opacity:0;pointer-events:none;}
+  .vp-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:var(--fs-xs);padding:var(--rb-pad);color:var(--on-media);
+    background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg));backdrop-filter:blur(var(--blur-lg));border-radius:var(--r-pill);transition:opacity var(--d-1);}
+  .vp.is-on .vp-big{opacity:0;pointer-events:none;}
+  .vp-ctrls{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:var(--ctrl-gap);padding:var(--ctrl-gap);opacity:0;transition:opacity var(--d-1);}
+  .vp.is-on .vp-ctrls{opacity:1;}
+  .vp.is-on.is-idle:not(.is-paused):not(:focus-within) .vp-ctrls{opacity:0;}
+  .vp-btn{width:var(--ctrl-size);height:var(--ctrl-size);padding:var(--ctrl-pad);border-radius:50%;background:var(--ctrl);-webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md));color:var(--on-media);display:grid;place-items:center;flex:none;}
+  .vp-btn svg{width:100%;height:100%;fill:currentColor;grid-area:1/1;}
+  .vp-toggle .i-pause,.vp.is-paused .vp-toggle .i-play{display:block;}
+  .vp-toggle .i-play,.vp.is-paused .vp-toggle .i-pause{display:none;}
+  .vp-mute[aria-pressed="true"] .i-wave{display:none;}
+  .vp-prog{position:relative;flex:1;height:var(--ctrl-size);border-radius:var(--r-pill);background:var(--ctrl);-webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md));}
+  .vp-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--ctrl-size) + var(--f,0) * (100% - var(--ctrl-size)));min-width:var(--ctrl-size);background:var(--on-media);border-radius:var(--r-pill);transition:width var(--d-1) linear;}
+  .vp-prog input{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:var(--ctrl-size);margin:0;opacity:0;cursor:pointer;}
+  .vp-title{margin-top:var(--gutter-half);font-size:var(--fs-sm);color:var(--text-3);}
+  .vp-close{display:none;position:fixed;top:var(--pwy);right:var(--pwx);z-index:1;}
+  /* loops: no seek bar, just the mute toggle bottom right */
+  .vp.is-loop .vp-toggle,.vp.is-loop .vp-prog,.vp.is-loop .vp-full{display:none;}
+  .vp.is-loop .vp-ctrls{justify-content:flex-end;opacity:1;}
+  /* full screen: a white scrim, the film rounded and inset */
+  .vp.is-full{position:fixed;inset:0;z-index:100;max-width:none;display:grid;place-items:center;padding:var(--full-margin);background:var(--scrim-video);-webkit-backdrop-filter:blur(var(--blur-sm));backdrop-filter:blur(var(--blur-sm));}
+  .vp.is-full .vp-stage{width:min(100%,calc((100dvh - 2 * var(--full-margin)) * 16 / 9));border-radius:var(--r-video);}
+  .vp.is-full .vp-title,.vp.is-full .vp-full{display:none;}
+  .vp.is-full .vp-close{display:inline-flex;}
+  :global(body.has-full){overflow:hidden;}
+  :global(body.has-full .hdr){display:none;}
+  @media (max-width:767px){
+    .vp-prog{height:calc(var(--ctrl-size) * .4);}
+    .vp-fill{min-width:0;width:calc(var(--f,0) * 100%);}
+  }
+</style>

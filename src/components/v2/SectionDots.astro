@@ -1,0 +1,35 @@
+---
+// Fixed dots on the left edge, one per case-study section. The active one follows scroll. Hidden under 1180.
+const { sections } = Astro.props; // [{ id, label }]
+---
+<nav class="sd" aria-label="Sections">
+  {sections.map((s) => <a href={`#${s.id}`} data-for={s.id}><span class="sd-dot"></span><span class="sd-label">{s.label}</span></a>)}
+</nav>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLElement>('.sd a')];
+  const set = (id: string) => links.forEach((a) => (a.dataset.for === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  const targets = links.map((a) => document.getElementById(a.dataset.for!)).filter(Boolean) as HTMLElement[];
+  if (targets.length) {
+    // a section is current when its top has passed the middle of the screen and the next one's has not
+    const update = () => {
+      const mid = innerHeight / 2;
+      let cur = targets[0].id;
+      targets.forEach((t) => { if (t.getBoundingClientRect().top <= mid) cur = t.id; });
+      set(cur);
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  .sd{position:fixed;left:var(--gutter);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:var(--gutter-half);font-size:var(--fs-xs);}
+  .sd a{display:flex;align-items:center;gap:var(--gutter-half);color:var(--text-3);}
+  .sd-dot{width:var(--section-dot);height:var(--section-dot);border-radius:50%;background:var(--text-4);transition:background-color var(--d-1);}
+  .sd a[aria-current] .sd-dot{background:var(--text);}
+  .sd-label{opacity:0;transition:opacity var(--d-1);}
+  @media (hover:hover){ .sd:hover .sd-label{opacity:1;} }
+  .sd a:focus-visible .sd-label{opacity:1;}
+  @media (max-width:1179.98px){ .sd{display:none;} }
+</style>

@@ -1,0 +1,15 @@
+---
+// Two-column text module, 60/40: a heading at large on the left, the paragraph on the right. Stacks on phones.
+const { title, body, id } = Astro.props;
+---
+<section class="t2" id={id}>
+  <h2 class="t2-h">{title}</h2>
+  {body && <p class="t2-p">{body}</p>}
+</section>
+
+<style>
+  .t2{display:grid;grid-template-columns:3fr 2fr;gap:var(--gutter);margin:var(--m-xl) 0 var(--m-md);scroll-margin-top:var(--page-top);}
+  .t2-h{font-size:var(--fs-lg);line-height:var(--lh-display);letter-spacing:var(--ls-display);font-weight:var(--w-light);text-wrap:balance;}
+  .t2-p{font-size:var(--fs-body);line-height:var(--lh-read);text-wrap:pretty;}
+  @media (max-width:767px){ .t2{grid-template-columns:1fr;} }
+</style>

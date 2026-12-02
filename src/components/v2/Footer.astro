@@ -1,0 +1,19 @@
+---
+import { site } from '../../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <ul class="ftr-links">
+    <li><a href={`mailto:${site.email}`}>Email</a></li>
+    {site.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}
+    <li><a href={site.resume} target="_blank" rel="noopener">Résumé</a></li>
+  </ul>
+  <p>© {year} {site.fullName}</p>
+</footer>
+
+<style>
+  .ftr{display:flex;justify-content:space-between;gap:var(--gutter);flex-wrap:wrap;margin-top:var(--m-xxl);padding:0 var(--pwx) var(--pwy);font-size:var(--fs-sm);color:var(--text-3);}
+  .ftr-links{display:flex;flex-wrap:wrap;gap:var(--gutter);}
+  .ftr a{transition:color var(--d-1);}
+  @media (hover:hover){ .ftr a:hover{color:var(--text);} }
+</style>

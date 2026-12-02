@@ -1,0 +1,53 @@
+---
+// Text modal on a native <dialog>: Esc closes, focus is trapped, the page behind is inert.
+// Desktop: centered 24em card. Under 768: a bottom sheet. Any element with data-modal="<id>" opens it.
+import RoundButton from './RoundButton.astro';
+const { id, label, headline } = Astro.props;
+---
+<dialog class="modal" id={id} aria-labelledby={headline ? `${id}-h` : undefined} aria-label={headline ? undefined : label}>
+  <div class="modal-wrap">
+    <div class="modal-card">
+      {label && <p class="modal-label">{label}</p>}
+      {headline && <h2 class="modal-h" id={`${id}-h`}>{headline}</h2>}
+      <div class="modal-body"><slot /></div>
+    </div>
+    <form method="dialog"><RoundButton class="modal-close x" aria-label="Close" /></form>
+  </div>
+</dialog>
+
+<script>
+  const root = document.documentElement;
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-modal]');
+    if (t) {
+      const d = document.getElementById(t.dataset.modal!) as HTMLDialogElement | null;
+      if (!d) return;
+      root.style.setProperty('--sbw', `${innerWidth - root.clientWidth}px`);
+      d.showModal();
+      const src = t.closest('.hov');
+      if (src) { src.classList.add('is-lifted'); d.addEventListener('close', () => src.classList.remove('is-lifted'), { once: true }); }
+      return;
+    }
+    const d = (e.target as HTMLElement).closest<HTMLDialogElement>('dialog.modal');
+    if (d && e.target === d) d.close(); // the dialog box itself is the scrim; the card is a child
+  });
+</script>
+
+<style>
+  .modal{position:fixed;inset:0;z-index:101;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:var(--modal-pad);border:0;background:transparent;color:var(--text);overscroll-behavior:none;overflow:auto;}
+  .modal[open]{display:flex;}
+  .modal::backdrop{background:var(--scrim);-webkit-backdrop-filter:blur(var(--blur-sm));backdrop-filter:blur(var(--blur-sm));}
+  .modal-wrap{position:relative;margin:auto;width:var(--modal-w);max-width:100%;font-size:var(--fs-body);}
+  .modal-card{background:var(--surface);border-radius:var(--r-panel);padding:var(--panel-pad);height:fit-content;display:flex;flex-direction:column;gap:var(--gutter-half);}
+  .modal-label{font-size:var(--fs-sm);color:var(--text-3);}
+  .modal-h{font-size:var(--fs-body-lg);line-height:var(--lh-one);text-wrap:pretty;margin-bottom:var(--gutter-half);}
+  .modal-body{display:flex;flex-direction:column;gap:var(--gutter-half);line-height:var(--lh-read);text-wrap:pretty;}
+  .modal-close{position:absolute;top:0;right:0;transform:translate(50%,-50%);}
+  @media (max-width:767px){
+    .modal{padding:0;}
+    .modal::backdrop{background:var(--scrim-mobile);-webkit-backdrop-filter:none;backdrop-filter:none;}
+    .modal-wrap{width:100%;margin:auto 0 0;}
+    .modal-card{max-height:var(--sheet-h);overflow:auto;border-radius:var(--r-panel) var(--r-panel) 0 0;}
+    .modal-close{top:var(--gutter-half);right:var(--gutter-half);transform:none;}
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+// A still at 0.88, a loop that fades in on hover, title and one line in grey, discipline tags as filters.
+import { blur, size } from '../../lib/v2.js';
+const { p } = Astro.props;
+const href = p.page === false ? undefined : `/work/${p.slug}`;
+const Tag = href ? 'a' : 'div';
+const hover = p.cover2?.src || p.cover.src;
+const b = await blur(p.still.src);
+const dim = await size(p.still.src);
+---
+<article class="wc" data-disciplines={(p.disciplines || []).join(' ')} data-context={p.contextType}>
+  <Tag class="wc-link" href={href}>
+    <div class="wc-media" style={p.coverPos && `--pos:${p.coverPos}`}>
+      <img src={p.still.src} alt={p.still.label} loading="lazy" decoding="async" width={dim.width} height={dim.height} style={b && `background-image:url(${b})`} />
+      <video class="wc-hover" data-src={hover} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="wc-content">
+      <h2 class="wc-title">{p.title}</h2>
+      <p class="wc-line">{p.line}</p>
+    </div>
+  </Tag>
+  <ul class="wc-roles">
+    {(p.disciplines || []).map((d) => <li><button type="button" class="wc-role" data-filter="discipline" data-value={d}>{d}</button></li>)}
+  </ul>
+</article>
+
+<script>
+  // The loop loads on first hover only. Touch devices never get it.
+  if (matchMedia('(hover: hover)').matches) document.querySelectorAll<HTMLElement>('.wc-link').forEach((a) => {
+    const v = a.querySelector<HTMLVideoElement>('.wc-hover')!;
+    a.addEventListener('mouseenter', () => { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); });
+    a.addEventListener('mouseleave', () => v.pause());
+  });
+</script>
+
+<style>
+  .wc{min-width:0;transition:opacity var(--d-1);}
+  .wc.is-out{opacity:0;}
+  .wc-link{display:block;}
+  .wc-media{position:relative;aspect-ratio:var(--card-ratio);border-radius:var(--r-media);overflow:hidden;background:var(--fill);}
+  .wc-media img,.wc-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,center);background:center / cover no-repeat;}
+  .wc-hover{opacity:0;transition:opacity var(--d-1);}
+  .wc-content{margin-top:1em;font-size:var(--fs-sm);color:var(--text-2);display:flex;flex-direction:column;gap:var(--tag-gap);text-wrap:pretty;}
+  .wc-title{font-size:inherit;transition:color var(--d-1);}
+  .wc-roles{margin-top:.75em;display:flex;flex-wrap:wrap;gap:var(--tag-gap);}
+  .wc-role{font-size:var(--fs-xs);padding:var(--tag-pad);background:var(--fill);border-radius:var(--r-hair);color:var(--text-2);line-height:var(--lh-one);text-box:cap alphabetic;transition:color var(--d-1);}
+  @media (hover:hover){
+    .wc-link:hover .wc-hover{opacity:1;}
+    .wc-link:hover .wc-title{color:var(--text);}
+    .wc-role:hover{color:var(--text);}
+  }
+</style>

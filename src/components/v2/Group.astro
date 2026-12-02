@@ -1,0 +1,32 @@
+---
+// A row of modules: flex wrap, 10px gap, children at w-33 / w-50 / w-66 / w-100. Everything stacks under 768.
+// item: { w, panel | media | carousel | player, ar?, pad?, note? }  (note: a SideNote under the item)
+import TextPanel from './TextPanel.astro';
+import MediaBlock from './MediaBlock.astro';
+import Carousel from './Carousel.astro';
+import VideoPlayer from './VideoPlayer.astro';
+import SideNote from './SideNote.astro';
+const { items, id } = Astro.props;
+---
+<div class="grp" id={id}>
+  {items.map((it) => (
+    <div class:list={['grp-item', `w-${it.w || 100}`, { stretch: it.panel }]}>
+      {it.panel && <TextPanel {...it.panel} />}
+      {it.media && <MediaBlock media={it.media} ar={it.ar} pad={it.pad} />}
+      {it.carousel && <Carousel items={it.carousel} ar={it.ar} />}
+      {it.player && <VideoPlayer {...it.player} />}
+      {it.note && <SideNote text={it.note} />}
+    </div>
+  ))}
+</div>
+
+<style>
+  .grp{display:flex;flex-wrap:wrap;gap:var(--gutter-half);align-items:flex-start;scroll-margin-top:var(--page-top);}
+  .grp-item{display:flex;flex-direction:column;gap:var(--gutter-half);min-width:0;}
+  .grp-item.stretch{align-self:stretch;}
+  .w-100{width:100%;}
+  .w-66{width:calc((100% - 2 * var(--gutter-half)) * 2 / 3 + var(--gutter-half));}
+  .w-50{width:calc((100% - var(--gutter-half)) / 2);}
+  .w-33{width:calc((100% - 2 * var(--gutter-half)) / 3);}
+  @media (max-width:767px){ .grp-item{width:100%;} }
+</style>

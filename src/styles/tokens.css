@@ -17,7 +17,8 @@
   --scrim-video: rgba(255,255,255,.9);
   --glass: rgba(205,205,205,.25);
   --ctrl: rgba(0,0,0,.15);
-  --on-media: #fff;
+  --on-media: #fff; --on-media-dim: rgba(255,255,255,.5);
+  --black: #000;
   --blur-sm: 10px; --blur-md: 20px; --blur-lg: 50px;
 
   /* type */
@@ -39,12 +40,16 @@
   --statement-gap: 40px;   /* statement to its round button */
   --tag-gap: 2px; --pill-gap: 4px;
   --panel-pad: 2em;
+  --pill-pad: .5625em .675em .45em; /* 9px 10.8px 7.2px at 16px: asymmetric for the cap-height trim */
+  --tag-pad: .6em;                  /* 7.2px at 12px */
+  --rb-pad: .75em 1em;
+  --label-slide: .5em;
 
   /* radius */
   --r-hair: 2px; --r-media: 4px; --r-video: 10px; --r-panel: 1.2em; --r-pill: 100px; --r-dots: 6px;
 
   /* motion */
-  --d-1: .25s; --d-2: .35s; --d-3: .666s; --d-progress: 5s;
+  --d-1: .25s; --d-2: .35s; --d-3: .666s; --d-progress: 5s; --delay-1: .1s; --d-copied: 1.5s; --d-idle: 2s;
   --ease-out: cubic-bezier(.23,1,.32,1);
   --ease-press: cubic-bezier(.25,.46,.31,1.28);
   --ease-io: cubic-bezier(.57,0,0,1);

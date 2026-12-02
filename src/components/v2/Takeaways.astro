@@ -1,0 +1,16 @@
+---
+// Three or four takeaways: a lead line at body-lg (size, not weight), then the reflection.
+import Overview from './Overview.astro';
+const { items } = Astro.props; // [{ lead, body }]
+---
+<Overview label="Takeaways" id="takeaways">
+  <ol class="tk">
+    {items.map((t) => <li><p class="tk-lead">{t.lead}</p><p>{t.body}</p></li>)}
+  </ol>
+</Overview>
+
+<style>
+  .tk{display:flex;flex-direction:column;gap:var(--m-md);}
+  .tk li{display:flex;flex-direction:column;gap:var(--gutter-half);}
+  .tk-lead{font-size:var(--fs-body-lg);line-height:var(--lh-one);}
+</style>

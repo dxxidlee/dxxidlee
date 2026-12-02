@@ -1,0 +1,27 @@
+---
+// White text panel: headline, then a grey label and a "+" pinned to the bottom that opens the full text.
+// Square on desktop when it sets its own height; stretches to its row when a neighbour is taller.
+import RoundButton from './RoundButton.astro';
+import Modal from './Modal.astro';
+const { label, headline, body, id } = Astro.props;
+const mid = body && `modal-${id || Math.random().toString(36).slice(2, 8)}`;
+const paras = body ? [].concat(body) : [];
+---
+<div class="panel hov">
+  <h3 class="panel-h">{headline}</h3>
+  <div class="panel-foot">
+    {label ? <span class="panel-label">{label}</span> : <span />}
+    {body && <RoundButton label="Read more" data-modal={mid} aria-haspopup="dialog" />}
+  </div>
+  {body && <Modal id={mid} label={label} headline={headline}>{paras.map((t) => <p>{t}</p>)}</Modal>}
+</div>
+
+<style>
+  .panel{width:100%;min-height:100%;background:var(--surface);border-radius:var(--r-panel);padding:var(--panel-pad);font-size:var(--fs-body);
+    display:flex;flex-direction:column;justify-content:space-between;gap:var(--gutter);transition:opacity var(--d-1),transform var(--d-1);}
+  .panel-h{font-size:var(--fs-body-lg);line-height:var(--lh-one);text-wrap:pretty;}
+  .panel-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--gutter-half);}
+  .panel-label{font-size:var(--fs-sm);color:var(--text-3);}
+  :global(.hov.is-lifted){opacity:var(--hover-dim);transform:scale(var(--lift));}
+  @media (min-width:1180px){ .panel{aspect-ratio:1;} }
+</style>

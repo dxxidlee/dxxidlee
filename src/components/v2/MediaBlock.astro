@@ -1,0 +1,22 @@
+---
+// One image or muted loop in a grey field. ar: CSS aspect ratio. pad: none | small | medium | large lets artwork float inside the field.
+import { isVideo, poster, blur, size } from '../../lib/v2.js';
+const { media, ar = '16/10', pad = 'none', class: cls = '', eager = false } = Astro.props;
+const src = media.src;
+const video = isVideo(src);
+const b = await blur(src);
+const dim = video ? {} : await size(src);
+const bg = b && `background-image:url(${b})`;
+---
+<div class:list={['mb', `p-${pad}`, cls]} style={`--ar:${ar}`}>
+  {video
+    ? <video src={`${src}#t=0.001`} poster={poster(src)} muted loop playsinline preload="none" data-autoplay aria-label={media.label} style={bg}></video>
+    : <img src={src} alt={media.label} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" width={dim.width} height={dim.height} style={bg} />}
+</div>
+
+<style>
+  .mb{position:relative;width:100%;aspect-ratio:var(--ar);background:var(--fill);border-radius:var(--r-hair);overflow:hidden;}
+  .mb img,.mb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:center / cover no-repeat;}
+  .p-small{padding:7.5% 10%;} .p-medium{padding:10% 15%;} .p-large{padding:10% 20%;}
+  .mb:not(.p-none) :is(img,video){position:static;object-fit:contain;background-size:contain;}
+</style>

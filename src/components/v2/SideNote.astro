@@ -1,0 +1,9 @@
+---
+// A small grey note for sources, stats and method details.
+const { text } = Astro.props;
+---
+<p class="sn"><span aria-hidden="true">ⓘ</span> {text}</p>
+
+<style>
+  .sn{font-size:var(--fs-sm);line-height:var(--lh-read);color:var(--text-3);text-wrap:pretty;max-width:var(--measure-intro);}
+</style>

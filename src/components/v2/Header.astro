@@ -1,0 +1,35 @@
+---
+// Fixed header that never blocks content: the bar ignores pointer events, only its links take them.
+// Three zones: wordmark, nav pills, email pill that copies to the clipboard.
+import CopyEmail from './CopyEmail.astro';
+import { site } from '../../data/site.js';
+const { nav } = Astro.props;
+---
+<header class="hdr">
+  <a class="hdr-logo" href="/">{site.short}</a>
+  <nav class="hdr-nav" aria-label="Site">
+    <a class="pill" href="/" aria-current={nav === 'work' ? 'page' : undefined}>Work</a>
+    <a class="pill" href="/info" aria-current={nav === 'info' ? 'page' : undefined}>Info</a>
+  </nav>
+  <div class="hdr-contact"><CopyEmail short /></div>
+</header>
+
+<style is:global>
+  .hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:flex-start;padding:var(--pwy) calc(var(--pwx) + var(--sbw)) var(--pwy) var(--pwx);pointer-events:none;font-size:var(--fs-sm);line-height:var(--lh-statement);}
+  .hdr a,.hdr button{pointer-events:auto;}
+  .hdr-logo{flex:0 0 calc(100% / 6);font-size:calc(var(--fs-body) * 2.2);line-height:var(--lh-display);letter-spacing:var(--ls-body);transition:opacity var(--d-1);}
+  .hdr-nav{flex:0 0 75%;display:flex;gap:var(--pill-gap);}
+  .hdr-contact{margin-left:auto;}
+  .pill{display:inline-block;padding:var(--pill-pad);border-radius:var(--r-hair);line-height:var(--lh-statement);text-box:cap alphabetic;-webkit-backdrop-filter:blur(var(--blur-sm));backdrop-filter:blur(var(--blur-sm));
+    transition:background-color var(--d-1),transform var(--d-1) var(--ease-press);}
+  .pill[aria-current]{background:var(--pill-active);}
+  .pill:active{transform:scale(var(--press-pill));}
+  @media (hover:hover){
+    .hdr-logo:hover{opacity:var(--hover-dim);}
+    .pill:hover{background:var(--pill-active);}
+  }
+  @media (max-width:1179.98px){
+    .hdr-logo{flex:0 0 auto;margin-right:var(--gutter);}
+    .hdr-nav{flex:1 1 auto;}
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+// Renders a case study's module list. Modules stack 10px apart; Statements bring their own 240px margins.
+import Statement from './Statement.astro';
+import MediaBlock from './MediaBlock.astro';
+import Group from './Group.astro';
+import Carousel from './Carousel.astro';
+import VideoPlayer from './VideoPlayer.astro';
+import TextTwoCol from './TextTwoCol.astro';
+import TypeTester from '../TypeTester.astro';
+const { list } = Astro.props;
+---
+<div class="mods">
+  {list.map((m) =>
+    m.type === 'statement' ? <Statement text={m.text} id={m.id} modal={m.modal} button={m.button} />
+    : m.type === 'media' ? <MediaBlock media={m.media} ar={m.ar} pad={m.pad} />
+    : m.type === 'group' ? <Group items={m.items} id={m.id} />
+    : m.type === 'carousel' ? <Carousel items={m.items} ar={m.ar} />
+    : m.type === 'player' ? <VideoPlayer video={m.video} cover={m.cover} title={m.title} autoplay={m.autoplay} />
+    : m.type === 'text2c' ? <TextTwoCol title={m.title} body={m.body} id={m.id} />
+    : m.type === 'tester' ? <div class="tester"><TypeTester text={m.text} /></div>
+    : null)}
+</div>
+
+<style>
+  .mods{display:flex;flex-direction:column;gap:var(--gutter-half);}
+  .tester{aspect-ratio:3/1;border-radius:var(--r-hair);overflow:hidden;}
+  @media (max-width:767px){ .tester{aspect-ratio:2/1;} }
+</style>
