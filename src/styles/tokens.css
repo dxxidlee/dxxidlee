@@ -1,0 +1,82 @@
+/* v2 design tokens. Every size, color, radius, duration and easing in the site comes from here. */
+:root {
+  /* color */
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --text: #000;
+  --text-2: #767773;      /* card titles at rest, tags */
+  --text-3: #9b9c96;      /* labels, captions, inactive */
+  --text-4: #dcdcdc;      /* inactive inline terms */
+  --text-40: color-mix(in srgb, var(--text) 40%, transparent); /* credits names */
+  --fill: #f1f1f1;        /* media slots, tags */
+  --btn: #f0f0f0;
+  --btn-hover: #e3e3e3;
+  --pill-active: rgba(220,220,220,.5);
+  --scrim: rgba(0,0,0,.1);
+  --scrim-mobile: rgba(0,0,0,.4);
+  --scrim-video: rgba(255,255,255,.9);
+  --glass: rgba(205,205,205,.25);
+  --ctrl: rgba(0,0,0,.15);
+  --on-media: #fff;
+  --blur-sm: 10px; --blur-md: 20px; --blur-lg: 50px;
+
+  /* type */
+  --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --fs-xs: 12px;  --fs-sm: 16px;  --fs-body: 20px;  --fs-body-lg: 24px;
+  --fs-md: 34px;  --fs-lg: 62px;  --fs-xl: 72px;    --fs-xxl: 96px;
+  --lh-tight: .88; --lh-display: .85; --lh-statement: .9; --lh-one: 1; --lh-read: 1.25;
+  --ls-body: -0.03em; --ls-display: -0.035em; --ls-statement: -0.01em; --ls-title: -0.04em;
+  --w-light: 300; --w-regular: 400;
+  --measure-intro: 18em; --measure-statement: 13.5em;
+
+  /* space */
+  --pwx: 60px; --pwy: 20px; --gutter: 20px; --gutter-half: 10px;
+  --m-md: 50px; --m-lg: 90px; --m-xl: 120px; --m-xl2: 160px; --m-xxl: 240px;
+  --page-top: 110px; --container: 2000px;
+  --rule-pad: 15px;        /* under the 1px rule on the project meta row */
+  --rule-pad-lg: 28px;     /* under the 1px rule on Overview and Credits */
+  --statement-gap: 40px;   /* statement to its round button */
+  --tag-gap: 2px; --pill-gap: 4px;
+  --panel-pad: 2em;
+
+  /* radius */
+  --r-hair: 2px; --r-media: 4px; --r-video: 10px; --r-panel: 1.2em; --r-pill: 100px; --r-dots: 6px;
+
+  /* motion */
+  --d-1: .25s; --d-2: .35s; --d-3: .666s; --d-progress: 5s;
+  --ease-out: cubic-bezier(.23,1,.32,1);
+  --ease-press: cubic-bezier(.25,.46,.31,1.28);
+  --ease-io: cubic-bezier(.57,0,0,1);
+  --press-btn: .95; --press-pill: .985; --lift: .9875;
+  --hover-dim: .5;
+
+  /* component sizes */
+  --card-ratio: 0.88 / 1;
+  --thumb-w: 100px; --thumb-ratio: 0.8;
+  --modal-w: 24em; --modal-pad: 50px; --sheet-h: 70vh;
+  --ctrl-size: 24px; --ctrl-pad: 27.5%; --ctrl-gap: 10px;
+  --dot: 8px; --dot-stretch: 2.75; --dots-pad: 8px;
+  --player-max: 1400px; --full-margin: 7.5vw;
+  --section-dot: 6px;
+  --hairline: 1px;
+  --sbw: 0px; /* scrollbar width, set by script while a modal locks scroll */
+  interpolate-size: allow-keywords;
+}
+@media (max-width: 1439.98px) { :root { --fs-xxl: 86px; --fs-body-lg: 20px; } }
+@media (min-width: 1180px) { :root { --ctrl-size: 30px; } }
+@media (max-width: 1179.98px) { :root {
+  --pwx: 25px; --fs-body: 18px; --fs-md: 22px; --fs-lg: 40px;
+  --fs-xl: 50px; --fs-xxl: 72px; --m-xxl: 200px; } }
+@media (max-width: 767px) { :root {
+  --pwx: 20px; --fs-body: 16px; --fs-lg: 30px; --fs-xl: 34px;
+  --fs-xxl: 42px; --m-xl2: 100px; --m-xxl: 150px;
+  --lh-display: .9; --ls-display: -0.025em; } }
+
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: var(--w-regular) var(--fs-body)/var(--lh-tight) var(--font);
+  letter-spacing: var(--ls-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--d-2), color var(--d-2);
+}
