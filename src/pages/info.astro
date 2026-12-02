@@ -13,7 +13,7 @@ const lists = [
   ['Other work', index.map((r) => [r.href ? { text: r.title, href: r.href } : r.title, `${r.type}, ${r.year}`])],
 ];
 ---
-<Base nav="info" title={`Info, ${site.short}`}>
+<Base nav="info" title={`Info - ${site.name}`}>
   <section class="info">
     <div class="info-img"><MediaBlock media={site.infoImage} ar="var(--card-ratio)" class="r-media" eager /></div>
     <div class="info-text">

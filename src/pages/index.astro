@@ -7,7 +7,7 @@ import { grid } from '../lib/site.js';
 // 'Role, Place' -> two sides of a strip
 const pair = (s) => { const k = s.indexOf(', '); return k < 0 ? [s, ''] : [s.slice(0, k), s.slice(k + 2)]; };
 ---
-<Base nav="work" title={`${site.name}, ${site.description.replace(/\.$/, '')}`}>
+<Base nav="work" title={site.name}>
   <section class="intro">
     <div class="i-text">
       <p class="bar"><span>{site.fullName}</span><span>{site.location}</span></p>

@@ -19,7 +19,7 @@ const { list, takeaways, sections } = study(p);
 const next = nextOf(p);
 const heroFirst = list[0]?.type !== 'player';
 ---
-<Base title={`${p.title}, ${site.short}`} description={p.line}>
+<Base title={`${p.title} - ${site.name}`} description={p.line}>
   <ProjectIntro p={p} />
   <div class="study" style={p.gradient && `--stmt-gradient:var(--gradient-${p.gradient})`}>
     {heroFirst && <MediaBlock media={p.hero || p.cover} ar={p.coverRatio === 'w' ? '16/9' : '16/10'} eager />}
