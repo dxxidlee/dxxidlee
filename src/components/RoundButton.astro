@@ -1,5 +1,6 @@
 ---
 // Round "+" button. On hover the pill grows sideways and the label slides in; a parent with class "hov" triggers it too.
+// The label sits in a grid column that goes from 0fr to 1fr, so nothing is measured and nothing clips.
 // Under 1180 the label is always visible; on touch screens there is no label, only the "+". Extra attributes (data-modal, aria-*) pass through.
 const { label, class: cls = '', ...rest } = Astro.props;
 ---
@@ -8,33 +9,22 @@ const { label, class: cls = '', ...rest } = Astro.props;
   {label && <span class="rb-text"><span>{label}</span></span>}
 </button>
 
-<script>
-  // Measure each label once and on resize, so width can animate from 0 to the real width. Fractional, rounded up: a whole-pixel
-  // scrollWidth clipped the last sliver of the final letter.
-  const measure = () => document.querySelectorAll<HTMLElement>('.rb-text').forEach((t) => {
-    t.style.setProperty('--overflow-width', `${Math.ceil(t.firstElementChild!.getBoundingClientRect().width)}px`);
-  });
-  measure();
-  addEventListener('resize', measure);
-  if (document.fonts) document.fonts.ready.then(measure);
-</script>
-
 <style>
   .rb{font-size:var(--fs-sm);padding:var(--rb-pad);line-height:var(--lh-one);border-radius:var(--r-pill);background:var(--btn);color:var(--text);
     display:inline-flex;align-items:center;justify-content:center;flex:none;
     transition:background-color var(--d-1),color var(--d-1),transform var(--d-1) var(--ease-press);}
   .rb svg{height:.8em;width:auto;flex:none;transition:transform var(--d-3) var(--ease-out);}
-  .rb-text{width:0;overflow-x:hidden;white-space:nowrap;text-box:cap alphabetic;transition:width var(--d-2) var(--ease-out);}
-  .rb-text > span{display:inline-block;padding-left:var(--label-slide);opacity:0;transform:translateX(var(--label-slide));transition:opacity var(--d-2),transform var(--d-2) var(--ease-out);}
+  .rb-text{display:grid;grid-template-columns:0fr;overflow:hidden;white-space:nowrap;transition:grid-template-columns var(--d-2) var(--ease-out);}
+  .rb-text > span{min-width:0;padding:0 .05em 0 var(--label-slide);text-box:cap alphabetic;opacity:0;transform:translateX(var(--label-slide));transition:opacity var(--d-2),transform var(--d-2) var(--ease-out);} /* the .05em keeps the last glyph's overhang inside */
   .rb.is-open:not(:has(.rb-text)) svg,.rb.x svg{transform:rotate(45deg);}
   @media (hover:hover){
     .rb:hover,:global(.hov:hover) .rb{background:var(--btn-hover);}
     .rb:hover:active{transform:scale(var(--press-btn));}
-    .rb:hover .rb-text,.rb.is-open .rb-text,:global(.hov:hover) .rb-text{width:var(--overflow-width);}
+    .rb:hover .rb-text,.rb.is-open .rb-text,:global(.hov:hover) .rb-text{grid-template-columns:1fr;}
     .rb:hover .rb-text > span,.rb.is-open .rb-text > span,:global(.hov:hover) .rb-text > span{opacity:1;transform:none;transition-delay:var(--delay-1);}
   }
   @media (max-width:1179.98px) and (hover:hover){
-    .rb-text{width:var(--overflow-width);}
+    .rb-text{grid-template-columns:1fr;}
     .rb-text > span{opacity:1;transform:none;}
   }
   @media (hover:none){ .rb-text{display:none;} }
