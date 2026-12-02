@@ -18,6 +18,7 @@ const { title = site.short, description = site.description, nav } = Astro.props;
   <link rel="icon" href="/favicon.svg" />
 </head>
 <body>
+  <script is:inline>document.body.dataset.view = location.hash === '#index' ? 'index' : localStorage.getItem('dx-view-v3') || 'grid';</script>
   <a class="skip" href="#main">Skip to content</a>
   <Header nav={nav} />
   <main id="main" class="page">

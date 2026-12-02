@@ -1,35 +1,43 @@
 ---
-// Fixed header that never blocks content: the bar ignores pointer events, only its links take them.
-// Three zones: wordmark, nav pills, email pill that copies to the clipboard.
-import CopyEmail from './CopyEmail.astro';
+// v1's top bar on v2 tokens: globe left, strips right. Home gets the view toggles, other pages Work / Info.
+// The bar ignores pointer events; only its controls take them.
 import { site } from '../../data/site.js';
+import { rows, pad } from '../../lib/v2.js';
 const { nav } = Astro.props;
+const home = Astro.url.pathname === '/';
+const count = pad(rows.length);
 ---
 <header class="hdr">
-  <a class="hdr-logo" href="/">{site.short}</a>
-  <nav class="hdr-nav" aria-label="Site">
-    <a class="pill" href="/" aria-current={nav === 'work' ? 'page' : undefined}>Work</a>
-    <a class="pill" href="/info" aria-current={nav === 'info' ? 'page' : undefined}>Info</a>
-  </nav>
-  <div class="hdr-contact"><CopyEmail short /></div>
+  <a class="hdr-logo" href="/"><img src="/favicon-extended.svg" alt={site.name} width="45" height="18" /></a>
+  <div class="hdr-right">
+    {home ? (
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-v="expanded">Expanded</button>
+        <button type="button" data-v="grid">Grid</button>
+        <button type="button" data-v="index" class="hdr-idx"><span>Index</span><span>{count}</span></button>
+      </div>
+    ) : (
+      <>
+        <nav class="seg" aria-label="Site">
+          <a href="/" aria-current={nav === 'work' ? 'true' : undefined}>Work</a>
+          <a href="/info" aria-current={nav === 'info' ? 'page' : undefined}>Info</a>
+        </nav>
+        <a class="chip hdr-idx" href="/#index"><span>Index</span><span>{count}</span></a>
+      </>
+    )}
+  </div>
 </header>
 
 <style is:global>
-  .hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:flex-start;padding:var(--pwy) calc(var(--pwx) + var(--sbw)) var(--pwy) var(--pwx);pointer-events:none;font-size:var(--fs-sm);line-height:var(--lh-statement);}
+  .hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:var(--pwy) calc(var(--pwx) + var(--sbw)) var(--pwy) var(--pwx);pointer-events:none;font-size:var(--fs-xs);line-height:var(--lh-read);}
   .hdr a,.hdr button{pointer-events:auto;}
-  .hdr-logo{flex:0 0 calc(100% / 6);font-size:calc(var(--fs-body) * 2.2);line-height:var(--lh-display);letter-spacing:var(--ls-body);transition:opacity var(--d-1);}
-  .hdr-nav{flex:0 0 75%;display:flex;gap:var(--pill-gap);}
-  .hdr-contact{margin-left:auto;}
-  .pill{display:inline-block;padding:var(--pill-pad);border-radius:var(--r-hair);line-height:var(--lh-statement);text-box:cap alphabetic;-webkit-backdrop-filter:blur(var(--blur-sm));backdrop-filter:blur(var(--blur-sm));
-    transition:background-color var(--d-1),transform var(--d-1) var(--ease-press);}
-  .pill[aria-current]{background:var(--pill-active);}
-  .pill:active{transform:scale(var(--press-pill));}
-  @media (hover:hover){
-    .hdr-logo:hover{opacity:var(--hover-dim);}
-    .pill:hover{background:var(--pill-active);}
-  }
-  @media (max-width:1179.98px){
-    .hdr-logo{flex:0 0 auto;margin-right:var(--gutter);}
-    .hdr-nav{flex:1 1 auto;}
-  }
+  .hdr-logo{display:block;padding:var(--bar-pad);margin-left:calc(-1 * var(--bar-px));}
+  .hdr-logo img{height:var(--logo-h);width:auto;}
+  .hdr-right{display:flex;gap:var(--pwx);}
+  .hdr-idx{min-width:var(--chip-w);justify-content:space-between;}
+  .seg{display:flex;gap:var(--hairline);background:var(--bg);}
+  .seg button,.seg a{display:flex;gap:var(--bar-gap);background:var(--fill);padding:var(--bar-pad);line-height:inherit;transition:background-color var(--d-1);}
+  .seg button[aria-pressed="true"],.seg a[aria-current]{background:var(--black);color:var(--surface);}
+  @media (hover:hover){ .seg button:not([aria-pressed="true"]):hover,.seg a:not([aria-current]):hover{background:var(--btn-hover);} }
+  @media (max-width:767px){ .hdr .chip{display:none;} }
 </style>

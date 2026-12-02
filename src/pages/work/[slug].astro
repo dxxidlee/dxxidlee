@@ -2,7 +2,6 @@
 // One template for every case study. Product pieces get an authored module list; brand pieces convert their blocks.
 import Base from '../../layouts/Base.astro';
 import ProjectIntro from '../../components/v2/ProjectIntro.astro';
-import ProjectMeta from '../../components/v2/ProjectMeta.astro';
 import MediaBlock from '../../components/v2/MediaBlock.astro';
 import Modules from '../../components/v2/Modules.astro';
 import Overview from '../../components/v2/Overview.astro';
@@ -22,8 +21,7 @@ const next = nextOf(p);
 const heroFirst = list[0]?.type !== 'player';
 ---
 <Base nav="work" title={`${p.title}, ${site.short}`} description={p.line}>
-  <ProjectIntro text={p.line} />
-  <ProjectMeta p={p} />
+  <ProjectIntro p={p} />
   <div class="study">
     {heroFirst && <MediaBlock media={p.hero || p.cover} ar={p.coverRatio === 'w' ? '16/9' : '16/10'} eager />}
     <Modules list={list} />

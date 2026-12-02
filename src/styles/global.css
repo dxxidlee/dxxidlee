@@ -21,7 +21,14 @@ img, video { display: block; max-width: 100%; }
 .t-read { line-height: var(--lh-read); text-wrap: pretty; }
 .c-2 { color: var(--text-2); } .c-3 { color: var(--text-3); }
 /* page frame */
-.page { max-width: var(--container); margin: 0 auto; padding: var(--page-top) var(--pwx) 0; }
+.page { max-width: var(--container); margin: 0 auto; padding: var(--page-top) var(--pwx) var(--page-bottom); }
+/* v1 strips: grey bar, black chip, square corners. Numbering lives here only. */
+.bar { display: flex; justify-content: space-between; gap: var(--bar-gap); background: var(--fill); padding: var(--bar-pad); min-width: 0; font-size: var(--fs-xs); line-height: var(--lh-read); letter-spacing: var(--ls-body); }
+.bar > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip { display: flex; justify-content: space-between; gap: var(--bar-gap); background: var(--black); color: var(--surface); padding: var(--bar-pad); font-size: var(--fs-xs); line-height: var(--lh-read); letter-spacing: var(--ls-body); }
+.no { display: inline-block; min-width: var(--no-w); }
+.dim { color: var(--text-2); }
+@media (hover: hover) { a.bar[href]:hover, .bar:is(a, button):hover { background: var(--btn-hover); } }
 /* scroll lock while a modal is open; --sbw keeps the fixed header from jumping */
 body:has(dialog[open]) { overflow: hidden; padding-right: var(--sbw); }
 @media (prefers-reduced-motion: reduce) {

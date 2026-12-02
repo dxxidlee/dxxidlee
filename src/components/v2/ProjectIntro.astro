@@ -1,8 +1,28 @@
 ---
-const { text } = Astro.props;
+// v1's case study head on v2 tokens: the numbered strip and two-tone title left, the Details table right.
+import { num, spec, pad } from '../../lib/v2.js';
+import { visible } from '../../data/projects.js';
+const { p, label = 'Case study' } = Astro.props;
 ---
-<h1 class="pi">{text}</h1>
+<section class="ph">
+  <div class="ph-text">
+    <p class="bar"><span><span class="no">{num(p)}</span>{label}</span><span>{p.tags}</span></p>
+    <h1 class="ph-h"><span class="ph-nm">{p.title}</span> {p.line}</h1>
+  </div>
+  <aside class="ph-side">
+    <p class="bar"><span>Details</span><span>{num(p)} / {pad(visible.length)}</span></p>
+    <dl class="kv">{spec(p).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    {p.live && <a class="bar" href={p.live} target="_blank" rel="noopener"><span>Visit live site</span><span>+</span></a>}
+  </aside>
+</section>
 
 <style>
-  .pi{font-size:var(--fs-xl);line-height:var(--lh-display);letter-spacing:var(--ls-display);font-weight:var(--w-light);max-width:var(--measure-intro);text-wrap:balance;margin-bottom:var(--m-xxl);}
+  .ph{display:grid;grid-template-columns:2fr 1fr;gap:var(--gutter);align-items:start;margin-bottom:var(--m-md);}
+  .ph-text{display:flex;flex-direction:column;gap:var(--gutter);}
+  .ph-h{font-size:var(--fs-lg);line-height:var(--lh-one);letter-spacing:var(--ls-display);font-weight:var(--w-light);color:var(--text-2);padding:0 var(--bar-px);text-wrap:balance;}
+  .ph-nm{color:var(--text);font-weight:var(--w-regular);}
+  .ph-side{display:flex;flex-direction:column;gap:var(--pwx);font-size:var(--fs-xs);line-height:var(--lh-read);}
+  .kv > div{display:grid;grid-template-columns:minmax(var(--no-w),38%) 1fr;column-gap:var(--gutter-half);padding:var(--bar-pad);border-bottom:var(--hairline) solid var(--text-4);}
+  .kv dt{color:var(--text-2);}
+  @media (max-width:1179.98px){ .ph{grid-template-columns:1fr;} }
 </style>

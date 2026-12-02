@@ -1,7 +1,7 @@
 // Shared helpers for the v2 system: media utilities, the grid list, and the module list for a case study.
 import { existsSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { visible } from '../data/projects.js';
+import { visible, index } from '../data/projects.js';
 import { site } from '../data/site.js';
 import { cairn } from '../data/cairn.js';
 
@@ -33,8 +33,16 @@ export async function size(src) {
 export const grid = visible.filter((p) => p.still?.src && p.cover?.src);
 export const pages = grid.filter((p) => p.page !== false);
 export const nextOf = (p) => pages[(pages.findIndex((x) => x.slug === p.slug) + 1) % pages.length];
-export const disciplines = [...new Set(grid.flatMap((p) => p.disciplines || []))];
-export const contexts = [...new Set(grid.map((p) => p.contextType).filter(Boolean))];
+
+// v1 numbering: every live project counts, in data order, whether or not it has a page or a cover.
+export const pad = (n) => String(n).padStart(3, '0');
+export const num = (p) => pad(visible.indexOf(p) + 1);
+export const spec = (p) => [['Year', p.year], ['Role', p.role], ['Deliverables', p.tags], ['Tools', p.tools]].filter(([, v]) => v);
+// The index view: projects first, then other work, one row each.
+export const rows = [
+  ...visible.map((p) => ({ title: p.title, type: p.disciplines?.join(', ') || p.tags, year: p.year, href: p.page === false ? undefined : `/work/${p.slug}` })),
+  ...index.map((r) => ({ title: r.title, type: r.type, year: r.year, href: r.href })),
+].map((r, i) => ({ ...r, no: pad(i + 1) }));
 const has = (m) => m && m.src;
 
 // A case study's module list, takeaways and section anchors. Product pieces are authored; brand pieces convert their

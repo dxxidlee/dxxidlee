@@ -21,7 +21,7 @@ const lists = [
       <h1 class="info-bio">{site.bio}</h1>
       <div class="info-actions">
         <CopyEmail />
-        <a class="pill" href={site.resume} target="_blank" rel="noopener">Résumé</a>
+        <a class="bar" href={site.resume} target="_blank" rel="noopener"><span>Resume</span><span>+</span></a>
       </div>
       {lists.map(([title, rows]) => (
         <section class="lst">
@@ -39,8 +39,7 @@ const lists = [
   .info-img :global(.r-media){border-radius:var(--r-media);}
   .info-text{display:flex;flex-direction:column;gap:var(--m-lg);}
   .info-bio{font-size:var(--fs-body-lg);line-height:var(--lh-read);text-wrap:pretty;max-width:var(--measure-intro);}
-  .info-actions{display:flex;gap:var(--pill-gap);font-size:var(--fs-sm);margin-top:calc(-1 * var(--m-md));}
-  .info-actions .pill{background:var(--pill-active);}
+  .info-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--pwx);max-width:var(--measure-intro);margin-top:calc(-1 * var(--m-md));}
   .lst{display:grid;grid-template-columns:1fr 2fr;gap:var(--gutter);font-size:var(--fs-sm);line-height:var(--lh-read);}
   .lst-h{font-size:inherit;color:var(--text-3);}
   .lst ul{display:flex;flex-direction:column;gap:var(--gutter-half);}

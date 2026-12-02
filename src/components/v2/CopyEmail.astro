@@ -1,11 +1,10 @@
 ---
-// Email pill: click copies the address and the label crossfades to "Copied". Falls back to mailto.
+// Black email chip: click copies the address and swaps it for "Copied" for --d-copied. Falls back to mailto.
 import { site } from '../../data/site.js';
-const { short = false } = Astro.props;
 ---
-<button type="button" class="pill copy" data-copy={site.email} aria-label={`Copy ${site.email}`}>
-  <span class="copy-a">{short ? <><span class="copy-long">{site.email}</span><span class="copy-short">Email</span></> : site.email}</span>
-  <span class="copy-b" aria-hidden="true">Copied</span>
+<button type="button" class="chip copy" data-copy={site.email} aria-label={`Copy ${site.email}`}>
+  <span class="copy-k">Email</span>
+  <span class="copy-v"><span class="copy-a">{site.email}</span><span class="copy-b" aria-hidden="true">Copied</span></span>
   <span class="copy-live" aria-live="polite"></span>
 </button>
 
@@ -23,12 +22,12 @@ const { short = false } = Astro.props;
 </script>
 
 <style>
-  .copy{display:inline-grid;text-align:left;}
-  .copy > span{grid-area:1/1;transition:opacity var(--d-1);}
+  .copy{text-align:left;}
+  .copy-v{display:inline-grid;text-align:right;}
+  .copy-v > span{grid-area:1/1;transition:opacity var(--d-1);}
   .copy-b{opacity:0;}
   .copy.is-copied .copy-a{opacity:0;}
   .copy.is-copied .copy-b{opacity:1;}
   .copy-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-  .copy-short{display:none;}
-  @media (max-width:767px){ .copy-long{display:none;} .copy-short{display:inline;} }
+  @media (max-width:767px){ .copy-k{display:none;} }
 </style>

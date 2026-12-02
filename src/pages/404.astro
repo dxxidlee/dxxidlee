@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectIntro from '../components/v2/ProjectIntro.astro';
 ---
 <Base title="Not found">
-  <ProjectIntro text="Not found. This page doesn't exist, or it moved." />
+  <h1 class="nf"><span class="nf-nm">Not found.</span> This page doesn't exist, or it moved.</h1>
   <p class="back"><a href="/">Back to the work</a></p>
 </Base>
 
 <style>
-  .back{font-size:var(--fs-sm);color:var(--text-3);margin-top:calc(-1 * var(--m-xl));}
+  .nf{font-size:var(--fs-lg);line-height:var(--lh-one);letter-spacing:var(--ls-display);font-weight:var(--w-light);color:var(--text-2);padding:0 var(--bar-px);margin-bottom:var(--gutter);}
+  .nf-nm{color:var(--text);font-weight:var(--w-regular);}
+  .back{font-size:var(--fs-sm);color:var(--text-3);padding:0 var(--bar-px);}
   @media (hover:hover){ .back a:hover{color:var(--text);} }
 </style>
