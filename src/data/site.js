@@ -2,6 +2,12 @@
 export const site = {
   name: '@dxxidlee',
   fullName: 'David (Seungmin) Lee',
+  short: 'David Lee',
+  tagline: 'Designer working across brand, product and motion. Currently at McCann New York, BFA at Parsons.',
+  bio: 'David (Seungmin) Lee is a designer in New York working across identity systems, interfaces, and motion. He designs and codes his own websites and tools.',
+  // shortcut: no portrait yet, the Info page shows a piece of work instead; swap for a 0.88 portrait when there is one
+  infoImage: { label: 'PROTOCOL / XR specimen', src: '/media/protocol/protocol_mockup.jpg' },
+  recognition: [{ role: 'Dean\u2019s List', org: 'Parsons School of Design', dates: '' }],
   description: 'Designer building identity systems, interfaces, and motion, from concept to code.',
   positioning: 'designer building identity systems, interfaces, and motion, from concept to code.',
   status: ['Freelance Designer, McCANN New York', 'BFA in Communication Design, Parsons School of Design'],

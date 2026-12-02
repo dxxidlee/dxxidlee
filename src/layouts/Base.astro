@@ -1,11 +1,9 @@
 ---
 import '../styles/global.css';
-import '../styles/system.css';
+import Header from '../components/v2/Header.astro';
+import Footer from '../components/v2/Footer.astro';
 import { site } from '../data/site.js';
-import { pad, rows } from '../lib/work.js';
-// nav: which header link is current ('work' or 'info'). Pages can replace the header's right side via slot="right".
-const { title = site.name, description = site.description, nav } = Astro.props;
-const onHome = Astro.url.pathname === '/';
+const { title = site.short, description = site.description, nav } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -20,34 +18,17 @@ const onHome = Astro.url.pathname === '/';
   <link rel="icon" href="/favicon.svg" />
 </head>
 <body>
-  <div class="vw">
-    <header class="vw-top">
-      <a class="vw-logo" href="/"><img src="/favicon-extended.svg" alt={site.name} width="45" height="18" /></a>
-      <div class="vw-right">
-        <slot name="right">
-          <nav class="seg" aria-label="Site">
-            <a href="/" aria-current={nav === 'work' ? 'true' : undefined}>Work</a>
-            <a href="/info" aria-current={nav === 'info' ? 'page' : undefined}>Info</a>
-          </nav>
-          <a class="chip" href={onHome ? '#all' : '/#all'}><span>Index</span><span>{pad(rows.length)}</span></a>
-        </slot>
-      </div>
-    </header>
-
-    <main class="vw-in">
-      <slot />
-    </main>
-
-    <div class="vw-bottom">
-      <a class="chip" href={`mailto:${site.email}`}><span>Email</span><span>{site.email}</span></a>
-      <p class="bar"><span></span><span><a href={site.resume} target="_blank">Resume</a>&nbsp;&nbsp;<a href="/info">Info</a></span></p>
-    </div>
-  </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header nav={nav} />
+  <main id="main" class="page">
+    <slot />
+  </main>
+  <Footer />
   <script>
-    // Loops play only while visible; respects reduced motion.
+    // Loops play only while on screen. With reduced motion they stay on their poster frame.
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const vids = document.querySelectorAll('video[data-autoplay]');
-    if (!reduce && 'IntersectionObserver' in window) {
+    const vids = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+    if (!reduce) {
       const io = new IntersectionObserver((es) => es.forEach((e) =>
         e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.25 });
       vids.forEach((v) => io.observe(v));

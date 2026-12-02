@@ -1,15 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { A } from '../lib/work.js';
+import ProjectIntro from '../components/v2/ProjectIntro.astro';
 ---
-<Base>
-  <section class="g24 intro">
-    <div class="cell i-text" style={`--a:${A(1, 16, 1, 4)}`}>
-      <p class="bar"><span>404</span><span>Not found</span></p>
-      <h1><span class="nm">Not found.</span> This page doesn't exist, or it moved.</h1>
-    </div>
-    <div class="cell i-side" style={`--a:${A(19, 6, 1, 4)}`}>
-      <a class="bar go" href="/"><span>Back to selected work</span><span>+</span></a>
-    </div>
-  </section>
+<Base title="Not found">
+  <ProjectIntro text="Not found. This page doesn't exist, or it moved." />
+  <p class="back"><a href="/">Back to the work</a></p>
 </Base>
+
+<style>
+  .back{font-size:var(--fs-sm);color:var(--text-3);margin-top:calc(-1 * var(--m-xl));}
+  @media (hover:hover){ .back a:hover{color:var(--text);} }
+</style>

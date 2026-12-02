@@ -1,180 +1,40 @@
 ---
-// One template for every project. Every media block lands on whole units of the square grid:
-// 16:10 is 24 x 15 or 16 x 10, 4:5 is 8 x 10, 16:9 is full width, the type tester is 24 x 8.
+// One template for every case study. Product pieces get an authored module list; brand pieces convert their blocks.
 import Base from '../../layouts/Base.astro';
-import Media from '../../components/Media.astro';
-import TypeTester from '../../components/TypeTester.astro';
-import Player from '../../components/Player.astro';
-import { visible } from '../../data/projects.js';
-import { pad, A, spec } from '../../lib/work.js';
+import ProjectIntro from '../../components/v2/ProjectIntro.astro';
+import ProjectMeta from '../../components/v2/ProjectMeta.astro';
+import MediaBlock from '../../components/v2/MediaBlock.astro';
+import Modules from '../../components/v2/Modules.astro';
+import Overview from '../../components/v2/Overview.astro';
+import Takeaways from '../../components/v2/Takeaways.astro';
+import Credits from '../../components/v2/Credits.astro';
+import NextProject from '../../components/v2/NextProject.astro';
+import SectionDots from '../../components/v2/SectionDots.astro';
+import { site } from '../../data/site.js';
+import { pages, study, nextOf, credits } from '../../lib/v2.js';
 
 export function getStaticPaths() {
-  // Projects with page: false get no page; numbering still counts them.
-  return visible.flatMap((p, i) => (p.page === false ? [] : [{ params: { slug: p.slug }, props: { p, i } }]));
+  return pages.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
-const { p, i } = Astro.props;
-let j = i;
-do j = (j + 1) % visible.length; while (visible[j].page === false);
-const next = visible[j];
-
-// Each block becomes its cells on the grid.
-let clip = 0;
-const blocks = p.blocks.map((b) => {
-  if (b.type === 'text') return { text: b.body };
-  if (b.type === 'section') return { sec: true, no: b.no, title: b.title, body: b.body };
-  if (b.type === 'clip') {
-    const flip = clip % 2 === 1;
-    clip += 1;
-    return { clip: true, flip, title: b.title, body: b.body, media: b.media, video: b.video, side: b.side };
-  }
-  if (b.type === 'pair' && b.flip) return { cells: [{ media: b.b, ratio: 'p', a: A(1, 8, 1, 10) }, { media: b.a, ratio: 'l', a: A(9, 16, 1, 10) }] };
-  if (b.type === 'pair') return { cells: [{ media: b.a, ratio: 'l', a: A(1, 16, 1, 10) }, { media: b.b, ratio: 'p', a: A(17, 8, 1, 10), first: b.mobileFirst === 'b' }] };
-  if (b.type === 'tester') return { cells: [{ tester: b.text, a: A(1, 24, 1, 8) }] };
-  if (b.type === 'embed') return { cells: [{ embed: b.url, a: A(1, 16, 1, 9) }] };
-  const ratio = b.ratio || 'l';
-  if (ratio === 'w') return { wide: true, cells: [{ media: b.media, ratio }] };
-  if (ratio === 'p') return { cells: [{ media: b.media, ratio, a: A(1, 8, 1, 10) }] };
-  return { cells: [{ media: b.media, ratio, a: A(1, 24, 1, 15) }] };
-});
+const { p } = Astro.props;
+const { list, takeaways, sections } = study(p);
+const next = nextOf(p);
+const heroFirst = list[0]?.type !== 'player';
 ---
-<Base description={p.line} nav="work">
-  <!-- Desktop: the gallery scrolls on the left, the description and details stay pinned on the right. -->
-  <div class="pj-body">
-    <div class="pj-gal pj-head">
-      <section class="g24 intro">
-        <div class="cell i-text" style={`--a:${A(1, 24, 1, 4)}`}>
-          <p class="bar"><span><span class="no">{pad(i + 1)}</span>Case study</span><span>{p.tags}</span></p>
-          <h1><span class="nm">{p.title}</span> {p.line}</h1>
-        </div>
-      </section>
-    </div>
-
-    <aside class="pj-side">
-      <p class="bar"><span>Details</span><span>{pad(i + 1)} / {pad(visible.length)}</span></p>
-      <dl class="kv">{spec(p).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      {p.live && <a class="bar go" href={p.live} target="_blank" rel="noopener"><span>Visit live site</span><span>+</span></a>}
-      <p class="pj-lede">{p.intro}</p>
-    </aside>
-
-    <div class="pj-gal">
-      {p.coverRatio === 'w' ? (
-        <section class="pj pj-hero">
-          <Media media={p.hero || p.cover} ratio="w" />
-        </section>
-      ) : (
-        <section class="g24 pj">
-          <div class="cell" style={`--a:${A(1, 24, 1, 15)}`}><Media media={p.hero || p.cover} ratio={p.coverRatio || 'l'} /></div>
-        </section>
-      )}
-
-      {blocks.map((b) => b.sec ? (
-        <section class="g24 pj-txt pj-sec">
-          <div class="pj-sec-in">
-            <p class="bar"><span><span class="no">{b.no}</span>{b.title}</span></p>
-            <p class="pj-sec-body">{b.body}</p>
-          </div>
-        </section>
-      ) : b.text ? (
-        <section class="g24 pj-txt"><p class="pj-note">{b.text}</p></section>
-      ) : b.clip ? (
-        <section class:list={['g24', 'pj', 'pj-set', { flip: b.flip }]}>
-          <div class="cell pj-set-head">
-            <p class="bar"><span>{b.title}</span></p>
-            {b.body && <p class="pj-clip-body">{b.body}</p>}
-          </div>
-          <div class="cell pj-set-vid">{b.video ? <Player video={b.video} cover={b.media} title={b.title} /> : <Media media={b.media} ratio="w" />}</div>
-          {b.side && <div class="cell pj-set-side"><Media media={b.side} ratio="p" /></div>}
-        </section>
-      ) : b.wide ? (
-        <figure class="pj pj-hero">
-          <Media media={b.cells[0].media} ratio="w" />
-        </figure>
-      ) : (
-        <figure class="g24 pj">
-          {b.cells.map((c) => (
-            <div class:list={['cell', { 'pj-first': c.first }]} style={`--a:${c.a}`}>
-              {c.tester !== undefined
-                ? <TypeTester text={c.tester} />
-                : c.embed
-                ? <div class="pj-embed"><iframe src={c.embed} title={p.title} loading="lazy" allowfullscreen></iframe></div>
-                : <Media media={c.media} ratio={c.ratio} />}
-            </div>
-          ))}
-        </figure>
-      ))}
-    </div>
-
+<Base nav="work" title={`${p.title}, ${site.short}`} description={p.line}>
+  <ProjectIntro text={p.line} />
+  <ProjectMeta p={p} />
+  <div class="study">
+    {heroFirst && <MediaBlock media={p.hero || p.cover} ar={p.coverRatio === 'w' ? '16/9' : '16/10'} eager />}
+    <Modules list={list} />
   </div>
-
-  {next.slug !== p.slug && (
-    <section class="g24 intro pj-next">
-      <a class="cell i-text" href={`/work/${next.slug}`} style={`--a:${A(1, 16, 1, 4)}`}>
-        <span class="bar"><span><span class="no">{pad(j + 1)}</span>Next project</span><span>{next.tags}</span></span>
-        <span class="h1"><span class="nm">{next.title}</span> {next.line}</span>
-      </a>
-      <div class="cell i-side" style={`--a:${A(19, 6, 1, 4)}`}>
-        <p class="bar"><span>Up next</span><span>{pad(j + 1)} / {pad(visible.length)}</span></p>
-        <dl class="kv">{spec(next).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <a class="bar go" href={`/work/${next.slug}`}><span>View project</span><span>+</span></a>
-      </div>
-    </section>
-  )}
+  <Overview label="Overview" id="overview"><p>{p.intro}</p></Overview>
+  {takeaways && <Takeaways items={takeaways} />}
+  <Credits credits={credits(p)} />
+  {next.slug !== p.slug && <NextProject p={next} />}
+  {sections && <SectionDots sections={sections} />}
 </Base>
 
-<style is:global>
-  /* every block is one gap from the next, the same gap as between columns and around the page */
-  .pj,.pj-txt{margin:0 0 var(--gap);}
-  .pj-gal > :last-child{margin-bottom:0;}
-  .g24.pj-set{grid-template-rows:auto;grid-auto-rows:auto;align-items:stretch;}
-  .g24.pj-set > .pj-set-head{grid-area:1 / 1 / auto / span 24;}
-  .g24.pj-set > .pj-set-vid{grid-area:2 / 1 / auto / span 16;}
-  .g24.pj-set > .pj-set-side{grid-area:2 / 17 / auto / span 8;display:flex;min-height:0;}
-  .g24.pj-set.flip > .pj-set-vid{grid-area:2 / 9 / auto / span 16;}
-  .g24.pj-set.flip > .pj-set-side{grid-area:2 / 1 / auto / span 8;}
-  .g24.pj-set .pj-set-side .slot{flex:1 1 0;min-height:0;min-width:0;height:auto;aspect-ratio:auto;}
-  .pj-clip-body{padding:7px 7px 0;max-width:62ch;}
-  .pj-set-vid .slot.w,.pj-hero .slot.w{aspect-ratio:16/9;height:auto;}
-  .pj-set-vid .slot.w video,.pj-hero .slot.w video{position:static;width:100%;height:auto;inset:auto;object-fit:unset;}
-  .pj-txt{grid-auto-rows:auto;}
-  .pj-txt p{grid-column:7 / span 12;}
-  .pj-lede{font-size:18px;line-height:1.2;letter-spacing:-.015em;font-weight:300;padding:14px 7px 0;max-width:52ch;}
-  /* --U is the page unit; the gallery is 18 of them, the pinned side panel 6. Inside the gallery the 24-unit grid scales down. */
-  .pj-body{--U:calc((100cqw - 23 * var(--gap)) / 24);display:grid;grid-template-columns:1fr calc(6 * var(--U) + 5 * var(--gap));gap:var(--gap);align-items:start;padding-top:calc(var(--U) + var(--gap));margin-bottom:var(--U);}
-  .pj-gal{grid-column:1;container-type:inline-size;min-width:0;}
-  /* title to cover: the same space as above the title */
-  .pj-gal .intro{grid-template-rows:none;grid-auto-rows:auto;padding-top:0;margin-bottom:0;}
-  .pj-head{margin-bottom:var(--U);}
-  /* The panel fills the screen (same space top and bottom), description at its foot, so at the end of the page
-     the description always lands on the bottom edge of the last image or video. */
-  .pj-side{grid-area:1 / 2 / span 2;position:sticky;top:calc(var(--U) + var(--gap));min-height:calc(100dvh - 2 * (var(--U) + var(--gap)));display:flex;flex-direction:column;gap:var(--gap);}
-  .pj-side .pj-lede{margin-top:auto;}
-  @container (max-width:1100px){
-    /* Narrow: one column again, details between the title and the cover. */
-    .pj-body{display:block;}
-    .pj-head{margin-bottom:0;}
-    .pj-side{position:static;min-height:0;margin:14px 0 calc(var(--U) + var(--gap));max-width:calc(12 * var(--U) + 11 * var(--gap));}
-  }
-  .pj-note{border-top:1px solid var(--ink);padding:5px 7px;}
-  /* numbered case-study sections: a bar for the heading, then the paragraph at lede size */
-  .pj-sec{margin-top:calc(var(--gap) * 8);}
-  .pj-sec .pj-sec-in{grid-column:7 / span 12;display:flex;flex-direction:column;gap:10px;}
-  .pj-sec-body{font-size:18px;line-height:1.25;letter-spacing:-.015em;font-weight:300;padding:4px 7px 0;max-width:60ch;}
-  @container (max-width:980px){ .pj-sec .pj-sec-in{grid-column:4 / span 18;} }
-  @media (max-width:760px){ .pj-sec .pj-sec-in{grid-column:1 / span 24;} .pj-sec{margin-top:24px;} }
-  .pj-embed{position:relative;height:100%;background:var(--ph);}
-  .pj-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-  .pj-next a.i-text:hover{text-decoration:none;}
-  .pj-next a.i-text:hover .bar{background:var(--ph);}
-  .pj-next a.i-text:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.08em;}
-  @container (max-width:980px){ .pj-txt p{grid-column:4 / span 18;} }
-
-  @media (max-width:760px){
-    .pj .cell .slot{height:auto;}
-    .pj .slot.l{aspect-ratio:16/10;} .pj .slot.w{aspect-ratio:16/9;} .pj .slot.p{aspect-ratio:4/5;}
-    .pj-embed{aspect-ratio:16/9;height:auto;}
-    .pj-body{padding-top:48px;}
-    .pj-side{max-width:none;margin:16px 0 32px;}
-    .g24.pj-set .pj-set-side .slot{aspect-ratio:4/5;}
-    .pj-next{padding-top:32px;}
-  }
+<style>
+  .study{display:flex;flex-direction:column;gap:var(--gutter-half);}
 </style>
