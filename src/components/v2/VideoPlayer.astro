@@ -1,6 +1,7 @@
 ---
 // 16:9 film with our own glass controls. The cover (a loop or still) shows until the first play; the film loads only then.
-// video: { src, small? }  cover: media  autoplay: a muted loop with a mute button, no cover.
+// video: { src, small?, large?, xl? }  cover: media  autoplay: a muted loop with a mute button, no cover.
+// Sources pick by viewport and pixel density: xl from 1180px on 2x screens, large from 1180px, src from 768px, small below.
 import MediaBlock from './MediaBlock.astro';
 import RoundButton from './RoundButton.astro';
 import { poster } from '../../lib/v2.js';
@@ -10,6 +11,8 @@ const { video, cover, title, autoplay = false } = Astro.props;
   <div class="vp-stage">
     <video class="vp-video" preload={autoplay ? 'metadata' : 'none'} playsinline poster={poster(video.src) || (cover && poster(cover.src))} muted={autoplay} loop={autoplay} data-autoplay={autoplay ? '' : undefined} aria-label={title}>
       {video.small && <source src={video.small} media="(max-width: 767px)" type="video/mp4" />}
+      {video.xl && <source src={video.xl} media="(min-width: 1180px) and (min-resolution: 2dppx)" type="video/mp4" />}
+      {video.large && <source src={video.large} media="(min-width: 1180px)" type="video/mp4" />}
       <source src={video.src} type="video/mp4" />
     </video>
     {cover && !autoplay && <div class="vp-cover"><MediaBlock media={cover} ar="16/9" /></div>}

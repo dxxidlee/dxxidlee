@@ -22,7 +22,7 @@
 //   { type: 'tester', text: 'protocol' }   (live PROTOCOL type, one line)
 //   { type: 'clip',  title, body, media, side?, video? }  (16:9 video + side: a 4:5 image or loop next to it;
 //                    sides alternate;
-//                    video: { src, small? } the full film, played there with our own controls, media as the cover;
+//                    video: { src, small?, large?, xl? } the full film at 1080, 720, 1440 and 2160, played there with our own controls, media as the cover;
 //                    small: a lighter file for phones; strip: 12 frames in a row, the seek bar)
 //   { type: 'embed', url }  (YouTube or Vimeo iframe, for full-length video)
 //   { type: 'text',  body: '...' }
@@ -204,7 +204,7 @@ export const projects = [
     blocks: [
       { type: 'clip', title: 'Cairn, the film', body: 'Sixty seconds on what Cairn does, built from the prototype.',
         media: m('Cairn film teaser', '/media/cairn/cairn_film_teaser.mp4'),
-        video: { src: '/media/cairn/cairn_film_1080.mp4', small: '/media/cairn/cairn_film_720.mp4', strip: '/media/cairn/cairn_film_strip.jpg' },
+        video: { src: '/media/cairn/cairn_film_1080.mp4', small: '/media/cairn/cairn_film_720.mp4', large: '/media/cairn/cairn_film_1440.mp4', xl: '/media/cairn/cairn_film_2160.mp4', strip: '/media/cairn/cairn_film_strip.jpg' },
         side: m('Cairn, assign screen', '/media/cairn/cairn_portrait.jpg') },
 
       { type: 'section', no: '01', title: 'Problem', body: 'Jordan is 28. She has 60,000 photos in iCloud, twelve years of Instagram, two email accounts and a Notes app full of drafts. She had never thought about any of it until a college friend died suddenly. The tools that exist are either buried in Settings and all-or-nothing, like Apple Legacy Contact, or legal and heavy, like online wills. Neither asks the real question: who should get what?' },
