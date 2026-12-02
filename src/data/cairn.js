@@ -33,7 +33,7 @@ export function cairn(p) {
       { w: 33, col: [
         { carousel: [m('Cairn, photo 2', 'cairn_photo_2.jpg'), m('Cairn, photo 3', 'cairn_photo_3.jpg'), m('Cairn, photo 4', 'cairn_photo_4.jpg')], ar: '4/5' },
         { panel: { label: 'Defining users', headline: 'Every decision Jordan makes lands on someone else.', body: body('02') } } ] } ] },
-    { type: 'gfx', name: 'journey' },
+    { type: 'media', media: m('Service journey in eight stages, from trigger to receive', 'cairn_graph_2.svg'), ar: '2/1' },
     { type: 'group', items: [
       { w: 66, gfx: 'ranking' },
       { w: 33, panel: { label: 'Research', headline: 'Three sessions, eight cards. Giving ranked highest. Everything tied to death landed neutral.', body: insights } } ] },
