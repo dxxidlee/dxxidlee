@@ -27,11 +27,11 @@ export function cairn(p) {
       { w: 33, panel: { label: sec('01').title, headline: 'Most of a life now lives on a phone, and almost none of it has a plan.', body: body('01') } } ] },
     { type: 'media', media: m('The film, from the pile to the plan', 'cairn_plan_loop.mp4'), ar: '16/9' }, // muted loop, no controls
 
-    // 02 Research: three photos tall on the left; the graph and the Defining users panel share the right column
+    // 02 Research: the graph large on the left; the photo carousel and the Defining users panel share the right column
     { type: 'group', id: 'research', items: [
-      { w: 66, carousel: [m('Cairn, photo 2', 'cairn_photo_2.jpg'), m('Cairn, photo 3', 'cairn_photo_3.jpg'), m('Cairn, photo 4', 'cairn_photo_4.jpg')], ar: '4/5' },
+      { w: 66, media: m('Research graph', 'cairn_graph_1.svg'), ar: '1/1' },
       { w: 33, col: [
-        { media: m('Research graph', 'cairn_graph_1.svg'), ar: '1/1' },
+        { carousel: [m('Cairn, photo 2', 'cairn_photo_2.jpg'), m('Cairn, photo 3', 'cairn_photo_3.jpg'), m('Cairn, photo 4', 'cairn_photo_4.jpg')], ar: '4/5' },
         { panel: { label: 'Defining users', headline: 'Every decision Jordan makes lands on someone else.', body: body('02') } } ] } ] },
     { type: 'gfx', name: 'journey' },
     { type: 'group', items: [
