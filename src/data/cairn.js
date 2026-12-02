@@ -25,7 +25,7 @@ export function cairn(p) {
     { type: 'group', id: 'problem', items: [
       { w: 66, media: m('Cairn, product in context', 'cairn_photo_1.jpg'), ar: '27/26' },
       { w: 33, panel: { label: sec('01').title, headline: 'Most of a life now lives on a phone, and almost none of it has a plan.', body: body('01') } } ] },
-    { type: 'gfx', name: 'archive' },
+    { type: 'media', media: m('The film, from the pile to the plan', 'cairn_plan_loop.mp4'), ar: '16/9' }, // muted loop, no controls
     { type: 'gfx', name: 'landscape' },
 
     // 02 Research
