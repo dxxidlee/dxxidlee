@@ -32,8 +32,7 @@
   --measure-intro: 18em; --measure-statement: 13.5em; --measure-note: 36em;
 
   /* space */
-  --edge: 5px;             /* v1's outer margin: bars, grid and modules all share it */
-  --pwx: var(--edge); --pwy: 8px; --gutter: 20px; --gutter-half: 10px;
+  --pwx: 60px; --pwy: 8px; --gutter: 20px; --gutter-half: 10px; /* --pwx is the one outer margin: bars, grid and modules share it */
   --page-bottom: 96px;     /* clears the fixed bottom bar */
   --m-md: 50px; --m-lg: 90px; --m-xl: 120px; --m-xl2: 160px; --m-xxl: 240px;
   --page-top: 110px; --container: 2000px;
@@ -75,10 +74,10 @@
 @media (max-width: 1439.98px) { :root { --fs-xxl: 86px; --fs-body-lg: 20px; } }
 @media (min-width: 1180px) { :root { --ctrl-size: 30px; } }
 @media (max-width: 1179.98px) { :root {
-  --fs-body: 18px; --fs-md: 22px; --fs-lg: 40px;
+  --pwx: 25px; --fs-body: 18px; --fs-md: 22px; --fs-lg: 40px;
   --fs-xl: 50px; --fs-xxl: 72px; --m-xxl: 200px; } }
 @media (max-width: 767px) { :root {
-  --page-bottom: 64px; --fs-body: 16px; --fs-lg: 30px; --fs-xl: 34px;
+  --pwx: 20px; --page-bottom: 64px; --fs-body: 16px; --fs-lg: 30px; --fs-xl: 34px;
   --fs-xxl: 42px; --m-xl2: 100px; --m-xxl: 150px;
   --lh-display: .9; --ls-display: -0.025em; } }
 
