@@ -43,7 +43,7 @@ export function cairn(p) {
     { type: 'group', items: [
       { w: 50, media: m('312 photos from Lisbon: give, hold or release, and the stone lands', 'cairn_week_loop.mp4'), ar: '16/10', title: 'One question a week.', line: '312 photos from Lisbon. Give, keep private or delete after. Each answer becomes a stone.' },
       { w: 50, media: med('cairn_flow_people.jpg'), ar: '16/10', title: 'See it from their side.', line: 'Preview exactly what Elena will receive, Jordan’s note first.' },
-      { w: 50, media: med('cairn_release_16x10.mp4'), ar: '16/10', title: 'Nothing opens early.', line: 'A check-in period, then both keyholders confirm within 14 days.' },
+      { w: 50, media: m('Release rules: you go quiet, Cairn checks on you, Sam and Marcus confirm', 'cairn_release_loop.mp4'), ar: '16/10', title: 'Nothing opens early.', line: 'A check-in period, then both keyholders confirm within 14 days.' },
       { w: 50, media: m('Jordan left something for you', 'cairn_heir_loop.mp4'), ar: '16/10', title: 'No account to receive.', line: 'A text, a code and a question only Elena would know.' } ] },
     { type: 'carousel', ar: '16/9', items: [med('cairn_flow_onboarding.jpg'), med('cairn_flow_weekly.jpg'), med('cairn_flow_release.jpg'), med('cairn_flow_heir.jpg'), med('cairn_archive.jpg')] },
     { type: 'media', media: m('Cairn, construction', 'cairn_construction.mp4'), ar: '16/9' }, // muted loop, no controls
