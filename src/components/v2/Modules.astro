@@ -8,6 +8,7 @@ import VideoPlayer from './VideoPlayer.astro';
 import TextTwoCol from './TextTwoCol.astro';
 import TypeTester from '../TypeTester.astro';
 import Slot from './cairn/Slot.astro';
+import Deck from './cairn/Deck.astro';
 import { GFX } from './cairn/index.js';
 const { list } = Astro.props;
 ---
@@ -16,6 +17,7 @@ const { list } = Astro.props;
     m.type === 'statement' ? <Statement text={m.text} id={m.id} modal={m.modal} button={m.button} tight={m.tight} />
     : m.type === 'gfx' ? (() => { const C = GFX[m.name]; return <div id={m.id} class="gfx-mod"><C /></div>; })()
     : m.type === 'slot' ? <Slot {...m} />
+    : m.type === 'deck' ? <Deck ar={m.ar} />
     : m.type === 'media' ? <MediaBlock media={m.media} ar={m.ar} pad={m.pad} />
     : m.type === 'group' ? <Group items={m.items} id={m.id} />
     : m.type === 'carousel' ? <Carousel items={m.items} ar={m.ar} />
