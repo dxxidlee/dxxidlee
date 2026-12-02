@@ -44,7 +44,7 @@ export function cairn(p) {
       { w: 50, media: med('cairn_stone_drop_16x10.mp4'), ar: '16/10', title: 'One question a week.', line: '312 photos from Lisbon. Give, keep private or delete after. Each answer becomes a stone.' },
       { w: 50, media: med('cairn_flow_people.jpg'), ar: '16/10', title: 'See it from their side.', line: 'Preview exactly what Elena will receive, Jordan’s note first.' },
       { w: 50, media: med('cairn_release_16x10.mp4'), ar: '16/10', title: 'Nothing opens early.', line: 'A check-in period, then both keyholders confirm within 14 days.' },
-      { w: 50, media: med('cairn_heir_16x10.mp4'), ar: '16/10', title: 'No account to receive.', line: 'A text, a code and a question only Elena would know.' } ] },
+      { w: 50, media: m('Jordan left something for you', 'cairn_heir_loop.mp4'), ar: '16/10', title: 'No account to receive.', line: 'A text, a code and a question only Elena would know.' } ] },
     { type: 'carousel', ar: '16/9', items: [med('cairn_flow_onboarding.jpg'), med('cairn_flow_weekly.jpg'), med('cairn_flow_release.jpg'), med('cairn_flow_heir.jpg'), med('cairn_archive.jpg')] },
     { type: 'slot', ar: '21/9', title: 'Designed photo · product in context',
       brief: 'Phone face-up on linen showing the weekly question, a few sea glass stones beside it. Overcast daylight, Frost tones, no hands, no faces.' },
