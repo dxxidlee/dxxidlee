@@ -51,19 +51,13 @@ export function cairn(p) {
     { type: 'media', media: m('Cairn, construction', 'cairn_construction.mp4'), ar: '16/9' }, // muted loop, no controls
 
     // 04 Brand
-    { type: 'statement', id: 'brand', tight: true, text: 'Objects, not faces.',
-      modal: { label: sec('10').title, headline: 'The muted, deep corner was empty.', body: body('10') } },
-    { type: 'media', media: med('cairn_logo_16x10.mp4'), ar: '16/10' },
-    { type: 'group', items: [
+    { type: 'group', id: 'brand', items: [
       { w: 66, gfx: 'brand' },
       { w: 33, panel: { label: sec('10').title, headline: 'Forest Night to Frost, sea glass as the only bright moment, PP Neue Montreal set light.', body: body('10') } } ] },
     { type: 'group', items: [
       { w: 33, slot: { ar: '4/5', title: 'Campaign 01 · poster', brief: '“One question a week.” in PP Neue Montreal Light on the Forest Night ramp, one sea glass stone low in frame.' } },
       { w: 33, slot: { ar: '4/5', title: 'Campaign 02 · still life', brief: 'A small cairn of sea glass stones on a stone ledge, soft top light, Frost background.' } },
       { w: 33, slot: { ar: '4/5', title: 'Campaign 03 · out of home', brief: 'Subway poster in situ: “Most of your life lives on your phone.” Shot straight on, people out of focus or absent.' } } ] },
-    { type: 'group', items: [
-      { w: 33, panel: { label: sec('11').title, headline: '38 numbered microinteractions on four motion tokens.', body: body('11') } },
-      { w: 66, gfx: 'motion' } ] },
   ];
 
   const takeaways = [
