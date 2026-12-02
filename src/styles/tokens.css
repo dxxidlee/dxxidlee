@@ -59,7 +59,7 @@
   --card-ratio: 0.88 / 1;
   --modal-w: 24em; --modal-pad: 50px; --sheet-h: 70vh;
   --ctrl-size: 24px; --ctrl-pad: .275; --ctrl-gap: 10px;
-  --dot: 8px; --dot-stretch: 2.75;
+  --dot: 8px; --dot-stretch: 2.75; --dots-pad: 8px;
   --player-max: 1400px; --full-margin: 7.5vw;
   --section-dot: 6px;
   --hit: 24px;             /* minimum pointer target */

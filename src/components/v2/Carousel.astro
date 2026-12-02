@@ -68,7 +68,7 @@ const { items, ar = '16/10' } = Astro.props;
   .car-zone.next{right:0;cursor:e-resize;}
   .car-zone:focus-visible{outline-offset:calc(-1 * var(--hairline) * 2);}
   /* the capsule: each dot is a 24px target with the 8px dot drawn inside, so the capsule stays 24px tall */
-  .car-dots{position:absolute;left:50%;bottom:var(--gutter-half);transform:translateX(-50%);display:flex;border-radius:var(--r-dots);background:var(--scrim);-webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md));}
+  .car-dots{position:absolute;left:50%;bottom:var(--gutter-half);transform:translateX(-50%);display:flex;padding:0 var(--dots-pad);border-radius:var(--r-dots);background:var(--scrim);-webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md));}
   .car-dot{width:var(--hit);height:var(--hit);display:grid;place-items:center;}
   .car-dot > span{position:relative;width:var(--dot);height:var(--dot);border-radius:var(--r-pill);background:var(--on-media);overflow:hidden;transition:width var(--d-3) var(--ease-io),background-color var(--d-3);}
   .car-dot[aria-current] > span{width:calc(var(--dot) * var(--dot-stretch));background:var(--on-media-dim);}
