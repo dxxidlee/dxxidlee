@@ -81,7 +81,7 @@ export const projects = [
     excerpt: 'Campaigns and motion for McCANN’s design team',
     year: '2026',
     status: 'live',
-    still: m('McCANN, Truth Well Told', '/media/mccann/cover_still.jpg'),
+    still: m('McCANN New York', '/media/mccann/cover_still.png'), // the wordmark, rendered from the SVG onto a black 0.88 canvas at 1320 x 1500
     disciplines: ['Motion Design', 'Visual Identity', 'Art Direction'], contextType: 'Studio', context: 'McCann New York', type: 'brand',
     page: false,
     title: 'McCANN New York',
