@@ -1,16 +1,16 @@
 ---
-// Big centered statement: a section break. Optional modal with the full text behind a "+" button.
+// Big centered statement: a section break. Optional modal with the full text behind an "Open" pill.
 // The text takes --stmt-gradient when the case study sets one, otherwise it is solid.
 import RoundButton from './RoundButton.astro';
 import Modal from './Modal.astro';
-const { text, id, modal, button = 'Read more', tight = false } = Astro.props;
+const { text, id, modal, button = 'Open', tight = false } = Astro.props;
 const mid = modal && `modal-${id || Math.random().toString(36).slice(2, 8)}`;
 const paras = modal ? [].concat(modal.body) : [];
 ---
-<section class:list={['stmt hov', { tight }]} id={id}>
+<section class:list={['stmt', { tight }]} id={id}>
   <p class="stmt-text">{text}</p>
   {modal && <RoundButton label={button} data-modal={mid} aria-haspopup="dialog" />}
-  {modal && <Modal id={mid} label={modal.label} headline={modal.headline} paras={paras} />}
+  {modal && <Modal id={mid} label={modal.label} no={modal.no} lead={modal.lead} headline={modal.headline} paras={paras} sources={modal.sources} />}
 </section>
 
 <style>

@@ -1,5 +1,5 @@
 ---
-// A still at 0.88, a loop that fades in on hover, title in black and the discipline tags. Numbers live in the bars.
+// A still at 0.88, a loop that fades in on hover, then the title bar (name left, year right) and the excerpt as one .kv row, like the Info lists.
 import { blur, size } from '../lib/site.js';
 const { p } = Astro.props;
 const href = p.page === false ? undefined : `/work/${p.slug}`;
@@ -15,8 +15,8 @@ const dim = await size(p.still.src);
       <video class="wc-hover" data-src={hover} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="wc-content">
-      <h2 class="wc-title">{p.title}</h2>
-      <ul class="wc-roles">{(p.disciplines || []).map((d) => <li class="tag">{d}</li>)}</ul>
+      <h2 class="bar"><span>{p.title}</span><span>{p.year}</span></h2>
+      <div class="kv"><div><p class="wc-line">{p.excerpt}</p></div></div>
     </div>
   </Tag>
 </article>
@@ -36,8 +36,9 @@ const dim = await size(p.still.src);
   .wc-media{position:relative;aspect-ratio:var(--card-ratio);border-radius:var(--r-media);overflow:hidden;background:var(--fill);}
   .wc-media img,.wc-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,center);background:center / cover no-repeat;}
   .wc-hover{opacity:0;transition:opacity var(--d-1);}
-  .wc-content{margin-top:1em;font-size:var(--fs-sm);color:var(--text-2);display:flex;flex-direction:column;gap:var(--tag-gap);text-wrap:pretty;}
-  .wc-title{font-size:inherit;color:var(--text-2);}
-  .wc-roles{margin-top:var(--tag-top);display:flex;flex-wrap:wrap;gap:var(--tag-gap);}
+  .wc-content{margin-top:var(--gutter-half);display:flex;flex-direction:column;gap:var(--tag-gap);font-size:var(--fs-xs);line-height:var(--lh-read);}
+  .wc-content .bar > span:first-child{color:var(--text);} /* the title reads like the current nav item: black, the year grey */
+  .wc-line{grid-column:1/-1;text-wrap:pretty;} /* one cell across the row's two columns */
+  .wc-content .kv > div{border-bottom:0;} /* the card's single row needs no divider */
   @media (hover:hover){ .wc-link:hover .wc-hover{opacity:1;} }
 </style>

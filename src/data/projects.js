@@ -1,6 +1,6 @@
 // ONE file drives the homepage and every project page.
 //
-// status: 'live'  -> shown. Anything else is hidden.
+// status: 'live'  -> shown. Anything else is hidden. year: shown on the right of the card's title bar. excerpt: the one line under it, 8 words or so.
 // [Bracketed text] is a placeholder and is stripped (with the space before it) from every build.
 // A project is in the grid only when it has a real `still` and `cover`; media without a file never renders.
 // Card and case-study fields: still (0.88 card image), disciplines (tags, from src/data/taxonomy.js, same order everywhere),
@@ -35,6 +35,8 @@ const m = (label, src) => ({ label, src });
 export const projects = [
   {
     slug: 'i-dentity',
+    excerpt: 'An archive of identity sold as data',
+    year: '2026',
     status: 'live',
     still: m('I+DENTITY, a synthetic persona record', '/media/i-dentity/cover_still.jpg'),
     disciplines: ['Visual Identity', 'Editorial Design', 'Digital Design'], contextType: 'School', context: 'Parsons School of Design', type: 'brand',
@@ -55,6 +57,8 @@ export const projects = [
   },
   {
     slug: 'greenwash',
+    excerpt: 'Collapse sold as progress in near-future New York',
+    year: '2025',
     status: 'live',
     still: m('Greenwash film still', '/media/greenwash/cover_still.jpg'),
     disciplines: ['Visual Identity', 'Digital Design', 'Motion Design'], contextType: 'School', context: 'Parsons School of Design', type: 'brand',
@@ -74,6 +78,8 @@ export const projects = [
   {
     // No case study (client work is under NDA): the tile links nowhere; clicking it switches between the logo film and a cut of the team's work.
     slug: 'mccann',
+    excerpt: 'Campaigns and motion for McCANN’s design team',
+    year: '2026',
     status: 'live',
     still: m('McCANN, Truth Well Told', '/media/mccann/cover_still.jpg'),
     disciplines: ['Motion Design', 'Visual Identity', 'Art Direction'], contextType: 'Studio', context: 'McCann New York', type: 'brand',
@@ -87,6 +93,8 @@ export const projects = [
   },
   {
     slug: 'titles-gfx',
+    excerpt: 'Opening titles and type for film and music video',
+    year: '2026',
     status: 'live',
     still: m('Yin and Yang title card', '/media/title_gfx/cover_still.jpg'),
     disciplines: ['Title Design', 'Motion Design', 'Type Design'], contextType: 'Client', context: 'Khalid, MegaETH, Thomas Maggart', type: 'brand',
@@ -123,6 +131,8 @@ export const projects = [
   },
   {
     slug: 'protocol',
+    excerpt: 'A display typeface built for a dystopian future',
+    year: '2025',
     status: 'live',
     still: m('PROTOCOL / XR glyph', '/media/protocol/cover_still.jpg'),
     disciplines: ['Type Design'], contextType: 'School', context: 'Parsons School of Design', type: 'brand',
@@ -141,6 +151,8 @@ export const projects = [
   },
   {
     slug: 'naked',
+    excerpt: 'Your typing pauses become letter spacing',
+    year: '2025',
     status: 'live',
     disciplines: ['Digital Design'], // proposed, not confirmed
     title: 'Naked',
@@ -157,6 +169,8 @@ export const projects = [
   },
   {
     slug: 'tnnt-alive',
+    excerpt: 'Ten rules from a manifesto, brought to life',
+    year: '2024',
     status: 'live',
     disciplines: ['Editorial Design'], // proposed, not confirmed
     title: 'TNNT Alive',
@@ -173,6 +187,8 @@ export const projects = [
   },
   {
     slug: 'cairn',
+    excerpt: 'Deciding who inherits your digital life, one question a week',
+    year: '2026',
     status: 'live',
     still: m('Cairn, your cairn on the phone', '/media/cairn/cover_still.jpg'), // placeholder card for now
     disciplines: ['Product Design', 'Visual Identity', 'Motion Design'], contextType: 'School', context: 'Parsons, CD Studio: Digital Product', type: 'product',

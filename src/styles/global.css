@@ -23,8 +23,8 @@ img, video { display: block; max-width: 100%; }
 .c-2 { color: var(--text-2); } .c-3 { color: var(--text-3); }
 /* page frame */
 .page { max-width: var(--container); margin: 0 auto; padding: var(--page-top) var(--pwx) var(--m-lg); }
-/* strips and buttons share the card tag's style: small grey text on a grey fill, 2px corners. Only links and buttons hover. */
-.tag, .bar, .seg a { font-size: var(--fs-xs); padding: var(--tag-pad); background: var(--fill); border-radius: var(--r-hair); color: var(--text-2); line-height: var(--lh-one); letter-spacing: var(--ls-body); text-box: cap alphabetic; transition: color var(--d-1); }
+/* strips, nav pills and the Open/Close pill (.rb) share the card tag's style: small grey text on a grey fill, 2px corners. Only links and buttons hover. */
+.tag, .bar, .seg a, .rb { font-size: var(--fs-xs); padding: var(--tag-pad); background: var(--fill); border-radius: var(--r-hair); color: var(--text-2); line-height: var(--lh-one); letter-spacing: var(--ls-body); text-box: cap alphabetic; transition: color var(--d-1); }
 /* the bar clips, not its spans: a span the height of the line would cut descenders */
 .bar { display: flex; justify-content: space-between; gap: var(--bar-gap); min-width: 0; overflow: hidden; }
 .bar > span { min-width: 0; white-space: nowrap; }
@@ -34,7 +34,7 @@ img, video { display: block; max-width: 100%; }
 /* label/value rows under a bar (the Details table, the Info lists): hairline under each row, value column at 38% */
 .kv { color: var(--text-2); }
 .kv > div { display: grid; grid-template-columns: minmax(var(--no-w), 38%) 1fr; column-gap: var(--gutter-half); padding: var(--bar-pad); border-bottom: var(--hairline) solid var(--fill); }
-@media (hover: hover) { :is(.bar, .seg a, .kv a):is(a, button):hover { color: var(--text); } }
+@media (hover: hover) { :is(.bar, .seg a, .kv a, .rb):is(a, button):hover { color: var(--text); } }
 /* scroll lock while a modal is open; --sbw keeps the fixed header from jumping */
 body:has(dialog[open]) { overflow: hidden; padding-right: var(--sbw); }
 @media (prefers-reduced-motion: reduce) {

@@ -1,27 +1,28 @@
 ---
-// White text panel: headline, then a grey label and a "+" pinned to the bottom that opens the full text.
+// Grey text panel under its label bar: the headline in the lead-word style, then an "Open" pill pinned bottom right that opens the full text.
 // Always a square at its column width from 1180 up. It never stretches to a taller neighbour: the gap under it is the point.
+// lead: the opening phrase of the headline set in black; no: the index shown on the right of the bar.
 import RoundButton from './RoundButton.astro';
 import Modal from './Modal.astro';
-const { label, headline, body, sources, id } = Astro.props;
+const { label, no, lead, headline, body, sources, id } = Astro.props;
 const mid = body && `modal-${id || Math.random().toString(36).slice(2, 8)}`;
 const paras = body ? [].concat(body) : [];
+const rest = lead && headline.startsWith(lead) ? headline.slice(lead.length) : ` ${headline}`;
 ---
-<div class="panel hov">
-  <h2 class="panel-h">{headline}</h2>
-  <div class="panel-foot">
-    {label ? <span class="panel-label">{label}</span> : <span />}
-    {body && <RoundButton label="Read more" data-modal={mid} aria-haspopup="dialog" />}
+<div class="panel-wrap">
+  <p class="bar"><span>{label}</span>{no && <span>{no}</span>}</p>
+  <div class="panel">
+    <h2 class="panel-h">{lead && <b>{lead}</b>}{rest}</h2>
+    {body && <div class="panel-foot"><RoundButton label="Open" data-modal={mid} aria-haspopup="dialog" /></div>}
   </div>
-  {body && <Modal id={mid} label={label} headline={headline} paras={paras} sources={sources} />}
+  {body && <Modal id={mid} label={label} no={no} lead={lead} headline={headline} paras={paras} sources={sources} />}
 </div>
 
 <style>
-  .panel{width:100%;background:var(--surface);border-radius:var(--r-panel);padding:var(--panel-pad);font-size:var(--fs-body);
-    display:flex;flex-direction:column;justify-content:space-between;gap:var(--gutter);transition:opacity var(--d-1),transform var(--d-1);}
-  .panel-h{font-size:var(--fs-body-lg);line-height:var(--lh-one);text-wrap:pretty;}
-  .panel-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--gutter-half);}
-  .panel-label{font-size:var(--fs-sm);color:var(--text-3);}
-  :global(.hov.is-lifted){opacity:var(--hover-dim);transform:scale(var(--lift));}
+  .panel-wrap{width:100%;display:flex;flex-direction:column;gap:var(--tag-gap);}
+  .panel{background:var(--fill);border-radius:var(--r-hair);padding:var(--gutter);display:flex;flex-direction:column;justify-content:space-between;gap:var(--gutter);}
+  .panel-h{font-size:var(--fs-body-lg);line-height:var(--lh-one);letter-spacing:var(--ls-display);font-weight:var(--w-light);color:var(--text-2);text-wrap:pretty;}
+  .panel-h b{color:var(--text);font-weight:var(--w-regular);}
+  .panel-foot{display:flex;justify-content:flex-end;}
   @media (min-width:1180px){ .panel{aspect-ratio:1;} }
 </style>

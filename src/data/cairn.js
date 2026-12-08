@@ -1,5 +1,6 @@
 // Cairn on the product template: the module order, the panel copy and the media. The film and the Overview line still
-// come from projects.js. Panel bodies never repeat their headline; findings are { lead, text }.
+// come from projects.js. Panel bodies never repeat their headline; findings are { lead, text }. `lead` on a panel is the black
+// opening phrase of its headline, `no` its index in the label bar.
 const m = (label, file) => ({ label, src: `/media/cairn/${file}` });
 
 export function cairn(p) {
@@ -8,13 +9,13 @@ export function cairn(p) {
   // Compact order, Outsider-style: one idea per row. Statements run tight (120px) so the page reads as one piece.
   const copy = {
     problem: {
-      label: 'Problem',
+      label: 'Problem', no: '01', lead: 'Most of a life now lives on a phone,',
       headline: 'Most of a life now lives on a phone, and almost none of it has a plan.',
       body: 'Only 24% of Americans have a will, and 43% of those without one say they just haven\u2019t gotten around to it. Meanwhile the digital archive keeps growing. On Facebook alone, at least 1.4 billion of today\u2019s users will die before 2100, and the dead could outnumber the living by 2070. The tools that exist sit at two extremes. Platform settings like Apple Legacy Contact are buried and all-or-nothing. Online wills are legal and heavy. Neither asks the question people actually care about: who should get what?',
       sources: 'Caring.com Wills & Estate Planning Study, 2025. Oxford Internet Institute, 2019.',
     },
     users: {
-      label: 'Defining users',
+      label: 'Defining users', no: '02', lead: 'Every decision',
       headline: 'Every decision lands on someone else.',
       body: [
         'So the research followed both sides of the handoff. Jordan, 28, is the person setting it up: she avoids the topic because it feels morbid at her age. Her mother Elena, 59, is the person left behind with a locked phone.',
@@ -23,7 +24,7 @@ export function cairn(p) {
       ],
     },
     research: {
-      label: 'Research',
+      label: 'Research', no: '03', lead: 'Three sessions, eight feature cards.',
       headline: 'Three sessions, eight feature cards. Sharing ranked highest. Anything tied to death landed neutral.',
       body: [
         { lead: 'Sharing is the hook. Death is the friction.', text: 'Participants leaned toward features about passing things on and stayed neutral on anything framed around dying. Cairn leads with sharing and preview, and the after-life layer sits quietly underneath.' },
@@ -34,7 +35,7 @@ export function cairn(p) {
     },
     hmw: 'How might we help people decide who gets which parts of their digital life, without asking them to plan for their own death?',
     features: {
-      label: 'Four features',
+      label: 'Four features', no: '04', lead: 'One question a week,',
       headline: 'One question a week, and three safeguards that make it easy to answer.',
       body: [
         { lead: 'One question a week.', text: 'Home shows your cairn and a single question you can skip. \u201c312 photos from Lisbon\u201d: give them to someone, keep them private, or delete them after you\u2019re gone. Choose a person, set when it opens, add a note. Each decision becomes a stone on the pile.' },
@@ -44,7 +45,7 @@ export function cairn(p) {
       ],
     },
     brand: {
-      label: 'Brand',
+      label: 'Brand', no: '05', lead: 'Deep greens,',
       headline: 'Deep greens, sea glass as the only bright moment, and a light, quiet typeface.',
       body: 'Legacy features live inside big-tech brands, and estate planning brands read legal or dated. The calm, deep end of the spectrum was empty. Cairn takes it: Forest Night as the ink, greens from Cairn Jade to Frost, and sea glass as the only bright accent. Type is PP Neue Montreal, set mostly in Book. Imagery uses rendered sea glass instead of staged family photos. Objects, not faces.',
     },
@@ -71,7 +72,7 @@ export function cairn(p) {
       { w: 33, panel: copy.research } ] },
 
     // 03 Product
-    { type: 'statement', id: 'product', tight: true, text: copy.hmw, button: 'Read more', modal: copy.features },
+    { type: 'statement', id: 'product', tight: true, text: copy.hmw, button: 'Open', modal: copy.features },
     { type: 'group', items: [
       { w: 50, media: m('312 photos from Lisbon: give, hold or release, and the stone lands', 'cairn_week_loop.mp4'), ar: '16/10' },
       { w: 50, media: med('cairn_flow_people.jpg'), ar: '16/10' },
