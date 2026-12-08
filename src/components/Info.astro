@@ -68,9 +68,12 @@ const contact = [['Email', `mailto:${site.email}`], ['LinkedIn', linkedin.href],
   .info.is-open{grid-template-rows:1fr;margin-top:calc(var(--pwy) + 1cap + 2 * var(--tag-pad) + var(--tag-gap) - var(--page-top));transition-duration:.3s;}
   .info-in{min-height:0;overflow:hidden;}
   .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter-half);padding-bottom:var(--m-md);}
-  .info-col{grid-column:3;display:flex;flex-direction:column;gap:var(--tag-gap);}
+  /* one label column for the whole stack: the column is a grid, each section and table subgrids onto it, so every value starts at the same x */
+  .info-col{grid-column:3;display:grid;grid-template-columns:max-content 1fr;column-gap:calc(var(--gutter-half) * 4);row-gap:var(--tag-gap);}
+  .info-col > *,.info .bar,.info .kv{grid-column:1/-1;}
+  .info .p,.info .kv{display:grid;grid-template-columns:subgrid;}
   @media (min-width:600px){ .info :is(dt,dd){white-space:nowrap;} } /* one line per row from 600 up */
-  .p{display:flex;flex-direction:column;gap:var(--tag-gap);clip-path:inset(0 0 100% 0);transition:clip-path .2s var(--ease-out);}
+  .p{row-gap:var(--tag-gap);clip-path:inset(0 0 100% 0);transition:clip-path .2s var(--ease-out);}
   .p > *{opacity:0;transition:opacity .2s;}
   .is-open .p{clip-path:inset(0);transition:clip-path .3s var(--ease-out) calc(var(--i) * 40ms);}
   .is-open .p > *{opacity:1;transition:opacity .25s calc(var(--i) * 40ms + .25s);}
