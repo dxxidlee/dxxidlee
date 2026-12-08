@@ -28,6 +28,8 @@ img, video { display: block; max-width: 100%; }
 /* the bar clips, not its spans: a span the height of the line would cut descenders */
 .bar { display: flex; justify-content: space-between; gap: var(--bar-gap); min-width: 0; overflow: hidden; }
 .bar > span { min-width: 0; white-space: nowrap; }
+/* the cap trim only works on a block container: a flex or grid pill ignores it, so its spans trim themselves and every strip, pill and tag ends up 1cap tall on one baseline */
+:is(.bar, .seg a) > span { text-box: cap alphabetic; }
 .no { display: inline-block; min-width: var(--no-w); }
 /* label/value rows under a bar (the Details table, the Info lists): hairline under each row, value column at 38% */
 .kv { color: var(--text-2); }

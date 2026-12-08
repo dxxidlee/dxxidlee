@@ -64,8 +64,8 @@ const contact = [['Email', `mailto:${site.email}`], ['LinkedIn', linkedin.href],
 <style>
   /* the block grows 0fr to 1fr so the page below is pushed, not covered; sections reveal top to bottom inside it */
   .info{display:grid;grid-template-rows:0fr;font-size:var(--fs-xs);line-height:var(--lh-read);transition:grid-template-rows .2s var(--ease-out),margin-top .2s var(--ease-out);}
-  /* open, it starts one tag-gap under the nav pills: nav bottom is --pwy plus a pill (text plus padding), minus the page's top padding */
-  .info.is-open{grid-template-rows:1fr;margin-top:calc(var(--pwy) + var(--fs-xs) + 2 * var(--tag-pad) + var(--tag-gap) - var(--page-top));transition-duration:.3s;}
+  /* open, it starts one tag-gap under the nav pills: nav bottom is --pwy plus a pill (cap-trimmed text plus padding), minus the page's top padding */
+  .info.is-open{grid-template-rows:1fr;margin-top:calc(var(--pwy) + 1cap + 2 * var(--tag-pad) + var(--tag-gap) - var(--page-top));transition-duration:.3s;}
   .info-in{min-height:0;overflow:hidden;}
   .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter-half);padding-bottom:var(--m-md);}
   .info-col{grid-column:3;display:flex;flex-direction:column;gap:var(--tag-gap);}
