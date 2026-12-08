@@ -39,6 +39,6 @@ const dim = await size(p.still.src);
   .wc-content{margin-top:var(--gutter-half);display:flex;flex-direction:column;gap:var(--tag-gap);font-size:var(--fs-xs);line-height:var(--lh-read);}
   .wc-content .bar > span:first-child{color:var(--text);} /* the title reads like the current nav item: black, the year grey */
   .wc-line{grid-column:1/-1;text-wrap:pretty;} /* one cell across the row's two columns */
-  .wc-content .kv > div{border-bottom:0;} /* the card's single row needs no divider */
+  .wc-content .kv > div{border-bottom-color:transparent;} /* the card's single row needs no divider */
   @media (hover:hover){ .wc-link:hover .wc-hover{opacity:1;} }
 </style>
