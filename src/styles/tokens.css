@@ -25,7 +25,7 @@
   /* type */
   --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-serif: "Newsreader", Georgia, serif;
-  --fs-xs: 12px;  --fs-sm: 16px;  --fs-body: 20px;  --fs-body-lg: 24px;
+  --fs-xs: 14px;  --fs-sm: 16px;  --fs-body: 20px;  --fs-body-lg: 24px;
   --fs-md: 34px;  --fs-lg: 62px;  --fs-xl: 72px;    --fs-xxl: 96px;
   --lh-tight: .88; --lh-display: .85; --lh-statement: 1.05; --lh-one: 1; --lh-read: 1.25;
   --ls-body: -0.03em; --ls-display: -0.035em; --ls-statement: -0.01em; --ls-title: -0.04em;
@@ -39,10 +39,10 @@
   --statement-gap: 40px;   /* statement to its round button */
   --tag-gap: 2px; --tag-top: .375em;
   --panel-pad: 2em;
-  --tag-pad: .6em;                  /* 7.2px at 12px */
+  --tag-pad: .6em;                  /* 8.4px at 14px */
   --rb-pad: .5em .85em;     /* the "+" pill: a little taller than its text */
   --label-slide: .5em;
-  --bar-py: 5px; --bar-px: 7px; --bar-pad: var(--bar-py) var(--bar-px); --bar-gap: 12px; --no-w: 36px; --logo-h: 18px; /* strips */
+  --bar-py: calc(var(--fs-xs) * 5 / 12); --bar-px: calc(var(--fs-xs) * 7 / 12); --bar-pad: var(--bar-py) var(--bar-px); /* 5px 7px at 12px, scaled with the size; px so the intro headline can share --bar-px */ --bar-gap: 12px; --no-w: 36px; --logo-h: 18px; /* strips */
 
   /* radius */
   --r-hair: 2px; --r-media: 4px; --r-video: 10px; --r-panel: 1.2em; --r-pill: 100px; --r-dots: 6px;

@@ -26,7 +26,7 @@ export const site = {
       note: 'Developed client-ready concepts through prototyping, visual research, and sketching for Midjourney, Aspen Art Museum, Arsham Studio, and Fig Mother.' },
     { org: 'Hard Sun', url: 'https://www.hardsun.com/', role: 'Design Intern', dates: '2025',
       note: 'Built brand systems for a sunscreen brand through launch, contributing design research, brand-adjacent objects, and external work spanning book covers, billboards, and podcast visuals.' },
-    { org: 'The Metropolitan Museum of Art', url: 'https://www.metmuseum.org/departments/the-costume-institute', role: 'Intern, The Costume Institute', dates: '2022',
+    { org: 'The Metropolitan Museum of Art', url: 'https://www.metmuseum.org/departments/the-costume-institute', role: 'Costume Institute Intern', dates: '2022',
       note: 'Designed exhibition labels for gallery installation, conserved garments using microscopy, and led exhibition-related design projects while managing the department\u2019s social media account.' },
   ],
   education: [

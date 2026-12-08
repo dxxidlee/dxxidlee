@@ -31,9 +31,10 @@ img, video { display: block; max-width: 100%; }
 /* the cap trim only works on a block container: a flex or grid pill ignores it, so its spans trim themselves and every strip, pill and tag ends up 1cap tall on one baseline */
 :is(.bar, .seg a) > span { text-box: cap alphabetic; }
 .no { display: inline-block; min-width: var(--no-w); }
-/* label/value rows under a bar (the Details table, the Info lists): hairline under each row, value column at 38% */
-.kv { color: var(--text-2); }
-.kv > div { display: grid; grid-template-columns: minmax(var(--no-w), 38%) 1fr; column-gap: var(--gutter-half); padding: var(--bar-pad); border-bottom: var(--hairline) solid var(--fill); }
+/* label/value rows under a bar (the Details table, the Info lists): hairline under each row. The table sets the columns, label at its widest, so every row's value starts at the same x; rows subgrid onto it. Under 600 each row stacks. */
+.kv { color: var(--text-2); display: grid; grid-template-columns: max-content 1fr; column-gap: calc(var(--gutter-half) * 4); }
+.kv > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding: var(--bar-pad); border-bottom: var(--hairline) solid var(--fill); }
+@media (max-width: 599.98px) { .kv > div { grid-template-columns: 1fr; } }
 @media (hover: hover) { :is(.bar, .seg a, .kv a, .rb):is(a, button):hover { color: var(--text); } }
 /* scroll lock while a modal is open; --sbw keeps the fixed header from jumping */
 body:has(dialog[open]) { overflow: hidden; padding-right: var(--sbw); }

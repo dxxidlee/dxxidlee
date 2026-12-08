@@ -23,5 +23,5 @@ const pair = (s) => { const k = s.indexOf(', '); return k < 0 ? [s, ''] : [s.sli
   .i-h{font-size:var(--fs-md);line-height:var(--lh-one);letter-spacing:var(--ls-display);font-weight:var(--w-light);color:var(--text-2);padding:0 var(--bar-px);text-wrap:balance;}
   .i-nm{color:var(--text);font-weight:var(--w-regular);}
   .i-side{display:flex;flex-direction:column;gap:var(--tag-gap);}
-  @media (max-width:1179.98px){ .intro{grid-template-columns:1fr;} .i-text{grid-column:auto;} }
+  @media (max-width:1179.98px){ .intro{grid-template-columns:1fr;gap:var(--gutter);} .i-text{grid-column:auto;} } /* stacked: the strips sit as far below the headline as the headline sits below the name bar */
 </style>
