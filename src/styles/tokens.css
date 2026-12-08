@@ -75,7 +75,7 @@
 @media (max-width: 767px) { :root {
   --pwx: 20px; --fs-body: 16px; --fs-lg: 30px; --fs-xl: 34px;
   --fs-xxl: 42px; --m-xl2: 100px; --m-xxl: 150px;
-  --lh-display: .9; --ls-display: -0.025em; } }
+  --lh-display: .9; --ls-display: -0.025em; --logo-h: 14px; /* the mark at the small type size, so it does not crowd what opens under it */ } }
 
 body {
   margin: 0; background: var(--bg); color: var(--text);
