@@ -1,53 +1,7 @@
 ---
-// Info: one image, the bio, then experience, education, recognition, skills and other work as label/value lists.
+// /info is the homepage with the Info overlay already open, so direct links still work. The overlay itself lives in Header.
 import Base from '../layouts/Base.astro';
-import MediaBlock from '../components/MediaBlock.astro';
+import Home from '../components/Home.astro';
 import { site } from '../data/site.js';
-import { index } from '../data/projects.js';
-
-const lists = [
-  ['Experience', site.experience.map((e) => [e.role, `${e.org}, ${e.dates}`])],
-  ['Education', site.education.map((e) => [e.role, `${e.org}, ${e.dates}`])],
-  ['Recognition', site.recognition.map((e) => [e.role, [e.org, e.dates].filter(Boolean).join(', ')])],
-  ['Skills', site.skills.map((s) => [s.label, s.items])],
-  ['Other work', index.map((r) => [r.href ? { text: r.title, href: r.href } : r.title, `${r.type}, ${r.year}`])],
-];
 ---
-<Base nav="info" title={`Info - ${site.name}`}>
-  <section class="info">
-    <div class="info-img"><MediaBlock media={site.infoImage} ar="var(--card-ratio)" class="r-media" eager /></div>
-    <div class="info-text">
-      <h1 class="info-bio">{site.bio}</h1>
-      <div class="info-actions">
-        <a class="bar" href={`mailto:${site.email}`}><span>Contact</span><span>+</span></a>
-        <a class="bar" href={site.resume} target="_blank" rel="noopener"><span>Resume</span><span>+</span></a>
-      </div>
-      {lists.map(([title, rows]) => (
-        <section class="lst">
-          <h2 class="lst-h">{title}</h2>
-          <ul>{rows.map(([a, b]) => <li><span>{typeof a === 'object' ? <a href={a.href} target="_blank" rel="noopener">{a.text}</a> : a}</span><span class="lst-dim">{b}</span></li>)}</ul>
-        </section>
-      ))}
-    </div>
-  </section>
-</Base>
-
-<style>
-  .info{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);align-items:start;}
-  .info-img{position:sticky;top:var(--page-top);}
-  .info-img :global(.r-media){border-radius:var(--r-media);}
-  .info-text{display:flex;flex-direction:column;gap:var(--m-lg);}
-  .info-bio{font-size:var(--fs-body-lg);line-height:var(--lh-read);text-wrap:pretty;max-width:var(--measure-intro);}
-  .info-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--pwx);max-width:var(--measure-intro);margin-top:calc(-1 * var(--m-md));}
-  .lst{display:grid;grid-template-columns:1fr 2fr;gap:var(--gutter);font-size:var(--fs-sm);line-height:var(--lh-read);}
-  .lst-h{font-size:inherit;color:var(--text-3);}
-  .lst ul{display:flex;flex-direction:column;gap:var(--gutter-half);}
-  .lst li{display:flex;flex-direction:column;text-wrap:pretty;}
-  .lst-dim{color:var(--text-40);}
-  @media (hover:hover){ .lst a:hover{color:var(--text-2);} }
-  @media (max-width:1179.98px){
-    .info{grid-template-columns:1fr;}
-    .info-img{position:static;max-width:var(--measure-intro);}
-  }
-  @media (max-width:767px){ .lst{grid-template-columns:1fr;gap:var(--gutter-half);} }
-</style>
+<Base nav="work" title={`Info - ${site.name}`} info><Home /></Base>

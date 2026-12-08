@@ -1,15 +1,15 @@
 ---
 // Top bar: globe left, Work / Info / Contact right. The buttons are translucent so they read over media.
-// The bar ignores pointer events; only its controls take them.
+// The bar ignores pointer events; only its controls take them. Info toggles the Info block at the top of the page (Info.astro).
 import { site } from '../data/site.js';
-const { nav } = Astro.props;
+const { nav, info = false } = Astro.props;
 ---
 <header class="hdr">
   <a class="hdr-logo" href="/"><img src="/favicon-extended.svg" alt={site.name} width="45" height="18" /></a>
   <div class="hdr-right">
     <nav class="seg" aria-label="Site">
       <a href="/" aria-current={nav === 'work' ? 'page' : undefined}>Work</a>
-      <a href="/info" aria-current={nav === 'info' ? 'page' : undefined}>Info</a>
+      <a class="info-btn" href="/info" aria-expanded={info ? 'true' : 'false'} aria-controls="info"><span>Info</span><span>Close</span></a>
       <a href={`mailto:${site.email}`}>Contact</a>
     </nav>
   </div>
@@ -23,5 +23,9 @@ const { nav } = Astro.props;
   .hdr-right{display:flex;gap:var(--tag-gap);}
   .seg{display:flex;gap:var(--tag-gap);}
   .hdr .seg a{background:var(--pill-active);-webkit-backdrop-filter:blur(var(--blur-sm));backdrop-filter:blur(var(--blur-sm));}
-    .seg a[aria-current]{color:var(--text);}
+  .seg a[aria-current]{color:var(--text);}
+  /* the pill holds both labels in one cell, so swapping Info for Close moves nothing */
+  .info-btn{display:grid;text-align:center;}
+  .info-btn > span{grid-area:1/1;}
+  .info-btn[aria-expanded=true] > span:first-child,.info-btn[aria-expanded=false] > span:last-child{visibility:hidden;}
 </style>

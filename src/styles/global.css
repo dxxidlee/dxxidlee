@@ -29,7 +29,10 @@ img, video { display: block; max-width: 100%; }
 .bar { display: flex; justify-content: space-between; gap: var(--bar-gap); min-width: 0; overflow: hidden; }
 .bar > span { min-width: 0; white-space: nowrap; }
 .no { display: inline-block; min-width: var(--no-w); }
-@media (hover: hover) { :is(.bar, .seg a):is(a, button):hover { color: var(--text); } }
+/* label/value rows under a bar (the Details table, the Info lists): hairline under each row, value column at 38% */
+.kv { color: var(--text-2); }
+.kv > div { display: grid; grid-template-columns: minmax(var(--no-w), 38%) 1fr; column-gap: var(--gutter-half); padding: var(--bar-pad); border-bottom: var(--hairline) solid var(--fill); }
+@media (hover: hover) { :is(.bar, .seg a, .kv a):is(a, button):hover { color: var(--text); } }
 /* scroll lock while a modal is open; --sbw keeps the fixed header from jumping */
 body:has(dialog[open]) { overflow: hidden; padding-right: var(--sbw); }
 @media (prefers-reduced-motion: reduce) {

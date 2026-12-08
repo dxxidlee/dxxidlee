@@ -1,30 +1,6 @@
 ---
-// Home: v1's intro strips and two-tone headline, then the grid.
 import Base from '../layouts/Base.astro';
-import WorkGrid from '../components/WorkGrid.astro';
+import Home from '../components/Home.astro';
 import { site } from '../data/site.js';
-import { grid } from '../lib/site.js';
-// 'Role, Place' -> two sides of a strip
-const pair = (s) => { const k = s.indexOf(', '); return k < 0 ? [s, ''] : [s.slice(0, k), s.slice(k + 2)]; };
 ---
-<Base nav="work" title={site.name}>
-  <section class="intro">
-    <div class="i-text">
-      <p class="bar"><span>{site.fullName}</span><span>{site.location}</span></p>
-      <h1 class="i-h"><span class="i-nm">{site.name}</span> {site.positioning}</h1>
-    </div>
-    <div class="i-side">
-      {site.status.map((s) => <p class="bar">{pair(s).map((t) => <span>{t}</span>)}</p>)}
-    </div>
-  </section>
-  <WorkGrid projects={grid} />
-</Base>
-
-<style>
-  .intro{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter-half);align-items:start;margin-bottom:var(--m-md);}
-  .i-text{grid-column:span 2;display:flex;flex-direction:column;gap:var(--gutter);}
-  .i-h{font-size:var(--fs-md);line-height:var(--lh-one);letter-spacing:var(--ls-display);font-weight:var(--w-light);color:var(--text-2);padding:0 var(--bar-px);text-wrap:balance;}
-  .i-nm{color:var(--text);font-weight:var(--w-regular);}
-  .i-side{display:flex;flex-direction:column;gap:var(--tag-gap);}
-  @media (max-width:1179.98px){ .intro{grid-template-columns:1fr;} .i-text{grid-column:auto;} }
-</style>
+<Base nav="work" title={site.name}><Home /></Base>

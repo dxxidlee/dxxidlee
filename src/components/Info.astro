@@ -1,0 +1,82 @@
+---
+// Info block: the third column under the nav, in the page flow, so opening it pushes the work down.
+// Same pattern as the case study Details table: a grey bar per section, then .kv rows (global.css). The Info pill in Header toggles it; /info renders it open.
+import { site } from '../data/site.js';
+const { open = false } = Astro.props;
+const lists = [['Experience', site.experience], ['Education', site.education]];
+const linkedin = site.links.find((l) => l.label === 'LinkedIn');
+const contact = [['Email', `mailto:${site.email}`], ['LinkedIn', linkedin.href], ['Resume', site.resume]];
+---
+<div class:list={['info', { 'is-open': open }]} id="info" role="region" aria-label="Info" hidden={!open}>
+  <div class="info-in">
+    <div class="info-grid">
+      <div class="info-col">
+        {lists.map(([title, rows], i) => (
+          <section class="p" style={`--i:${i}`} tabindex={i === 0 ? -1 : undefined}>
+            <p class="bar"><span>{title}</span></p>
+            <dl class="kv">{rows.map((e) => <div><dt>{e.role}</dt><dd><a href={e.url} target="_blank" rel="noopener">{e.org}</a>, {e.dates}</dd></div>)}</dl>
+          </section>
+        ))}
+        <div class="p" style={`--i:${lists.length}`}>
+          {contact.map(([k, href]) => <a class="bar" href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener"><span>{k}</span></a>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Shallow route to /info while open so Back closes it. Esc or a click outside the panels closes too.
+  const btn = document.querySelector<HTMLAnchorElement>('.info-btn')!;
+  const ov = document.getElementById('info')!;
+  const CLOSE_MS = 200;
+  let pushed = false, timer = 0;
+  const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+  const open = (push = true) => {
+    if (isOpen()) return;
+    clearTimeout(timer);
+    ov.hidden = false;
+    void ov.offsetHeight; // reflow, so the block grows from closed
+    ov.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+    if (push) { history.scrollRestoration = 'manual'; history.pushState({ info: true }, '', '/info'); pushed = true; } // Back closes without jumping to the old scroll
+    scrollTo(0, 0); // html has smooth scroll, so the work slides down into place
+    ov.querySelector<HTMLElement>('.p')!.focus({ preventScroll: true });
+  };
+  const close = (pop = true) => {
+    if (!isOpen()) return;
+    ov.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+    timer = window.setTimeout(() => { ov.hidden = true; }, CLOSE_MS);
+    if (pop) pushed ? history.back() : history.replaceState(null, '', '/');
+    pushed = false;
+    btn.focus();
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('.info-btn')) { e.preventDefault(); isOpen() ? close() : open(); }
+    else if (isOpen() && !t.closest('.p, .seg')) close();
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  addEventListener('popstate', () => { history.scrollRestoration = 'auto'; location.pathname === '/info' ? open(false) : close(false); });
+</script>
+
+<style>
+  /* the block grows 0fr to 1fr so the page below is pushed, not covered; sections reveal top to bottom inside it */
+  .info{display:grid;grid-template-rows:0fr;font-size:var(--fs-xs);line-height:var(--lh-read);transition:grid-template-rows .2s var(--ease-out),margin-top .2s var(--ease-out);}
+  /* open, it starts one tag-gap under the nav pills: nav bottom is --pwy plus a pill (text plus padding), minus the page's top padding */
+  .info.is-open{grid-template-rows:1fr;margin-top:calc(var(--pwy) + var(--fs-xs) + 2 * var(--tag-pad) + var(--tag-gap) - var(--page-top));transition-duration:.3s;}
+  .info-in{min-height:0;overflow:hidden;}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter-half);padding-bottom:var(--m-md);}
+  .info-col{grid-column:3;display:flex;flex-direction:column;gap:var(--tag-gap);}
+  .p{display:flex;flex-direction:column;gap:var(--tag-gap);clip-path:inset(0 0 100% 0);transition:clip-path .2s var(--ease-out);}
+  .p > *{opacity:0;transition:opacity .2s;}
+  .is-open .p{clip-path:inset(0);transition:clip-path .3s var(--ease-out) calc(var(--i) * 40ms);}
+  .is-open .p > *{opacity:1;transition:opacity .25s calc(var(--i) * 40ms + .25s);}
+  @media (max-width:1179.98px){ .info-grid{grid-template-columns:1fr;} .info-col{grid-column:1;} }
+  @media (prefers-reduced-motion:reduce){
+    .p{clip-path:none!important;opacity:0;transition:opacity var(--d-1)!important;}
+    .is-open .p{opacity:1;}
+    .p > *{opacity:1!important;}
+  }
+</style>

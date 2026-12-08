@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import Info from '../components/Info.astro';
 import { site } from '../data/site.js';
-const { title = site.name, description = site.description, nav } = Astro.props;
+const { title = site.name, description = site.description, nav, info = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -18,8 +19,9 @@ const { title = site.name, description = site.description, nav } = Astro.props;
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <Header nav={nav} />
+  <Header nav={nav} info={info} />
   <main id="main" class="page">
+    <Info open={info} />
     <slot />
   </main>
   <script>
